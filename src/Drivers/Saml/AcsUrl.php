@@ -49,7 +49,6 @@ final class AcsUrl
         Utils::setBaseURL('');
         Utils::setSelfProtocol($scheme);
         Utils::setSelfHost($parts['host'] ?? '');
-        // @phpstan-ignore argument.type (php-saml's docblock says int, but its own setBaseURL() and port checks use strings)
         Utils::setSelfPort($port);
         $_SERVER['REQUEST_URI'] = ($parts['path'] ?? '') === '' ? '/' : $parts['path'];
         unset($_SERVER['QUERY_STRING']);

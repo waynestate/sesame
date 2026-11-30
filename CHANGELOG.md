@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.0. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.0 with axe-core 4.14.1.
 - Changed: `gateway.jwks_file` resolves through `Setting::get()` like the other shared values, so a key set file from Playbook reaches the app; the environment still wins.
+- Fixed: the lock-file maintenance MR (onelogin/php-saml 4.4.1 to 4.6.0) turned composer-ci red: 4.6.0 documents `Utils::setSelfPort()` as `int|string|null`, so the saml driver's inline phpstan ignore for `argument.type` in `src/Drivers/Saml/AcsUrl.php` was unmatched (`ignore.unmatchedIdentifier`). The suppression moves to a path-scoped `phpstan.neon` entry with `reportUnmatched: false`, which passes on both the 4.4.x and the 4.6.x lock. No behavior change: the driver still passes the port as a string, which 4.4.x needs for its strict `'80'`/`'443'` comparison.
 
 ## [0.11.1] - 2026-11-24
 
