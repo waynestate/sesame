@@ -38,7 +38,7 @@ IMAGE="mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505
 PW=$(printf '%s\n' "$IMAGE" | sed -n 's/^.*playwright:v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*$/\1/p')
 
 # The a11y-site CI job's inputs, as JSON for the checker.
-CONFIG='{"siteDir": "site", "pages": ["**/*.html"], "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], "colorSchemes": ["light", "dark"], "widths": [320, 1280], "axeCoreVersion": "4.14.0"}'
+CONFIG='{"siteDir": "site", "pages": ["**/*.html"], "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], "colorSchemes": ["light", "dark"], "widths": [320, 1280], "axeCoreVersion": "4.14.1"}'
 
 REPORT_DIR="build/a11y"
 mkdir -p "$REPORT_DIR"

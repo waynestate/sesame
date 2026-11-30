@@ -28,7 +28,7 @@ $pw = ([regex]::Match($image, 'playwright:v(\d+\.\d+\.\d+)')).Groups[1].Value
 if (-not $pw) { throw "cannot read the Playwright version from the image tag $image" }
 
 # The a11y-site CI job's inputs, as JSON for the checker.
-$config = '{"siteDir": "site", "pages": ["**/*.html"], "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], "colorSchemes": ["light", "dark"], "widths": [320, 1280], "axeCoreVersion": "4.14.0"}'
+$config = '{"siteDir": "site", "pages": ["**/*.html"], "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], "colorSchemes": ["light", "dark"], "widths": [320, 1280], "axeCoreVersion": "4.14.1"}'
 
 New-Item -ItemType Directory -Force -Path (Join-Path $PWD "build/a11y") | Out-Null
 
