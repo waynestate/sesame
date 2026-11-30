@@ -15,8 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## \[Unreleased\] [#](https://sesame.apps.wayne.edu/docs/changelog.html#unreleased)
 
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
-- Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.0. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.0 with axe-core 4.14.1.
+- Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.1. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.1 with axe-core 4.14.1.
 - Changed: `gateway.jwks_file` resolves through `Setting::get()` like the other shared values, so a key set file from Playbook reaches the app; the environment still wins.
+- Fixed: scripts/a11y.sh and scripts/a11y.ps1 name axe-core 4.14.1 in their checker config, the version tools/a11y/package.json installs (they said 4.14.0, so a local a11y run refused itself).
+- Changed: CI pins Preflight 0.13.1 (all five components), the a11y image moves to playwright v1.65.1-noble and @axe-core/playwright to 4.14.1. The vendored checker is byte-identical to the 0.13.0 copy, so pages see no change.
 
 ## \[0.11.1\] - 2026-11-24 [#](https://sesame.apps.wayne.edu/docs/changelog.html#0-11-1-2026-11-24)
 
