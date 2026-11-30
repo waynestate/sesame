@@ -30,10 +30,13 @@ parameters:
         # and up as int|string|null; the saml driver passes a string on purpose
         # (4.4.x compares the port strictly against '80' and '443'). The
         # argument.type error therefore exists on some locks and not on others,
-        # so an inline ignore cannot be right on both.
+        # so an inline ignore cannot be right on both. The message regex is
+        # scoped to that one call, so any other argument.type error in the file
+        # is still reported.
         -
             identifiers:
                 - argument.type
+            message: '/^Parameter #1 [^ ]+ of static method .*Utils::setSelfPort\(\) expects int, string given[.]$/'
             paths:
                 - src/Drivers/Saml/AcsUrl.php
             reportUnmatched: false
