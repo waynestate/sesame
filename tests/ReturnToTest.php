@@ -71,6 +71,7 @@ final class ReturnToTest extends TestCase
         yield 'plain path' => ['/reports', '/reports'];
         yield 'path with query and fragment' => ['/reports?id=3#top', '/reports?id=3#top'];
         yield 'nested path' => ['/a/b', '/a/b'];
+        yield 'space inside the path' => ['/a b', '/a b'];
         yield 'protocol relative' => ['//evil.test', '/'];
         yield 'backslash after the slash' => ['/\evil.test', '/'];
         yield 'absolute url' => ['https://evil.test/', '/'];
@@ -78,8 +79,17 @@ final class ReturnToTest extends TestCase
         yield 'empty' => ['', '/'];
         yield 'no leading slash' => ['reports', '/'];
         yield 'header injection' => ["/ok\r\nLocation: x", '/'];
+        yield 'tab after the first slash' => ["/\t/evil.test", '/'];
+        yield 'tab inside the path' => ["/a\tb", '/'];
+        yield 'nul' => ["/a\x00b", '/'];
+        yield 'vertical tab' => ["/a\x0bb", '/'];
+        yield 'form feed' => ["/a\x0cb", '/'];
+        yield 'escape' => ["/a\x1bb", '/'];
+        yield 'unit separator' => ["/a\x1fb", '/'];
+        yield 'del' => ["/a\x7fb", '/'];
         yield 'backslash inside the path' => ['/a\b', '/'];
         yield 'scheme with one slash' => ['http:/evil.test', '/'];
+        yield 'colon and digits in the first segment' => ['/a:9', '/'];
     }
 
     #[DataProvider('noServiceUrl')]
