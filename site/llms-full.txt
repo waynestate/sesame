@@ -1668,11 +1668,13 @@ Citadel serves it. Use [Parity](https://git.wayne.edu/enterprise-apps/parity) (a
 
 ```sh
 cd deploy
-parity init --from-squire   # once: reads the Squire kit and writes parity.json
+parity check                # what to fix on this computer first, one finding per line
 parity up                   # Citadel's PHP image, proxy and MySQL 5.6, on the printed address
-parity check                # the same checks, against the running copy
+parity test                 # asks the running copy what Citadel's users would
 parity down
 ```
+
+`deploy/parity.json` is committed, so there is no `parity init` step.
 
 The library's own tests are under Tests below.
 
@@ -2099,6 +2101,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### \[Unreleased\] [#](https://sesame.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: "Run it locally" drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed) and runs `parity check`, `parity up`, `parity test`, `parity down`.
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.1. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.1 with axe-core 4.14.1.
 - Changed: `gateway.jwks_file` resolves through `Setting::get()` like the other shared values, so a key set file from Playbook reaches the app; the environment still wins.
