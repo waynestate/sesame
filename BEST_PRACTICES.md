@@ -266,7 +266,7 @@ Audit ignores: an ignore lives only in `composer.json` under `config.audit.ignor
 Run the suite on the lowest and the highest supported PHP.
 Why: session and XML behavior differ between PHP versions.
 Sources: none specific. The PHP manual notes that session settings change between versions, for example in 8.4.
-How the stack holds it: `Checked`. `.gitlab-ci.yml` passes `php_versions: ["8.3", "8.4", "8.5"]` to the Preflight `php-test` component, so every supported PHP from the floor up runs the tests on each push. Earlier passes said the versions were not visible in this repo; they are now.
+How the stack holds it: `Checked`. `.gitlab-ci.yml` passes `php_versions: ["8.3", "8.4", "8.5", "8.6"]` to the Preflight `php-test` component, so every supported PHP from the floor up runs the tests on each push. Earlier passes said the versions were not visible in this repo; they are now.
 
 ### S40. Compatibility shims must not bring back old weaknesses
 Compatibility layers that map old wayne-cas method names onto the core must not restore unencoded tickets, forwarded-header trust or sessions with no logout.
@@ -333,7 +333,7 @@ How the stack holds it: `Enforced`. `Mfa::satisfied()` fails closed on a missing
 Risks in the current code:
 - Done: the immediate delete at login is gone (S43): `NativeSession::regenerate()` marks the old session with a "destroyed at" time and the new ID and keeps it for a 60 second grace, so a user on a bad network does not lose the login; a use of the old ID after the grace is rejected and logged as `sesame.session_anomaly`. Proven by `NativeSessionTest` (S43).
 - Done: the login binding to the browser is built (S18): `PendingLogin` keeps single-use markers in the app session, and `CasDriver::login()` refuses a ticket with no live marker before any HTTP call, unless `cas.require_pending_login` is false. Proven by `CasDriverTest` (S18).
-- Done: `.gitlab-ci.yml` runs the tests on PHP 8.3, 8.4 and 8.5.
+- Done: `.gitlab-ci.yml` runs the tests on PHP 8.3, 8.4, 8.5 and 8.6.
 - Done: the `README.md` Docker commands cover PHP 8.3, 8.4 and 8.5.
 - Done: the destroy time stamp and grace period at login are implemented in `NativeSession` (S43); `graceSeconds: 0` restores the immediate delete.
 - Done: the README client example sets `allow_redirects` to false and `verify` to true (S42).

@@ -51,7 +51,7 @@ if tests fail oddly after a Docker install, delete `vendor/` and install again.
 
 ## CI
 
-- **GitLab:** Preflight's `php-test` (the test matrix on PHP 8.3, 8.4, 8.5), `composer-audit` (the dependency
+- **GitLab:** Preflight's `php-test` (the test matrix on PHP 8.3, 8.4, 8.5, 8.6), `composer-audit` (the dependency
   audit), `proctor` (PROCTOR checks `deploy/` against CREED's policy), `a11y` (axe-core over every page of
   `site/`) and `secret-detection` (Gitleaks over the checked-out tree) components, all pinned to Preflight 0.12.0,
   plus SESAME's own `wayneui-copies` (installs the deploy layer and runs PROCTOR on the repo), `composer-ci`
