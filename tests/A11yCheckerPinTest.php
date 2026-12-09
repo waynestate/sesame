@@ -18,7 +18,7 @@ final class A11yCheckerPinTest extends TestCase
     private const ROOT = __DIR__ . '/..';
 
     /** The Preflight tag the a11y component runs at in .gitlab-ci.yml. */
-    private const PREFLIGHT_TAG = '0.13.2';
+    private const PREFLIGHT_TAG = '0.14.0';
 
     /** SHA-256 of templates/a11y/check.mjs at that tag, LF line endings. */
     private const CHECKER_SHA256 = '6157b304445d9d21079f12b99c1c610eeb53f16bfcb5b1b3c1bd391ddb1c8b9d';
