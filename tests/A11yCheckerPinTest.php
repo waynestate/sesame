@@ -18,13 +18,13 @@ final class A11yCheckerPinTest extends TestCase
     private const ROOT = __DIR__ . '/..';
 
     /** The Preflight tag the a11y component runs at in .gitlab-ci.yml. */
-    private const PREFLIGHT_TAG = '0.13.1';
+    private const PREFLIGHT_TAG = '0.13.2';
 
     /** SHA-256 of templates/a11y/check.mjs at that tag, LF line endings. */
     private const CHECKER_SHA256 = '6157b304445d9d21079f12b99c1c610eeb53f16bfcb5b1b3c1bd391ddb1c8b9d';
 
     /** The image default of the a11y component at that tag, digest included. */
-    private const IMAGE = 'mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579';
+    private const IMAGE = 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5';
 
     /** The template defaults the checker packages must pin. */
     private const AXE_PLAYWRIGHT_VERSION = '4.14.1';
