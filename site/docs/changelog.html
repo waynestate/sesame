@@ -52,13 +52,30 @@
 and this project adheres to <a rel="noopener" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
-<li>Docs: &quot;Run it locally&quot; drops <code>parity init --from-squire</code> (the Squire kit left in 0.12.0 and <code>deploy/parity.json</code> is committed) and runs <code>parity check</code>, <code>parity up</code>, <code>parity test</code>, <code>parity down</code>.</li>
-<li>Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.</li>
-<li>Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.1. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.1 with axe-core 4.14.1.</li>
-<li>Changed: <code>gateway.jwks_file</code> resolves through <code>Setting::get()</code> like the other shared values, so a key set file from Playbook reaches the app; the environment still wins.</li>
-<li>Fixed: the lock-file maintenance MR (onelogin/php-saml 4.4.1 to 4.6.0) turned composer-ci red: 4.6.0 documents <code>Utils::setSelfPort()</code> as <code>int|string|null</code>, so the saml driver's inline phpstan ignore for <code>argument.type</code> in <code>src/Drivers/Saml/AcsUrl.php</code> was unmatched (<code>ignore.unmatchedIdentifier</code>). The suppression moves to a <code>phpstan.neon</code> entry scoped to that one call (the file path plus a message regex naming <code>Utils::setSelfPort()</code>) with <code>reportUnmatched: false</code>, which passes on both the 4.4.x and the 4.6.x lock; any other <code>argument.type</code> error in the file is still reported. No behavior change: the driver still passes the port as a string, which 4.4.x needs for its strict <code>'80'</code>/<code>'443'</code> comparison.</li>
-<li>Fixed: scripts/a11y.sh and scripts/a11y.ps1 name axe-core 4.14.1 in their checker config, the version tools/a11y/package.json installs (they said 4.14.0, so a local a11y run refused itself).</li>
-<li>Changed: CI pins Preflight 0.13.1 (all five components), the a11y image moves to playwright v1.65.1-noble and @axe-core/playwright to 4.14.1. The vendored checker is byte-identical to the 0.13.0 copy, so pages see no change.</li>
+<li>
+<p>Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.</p>
+</li>
+<li>
+<p>Docs: &quot;Run it locally&quot; drops <code>parity init --from-squire</code> (the Squire kit left in 0.12.0 and <code>deploy/parity.json</code> is committed) and runs <code>parity check</code>, <code>parity up</code>, <code>parity test</code>, <code>parity down</code>.</p>
+</li>
+<li>
+<p>Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.</p>
+</li>
+<li>
+<p>Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.1. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.1 with axe-core 4.14.1.</p>
+</li>
+<li>
+<p>Changed: <code>gateway.jwks_file</code> resolves through <code>Setting::get()</code> like the other shared values, so a key set file from Playbook reaches the app; the environment still wins.</p>
+</li>
+<li>
+<p>Fixed: the lock-file maintenance MR (onelogin/php-saml 4.4.1 to 4.6.0) turned composer-ci red: 4.6.0 documents <code>Utils::setSelfPort()</code> as <code>int|string|null</code>, so the saml driver's inline phpstan ignore for <code>argument.type</code> in <code>src/Drivers/Saml/AcsUrl.php</code> was unmatched (<code>ignore.unmatchedIdentifier</code>). The suppression moves to a <code>phpstan.neon</code> entry scoped to that one call (the file path plus a message regex naming <code>Utils::setSelfPort()</code>) with <code>reportUnmatched: false</code>, which passes on both the 4.4.x and the 4.6.x lock; any other <code>argument.type</code> error in the file is still reported. No behavior change: the driver still passes the port as a string, which 4.4.x needs for its strict <code>'80'</code>/<code>'443'</code> comparison.</p>
+</li>
+<li>
+<p>Fixed: scripts/a11y.sh and scripts/a11y.ps1 name axe-core 4.14.1 in their checker config, the version tools/a11y/package.json installs (they said 4.14.0, so a local a11y run refused itself).</p>
+</li>
+<li>
+<p>Changed: CI pins Preflight 0.13.1 (all five components), the a11y image moves to playwright v1.65.1-noble and @axe-core/playwright to 4.14.1. The vendored checker is byte-identical to the 0.13.0 copy, so pages see no change.</p>
+</li>
 </ul>
 <h2 id="0-11-1-2026-11-24">[0.11.1] - <span class="docs-heading-tail"><span>2026-11-24</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-11-1-2026-11-24">#</a></span></h2>
 <ul>
