@@ -2085,6 +2085,7 @@ SESAME is one part of Wayne State's app stack. Here's where it sits in a signed-
 - [Drawbridge](https://drawbridge.apps.wayne.edu/)the Citadel sign-in gateway, not live yet
 - [Squire](https://squire.apps.wayne.edu/)the Citadel deploy kit
 - [Parity](https://parity.apps.wayne.edu/)Citadel on your computer
+- PEREGRINEMarkdown to accessible PDF, in development
 - [Rollcall](https://rollcall.apps.wayne.edu/)every app answers “present”
 - [ADVISOR](https://advisor.apps.wayne.edu/)the stack's MCP server
 - [Booster](https://booster.apps.wayne.edu/)upgrades PHP and Laravel
@@ -2104,6 +2105,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: the deploy layer requires waynestate/proctor ^1.0 (was ^0.18).
 - Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
+- Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: "Run it locally" drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed) and runs `parity check`, `parity up`, `parity test`, `parity down`.
@@ -3391,6 +3393,7 @@ WayneUI and the stack. Each one gets in its own way.
 - ![Sourdough](https://sesame.apps.wayne.edu/docs/readme/cast/sourdough.png)
 - ![Squire](https://sesame.apps.wayne.edu/docs/readme/cast/squire.png)
 - ![Parity](https://sesame.apps.wayne.edu/docs/readme/cast/parity.png)
+- ![PEREGRINE](https://sesame.apps.wayne.edu/docs/readme/cast/peregrine.png)
 - ![Preflight](https://sesame.apps.wayne.edu/docs/readme/cast/preflight.png)
 - ![Pinstripe](https://sesame.apps.wayne.edu/docs/readme/cast/pinstripe.png)
 - ![Booster](https://sesame.apps.wayne.edu/docs/readme/cast/booster.png)
