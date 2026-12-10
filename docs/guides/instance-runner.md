@@ -25,6 +25,7 @@ WayneUI and the stack. Each one gets in its own way.
 - ![Sourdough](../readme/cast/sourdough.png)
 - ![Squire](../readme/cast/squire.png)
 - ![Parity](../readme/cast/parity.png)
+- ![PEREGRINE](../readme/cast/peregrine.png)
 - ![Preflight](../readme/cast/preflight.png)
 - ![Pinstripe](../readme/cast/pinstripe.png)
 - ![Booster](../readme/cast/booster.png)
