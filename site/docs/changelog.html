@@ -354,7 +354,7 @@ and this project adheres to <a rel="noopener" href="https://semver.org/spec/v2.0
 <p>Added: BEST_PRACTICES S38: the written rule for Composer audit ignores (who adds one, the reason and review date it carries, and when it must go).</p>
 </li>
 <li>
-<p>Changed: The canonical repository is git.wayne.edu (ADR-0021); docs, links and package metadata no longer point at the archived nougat copy.</p>
+<p>Changed: The canonical repository is git.wayne.edu (ADR-0021); docs, links and package metadata no longer point at the archived copy.</p>
 </li>
 <li>
 <p>Added: the Proof page records its last run.</p>
@@ -454,7 +454,7 @@ and this project adheres to <a rel="noopener" href="https://semver.org/spec/v2.0
 <li>Docs: a note tells apps to log <code>AuthenticationFailed</code> messages and show the user one generic line, since the message can carry the CAS failure code.</li>
 <li>Added: <code>gateway.public_keys</code>, a map of <code>kid</code> to public key, so the gateway driver can verify against two keys at once (the assertion's <code>kid</code> header picks the key) for key rotation without a coordinated window.</li>
 <li>Changed: CI pulls its Docker Hub images through the GitLab Dependency Proxy (the group's CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX), so pipelines no longer hit Docker Hub's anonymous pull limit.</li>
-<li>Changed: docs and package metadata name nougat as the canonical repository, with git.wayne.edu and GitHub as read-only mirrors, until git.wayne.edu has CI runners.</li>
+<li>Changed: docs and package metadata name the previous server as the canonical repository, with git.wayne.edu and GitHub as read-only mirrors, until git.wayne.edu has CI runners.</li>
 </ul>
 <h2 id="0-3-0-2026-10-30">[0.3.0] - <span class="docs-heading-tail"><span>2026-10-30</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-3-0-2026-10-30">#</a></span></h2>
 <ul>
