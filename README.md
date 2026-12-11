@@ -10,7 +10,7 @@
   <img src="docs/readme/badges/drivers.svg" alt="drivers: fake, cas, gateway, oauth2, oidc, saml">
 </p>
 
-**The way in. One lock, any key.** Single Entry, Sessions App-Managed Everywhere: keys cut while you wait, and no
+**The way in. One lock, any key.** **S**ingle **E**ntry, **S**essions **A**pp-**M**anaged **E**verywhere: keys cut while you wait, and no
 key ever gets to keep the door.
 
 Checks: `composer ci` (the same command CI runs on git.wayne.edu): seven checks (manifest, tests, Pint, PHPStan, the agent-ready pages, the docs build, audit).

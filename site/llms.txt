@@ -2,7 +2,7 @@
 
 > SESAME is Wayne State's sign-in library for PHP. It checks who someone is through CAS, OpenID Connect, SAML, an OAuth2 token or the Drawbridge gateway, and hands your app a verified identity. Your app keeps its own session. It works in raw PHP, Laravel with Blade, and Laravel with Inertia and Vue.
 
-**The way in. One lock, any key.** Single Entry, Sessions App-Managed Everywhere: keys cut while you wait, and no
+**The way in. One lock, any key.** **S**ingle **E**ntry, **S**essions **A**pp-**M**anaged **E**verywhere: keys cut while you wait, and no
 key ever gets to keep the door.
 
 Checks: `composer ci` (the same command CI runs on git.wayne.edu): seven checks (manifest, tests, Pint, PHPStan, the agent-ready pages, the docs build, audit).
