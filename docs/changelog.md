@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-12
+
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Docs: the "WSU values" section and `bin/setting-sync.php` are synced from Playbook e2b9cd2: Composer reaches Playbook as a plain git repository with no token, and the section gains the browser path and the CI recipe.
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
@@ -25,11 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 - Docs: PEREGRINE joins the cast lists (in development, no release or site yet).
 - Site: the front page's key ring hangs its sixteen keys in four rows of four (two across on a tablet, one on a phone), so Booster no longer hangs alone on the last row.
-
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.
-
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
-
 - Docs: "Run it locally" drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed) and runs `parity check`, `parity up`, `parity test`, `parity down`.
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.1. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.1 with axe-core 4.14.1.

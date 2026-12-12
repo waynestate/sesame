@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog | SESAME docs</title>
 <meta name="description" content="All notable changes to this project.">
-<meta name="docs-version" content="0.11.1">
+<meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
 <link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
 <link rel="stylesheet" href="../docs/theme/sesame.css?v=2eda1f862a">
@@ -51,67 +51,28 @@
 <p>The format is based on <a rel="noopener" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>,
 and this project adheres to <a rel="noopener" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
+<h2 id="0-11-2-2026-12-12">[0.11.2] - <span class="docs-heading-tail"><span>2026-12-12</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-11-2-2026-12-12">#</a></span></h2>
 <ul>
-<li>
-<p>Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.</p>
-</li>
-<li>
-<p>Docs: the &quot;WSU values&quot; section and <code>bin/setting-sync.php</code> are synced from Playbook e2b9cd2: Composer reaches Playbook as a plain git repository with no token, and the section gains the browser path and the CI recipe.</p>
-</li>
-<li>
-<p>Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between <code>stack-parts</code> markers, so it matches every other README in the stack. <code>composer stack-parts</code> rewrites it (with ADVISOR cloned beside this repo), and the new <code>stack-parts</code> CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.</p>
-</li>
-<li>
-<p>Site: <code>assets/stack-env.js</code> knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local <code>site/</code> folder. Until now the falcon flew every preview straight to production.</p>
-</li>
-<li>
-<p>Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), and its tag on the front page's ring links to peregrine.apps.wayne.edu instead of saying &quot;in development&quot;.</p>
-</li>
-<li>
-<p>Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (<code>site/assets/marks/peregrine.png</code>, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.</p>
-</li>
-<li>
-<p>Changed: Squire kit 0.13.1, fallback base on PHP 8.6.</p>
-</li>
-<li>
-<p>Changed: the deploy layer requires waynestate/proctor ^1.0 (was ^0.18).</p>
-</li>
-<li>
-<p>Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.</p>
-</li>
-<li>
-<p>Docs: PEREGRINE joins the cast lists (in development, no release or site yet).</p>
-</li>
-<li>
-<p>Site: the front page's key ring hangs its sixteen keys in four rows of four (two across on a tablet, one on a phone), so Booster no longer hangs alone on the last row.</p>
-</li>
-<li>
-<p>Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.</p>
-</li>
-<li>
-<p>Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.</p>
-</li>
-<li>
-<p>Docs: &quot;Run it locally&quot; drops <code>parity init --from-squire</code> (the Squire kit left in 0.12.0 and <code>deploy/parity.json</code> is committed) and runs <code>parity check</code>, <code>parity up</code>, <code>parity test</code>, <code>parity down</code>.</p>
-</li>
-<li>
-<p>Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.</p>
-</li>
-<li>
-<p>Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.1. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.1 with axe-core 4.14.1.</p>
-</li>
-<li>
-<p>Changed: <code>gateway.jwks_file</code> resolves through <code>Setting::get()</code> like the other shared values, so a key set file from Playbook reaches the app; the environment still wins.</p>
-</li>
-<li>
-<p>Fixed: the lock-file maintenance MR (onelogin/php-saml 4.4.1 to 4.6.0) turned composer-ci red: 4.6.0 documents <code>Utils::setSelfPort()</code> as <code>int|string|null</code>, so the saml driver's inline phpstan ignore for <code>argument.type</code> in <code>src/Drivers/Saml/AcsUrl.php</code> was unmatched (<code>ignore.unmatchedIdentifier</code>). The suppression moves to a <code>phpstan.neon</code> entry scoped to that one call (the file path plus a message regex naming <code>Utils::setSelfPort()</code>) with <code>reportUnmatched: false</code>, which passes on both the 4.4.x and the 4.6.x lock; any other <code>argument.type</code> error in the file is still reported. No behavior change: the driver still passes the port as a string, which 4.4.x needs for its strict <code>'80'</code>/<code>'443'</code> comparison.</p>
-</li>
-<li>
-<p>Fixed: scripts/a11y.sh and scripts/a11y.ps1 name axe-core 4.14.1 in their checker config, the version tools/a11y/package.json installs (they said 4.14.0, so a local a11y run refused itself).</p>
-</li>
-<li>
-<p>Changed: CI pins Preflight 0.13.1 (all five components), the a11y image moves to playwright v1.65.1-noble and @axe-core/playwright to 4.14.1. The vendored checker is byte-identical to the 0.13.0 copy, so pages see no change.</p>
-</li>
+<li>Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.</li>
+<li>Docs: the &quot;WSU values&quot; section and <code>bin/setting-sync.php</code> are synced from Playbook e2b9cd2: Composer reaches Playbook as a plain git repository with no token, and the section gains the browser path and the CI recipe.</li>
+<li>Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between <code>stack-parts</code> markers, so it matches every other README in the stack. <code>composer stack-parts</code> rewrites it (with ADVISOR cloned beside this repo), and the new <code>stack-parts</code> CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.</li>
+<li>Site: <code>assets/stack-env.js</code> knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local <code>site/</code> folder. Until now the falcon flew every preview straight to production.</li>
+<li>Changed: PEREGRINE is out (0.1.0), so it joins the cast as a full member: its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), and its tag on the front page's ring links to peregrine.apps.wayne.edu instead of saying &quot;in development&quot;.</li>
+<li>Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (<code>site/assets/marks/peregrine.png</code>, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.</li>
+<li>Changed: Squire kit 0.13.1, fallback base on PHP 8.6.</li>
+<li>Changed: the deploy layer requires waynestate/proctor ^1.0 (was ^0.18).</li>
+<li>Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.</li>
+<li>Docs: PEREGRINE joins the cast lists (in development, no release or site yet).</li>
+<li>Site: the front page's key ring hangs its sixteen keys in four rows of four (two across on a tablet, one on a phone), so Booster no longer hangs alone on the last row.</li>
+<li>Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.</li>
+<li>Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.</li>
+<li>Docs: &quot;Run it locally&quot; drops <code>parity init --from-squire</code> (the Squire kit left in 0.12.0 and <code>deploy/parity.json</code> is committed) and runs <code>parity check</code>, <code>parity up</code>, <code>parity test</code>, <code>parity down</code>.</li>
+<li>Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.</li>
+<li>Changed: CI follows the stack's D-176 pipeline shape on Preflight 0.13.1. A push runs the fast tier (composer ci, the audits, PROCTOR, the secret scan, the WayneUI copies and the Vue build), and the PHP matrix and the a11y check run nightly, on tags and on manual runs. Merge-request pipelines are gone (branch pipelines only), and a new commit cancels the pipeline it replaces. The a11y checker moves to Preflight 0.13.1 with axe-core 4.14.1.</li>
+<li>Changed: <code>gateway.jwks_file</code> resolves through <code>Setting::get()</code> like the other shared values, so a key set file from Playbook reaches the app; the environment still wins.</li>
+<li>Fixed: the lock-file maintenance MR (onelogin/php-saml 4.4.1 to 4.6.0) turned composer-ci red: 4.6.0 documents <code>Utils::setSelfPort()</code> as <code>int|string|null</code>, so the saml driver's inline phpstan ignore for <code>argument.type</code> in <code>src/Drivers/Saml/AcsUrl.php</code> was unmatched (<code>ignore.unmatchedIdentifier</code>). The suppression moves to a <code>phpstan.neon</code> entry scoped to that one call (the file path plus a message regex naming <code>Utils::setSelfPort()</code>) with <code>reportUnmatched: false</code>, which passes on both the 4.4.x and the 4.6.x lock; any other <code>argument.type</code> error in the file is still reported. No behavior change: the driver still passes the port as a string, which 4.4.x needs for its strict <code>'80'</code>/<code>'443'</code> comparison.</li>
+<li>Fixed: scripts/a11y.sh and scripts/a11y.ps1 name axe-core 4.14.1 in their checker config, the version tools/a11y/package.json installs (they said 4.14.0, so a local a11y run refused itself).</li>
+<li>Changed: CI pins Preflight 0.13.1 (all five components), the a11y image moves to playwright v1.65.1-noble and @axe-core/playwright to 4.14.1. The vendored checker is byte-identical to the 0.13.0 copy, so pages see no change.</li>
 </ul>
 <h2 id="0-11-1-2026-11-24">[0.11.1] - <span class="docs-heading-tail"><span>2026-11-24</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-11-1-2026-11-24">#</a></span></h2>
 <ul>
@@ -662,10 +623,10 @@ No behaviour changed.</li>
     </main>
     <nav class="docs-pager" aria-label="Pages"><a class="docs-pager__link" href="../docs/upgrading.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Upgrading</span></a></nav>
   </div>
-  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#unreleased">[Unreleased]</a></li><li class="docs-toc__item"><a href="#0-11-1-2026-11-24">[0.11.1] - 2026-11-24</a></li><li class="docs-toc__item"><a href="#0-11-0-2026-11-21">[0.11.0] - 2026-11-21</a></li><li class="docs-toc__item"><a href="#0-10-1-2026-11-20">[0.10.1] - 2026-11-20</a></li><li class="docs-toc__item"><a href="#0-10-0-2026-11-20">[0.10.0] - 2026-11-20</a></li><li class="docs-toc__item"><a href="#0-9-0-2026-11-19">[0.9.0] - 2026-11-19</a></li><li class="docs-toc__item"><a href="#0-8-0-2026-11-14">[0.8.0] - 2026-11-14</a></li><li class="docs-toc__item"><a href="#0-7-5-2026-11-14">[0.7.5] - 2026-11-14</a></li><li class="docs-toc__item"><a href="#0-7-4-2026-11-10">[0.7.4] - 2026-11-10</a></li><li class="docs-toc__item"><a href="#0-7-3-2026-11-09">[0.7.3] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-7-2-2026-11-09">[0.7.2] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-7-1-2026-11-09">[0.7.1] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-7-0-2026-11-09">[0.7.0] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-6-3-2026-11-09">[0.6.3] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-6-2-2026-11-09">[0.6.2] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-6-1-2026-11-08">[0.6.1] - 2026-11-08</a></li><li class="docs-toc__item"><a href="#0-6-0-2026-11-08">[0.6.0] - 2026-11-08</a></li><li class="docs-toc__item"><a href="#0-5-0-2026-11-07">[0.5.0] - 2026-11-07</a></li><li class="docs-toc__item"><a href="#0-4-0-2026-11-03">[0.4.0] - 2026-11-03</a></li><li class="docs-toc__item"><a href="#0-3-0-2026-10-30">[0.3.0] - 2026-10-30</a></li><li class="docs-toc__item"><a href="#0-2-2-2026-10-29">[0.2.2] - 2026-10-29</a></li><li class="docs-toc__item"><a href="#0-2-1-2026-10-29">[0.2.1] - 2026-10-29</a></li><li class="docs-toc__item"><a href="#0-2-0-2026-10-29">[0.2.0] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed">Changed</a></li><li class="docs-toc__item"><a href="#0-1-3-2026-10-29">[0.1.3] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-1">Added</a></li><li class="docs-toc__item"><a href="#0-1-2-2026-10-29">[0.1.2] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed">Fixed</a></li><li class="docs-toc__item"><a href="#0-1-1-2026-10-29">[0.1.1] (2026-10-29)</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-2">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-1">Changed</a></li><li class="docs-toc__item"><a href="#0-1-0-2026-10-27">[0.1.0] (2026-10-27)</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#unreleased">[Unreleased]</a></li><li class="docs-toc__item"><a href="#0-11-2-2026-12-12">[0.11.2] - 2026-12-12</a></li><li class="docs-toc__item"><a href="#0-11-1-2026-11-24">[0.11.1] - 2026-11-24</a></li><li class="docs-toc__item"><a href="#0-11-0-2026-11-21">[0.11.0] - 2026-11-21</a></li><li class="docs-toc__item"><a href="#0-10-1-2026-11-20">[0.10.1] - 2026-11-20</a></li><li class="docs-toc__item"><a href="#0-10-0-2026-11-20">[0.10.0] - 2026-11-20</a></li><li class="docs-toc__item"><a href="#0-9-0-2026-11-19">[0.9.0] - 2026-11-19</a></li><li class="docs-toc__item"><a href="#0-8-0-2026-11-14">[0.8.0] - 2026-11-14</a></li><li class="docs-toc__item"><a href="#0-7-5-2026-11-14">[0.7.5] - 2026-11-14</a></li><li class="docs-toc__item"><a href="#0-7-4-2026-11-10">[0.7.4] - 2026-11-10</a></li><li class="docs-toc__item"><a href="#0-7-3-2026-11-09">[0.7.3] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-7-2-2026-11-09">[0.7.2] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-7-1-2026-11-09">[0.7.1] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-7-0-2026-11-09">[0.7.0] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-6-3-2026-11-09">[0.6.3] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-6-2-2026-11-09">[0.6.2] - 2026-11-09</a></li><li class="docs-toc__item"><a href="#0-6-1-2026-11-08">[0.6.1] - 2026-11-08</a></li><li class="docs-toc__item"><a href="#0-6-0-2026-11-08">[0.6.0] - 2026-11-08</a></li><li class="docs-toc__item"><a href="#0-5-0-2026-11-07">[0.5.0] - 2026-11-07</a></li><li class="docs-toc__item"><a href="#0-4-0-2026-11-03">[0.4.0] - 2026-11-03</a></li><li class="docs-toc__item"><a href="#0-3-0-2026-10-30">[0.3.0] - 2026-10-30</a></li><li class="docs-toc__item"><a href="#0-2-2-2026-10-29">[0.2.2] - 2026-10-29</a></li><li class="docs-toc__item"><a href="#0-2-1-2026-10-29">[0.2.1] - 2026-10-29</a></li><li class="docs-toc__item"><a href="#0-2-0-2026-10-29">[0.2.0] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed">Changed</a></li><li class="docs-toc__item"><a href="#0-1-3-2026-10-29">[0.1.3] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-1">Added</a></li><li class="docs-toc__item"><a href="#0-1-2-2026-10-29">[0.1.2] - 2026-10-29</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fixed">Fixed</a></li><li class="docs-toc__item"><a href="#0-1-1-2026-10-29">[0.1.1] (2026-10-29)</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#added-2">Added</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#changed-1">Changed</a></li><li class="docs-toc__item"><a href="#0-1-0-2026-10-27">[0.1.0] (2026-10-27)</a></li></ul></nav>
 </div>
 <footer class="docs-footer">
-  <span>Documents SESAME <span data-docs-version>0.11.1</span></span>
+  <span>Documents SESAME <span data-docs-version>0.11.2</span></span>
   <span><a rel="noopener" href="https://github.com/waynestate/sesame">Source</a> <a href="changelog.md">Markdown</a></span>
 </footer>
 </body>

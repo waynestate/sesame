@@ -10,6 +10,10 @@ version from the changelog that carries a break; sections without a break say
 so in one sentence and give the upgrade command. Start at the version you are
 on, work down toward the one you want, and run the checks after each hop.
 
+## 0.11.2 (2026-12-12)
+
+No break. Run `composer require waynestate/sesame:^0.11.2`; nothing else changes. `gateway.jwks_file` now resolves through `Setting::get()` like the other shared values, so a key set file from Playbook reaches the app (the environment still wins), and the lock carries the Symfony security releases. **How to verify:** on a gateway app that sets no `SESAME_GATEWAY_JWKS_FILE`, run `composer show waynestate/sesame` and confirm 0.11.2, then sign in through the gateway.
+
 ## 0.11.1 (2026-11-24)
 
 No break, and two security fixes. Run `composer require waynestate/sesame:^0.11.1`; nothing else changes in an app that already uses a same-origin return-to and a shared replay cache. Apps on the `gateway` driver whose replay store is the `array` cache must set `sesame.gateway.replay_store` (`SESAME_GATEWAY_REPLAY_STORE`) to a shared store such as redis, or the Laravel provider now refuses to build the replay guard outside local and testing. Drivers with no service URL (gateway, oauth2, fake) now send a return-to that is not a same-origin relative path to `/`. **How to verify:** call `sesame_logout('https://elsewhere.example/')` on a gateway app and confirm the redirect goes to `/`.

@@ -1750,7 +1750,7 @@ Source: https://sesame.apps.wayne.edu/
 
 ![SESAME logo: an arched door standing open, with a gold wedge of light between its leaves](https://sesame.apps.wayne.edu/brand/sesame-avatar-512.png)
 
-Keys cut while you wait · `waynestate/sesame` 0.11.1
+Keys cut while you wait · `waynestate/sesame` 0.11.2
 
 ## SESAME
 
@@ -2126,6 +2126,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### \[Unreleased\] [#](https://sesame.apps.wayne.edu/docs/changelog.html#unreleased)
+
+### \[0.11.2\] - 2026-12-12 [#](https://sesame.apps.wayne.edu/docs/changelog.html#0-11-2-2026-12-12)
 
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Docs: the "WSU values" section and `bin/setting-sync.php` are synced from Playbook e2b9cd2: Composer reaches Playbook as a plain git repository with no token, and the section gains the browser path and the CI recipe.
@@ -5060,7 +5062,7 @@ Every piece named, and what the app owns and what SESAME does: [Raw PHP](https:/
 - [Install](https://sesame.apps.wayne.edu/docs/install.html): what SESAME needs, the composer line, and how to prove it took.
 - [Reference](https://sesame.apps.wayne.edu/docs/reference/drivers.html): the drivers, the configuration, the API, and the proof.
 
-Status: version 0.11.1, MIT license. The changelog's top heading is \[Unreleased\].
+Status: version 0.11.2, MIT license. The changelog's top heading is \[Unreleased\].
 
 Agents: read [llms.txt](https://sesame.apps.wayne.edu/llms.txt) first; it maps these docs for language models.
 
@@ -6537,6 +6539,10 @@ Source: https://sesame.apps.wayne.edu/docs/upgrading.html
 ## Upgrading [#](https://sesame.apps.wayne.edu/docs/upgrading.html#upgrading)
 
 How to move between SESAME versions. Each section below is one released version from the changelog that carries a break; sections without a break say so in one sentence and give the upgrade command. Start at the version you are on, work down toward the one you want, and run the checks after each hop.
+
+### 0.11.2 (2026-12-12) [#](https://sesame.apps.wayne.edu/docs/upgrading.html#0-11-2-2026-12-12)
+
+No break. Run `composer require waynestate/sesame:^0.11.2`; nothing else changes. `gateway.jwks_file` now resolves through `Setting::get()` like the other shared values, so a key set file from Playbook reaches the app (the environment still wins), and the lock carries the Symfony security releases. **How to verify:** on a gateway app that sets no `SESAME_GATEWAY_JWKS_FILE`, run `composer show waynestate/sesame` and confirm 0.11.2, then sign in through the gateway.
 
 ### 0.11.1 (2026-11-24) [#](https://sesame.apps.wayne.edu/docs/upgrading.html#0-11-1-2026-11-24)
 
