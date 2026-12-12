@@ -53,6 +53,9 @@ and this project adheres to <a rel="noopener" href="https://semver.org/spec/v2.0
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between <code>stack-parts</code> markers, so it matches every other README in the stack. <code>composer stack-parts</code> rewrites it (with ADVISOR cloned beside this repo), and the new <code>stack-parts</code> CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.</p>
+</li>
+<li>
 <p>Site: <code>assets/stack-env.js</code> knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local <code>site/</code> folder. Until now the falcon flew every preview straight to production.</p>
 </li>
 <li>
