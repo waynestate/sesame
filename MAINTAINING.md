@@ -98,3 +98,10 @@ if tests fail oddly after a Docker install, delete `vendor/` and install again.
 The stack maintainer (a role, not a named person), Wayne State University Enterprise Applications. To reach them,
 open an issue on git.wayne.edu. Internal runbook (accounts, tokens, mirrors, identity provider contacts): ask
 Enterprise Applications.
+
+## The parts table in the README
+
+The parts table in `README.md` (between the `stack-parts` markers) is generated from ADVISOR's parts list
+(`generator/projects.seed.json` in ADVISOR). Never edit it by hand: change the seed in ADVISOR, then, with ADVISOR
+cloned beside this repo as `../advisor`, run `composer stack-parts` and commit the README. `composer stack-parts:check` is the
+same check the `stack-parts` CI job runs against ADVISOR's latest release.
