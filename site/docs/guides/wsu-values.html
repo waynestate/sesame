@@ -8,10 +8,10 @@
 <meta name="description" content="Five settings carry Wayne State&#039;s shared values: where the CAS server lives, and who signs the gateway and oauth2 assertions.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="wsu-values.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -58,29 +58,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SESAME_CAS_BASE_URL</code></td>
-<td><code>cas.base_url</code></td>
-<td>The CAS server, an absolute https:// URL (<code>http://localhost</code> or <code>http://127.0.0.1</code> only in a local environment).</td>
+<td data-label="Setting"><code>SESAME_CAS_BASE_URL</code></td>
+<td data-label="Config key"><code>cas.base_url</code></td>
+<td data-label="Meaning">The CAS server, an absolute https:// URL (<code>http://<wbr>localhost</code> or <code>http://<wbr>127.0.0.1</code> only in a local environment).</td>
 </tr>
 <tr>
-<td><code>SESAME_GATEWAY_ISSUER</code></td>
-<td><code>gateway.issuer</code></td>
-<td>The <code>iss</code> claim the gateway assertion must carry.</td>
+<td data-label="Setting"><code>SESAME_GATEWAY_ISSUER</code></td>
+<td data-label="Config key"><code>gateway.issuer</code></td>
+<td data-label="Meaning">The <code>iss</code> claim the gateway assertion must carry.</td>
 </tr>
 <tr>
-<td><code>SESAME_GATEWAY_JWKS_FILE</code></td>
-<td><code>gateway.jwks_file</code></td>
-<td>The path to the gateway's key set file (JWKS), read at boot.</td>
+<td data-label="Setting"><code>SESAME_GATEWAY_JWKS_FILE</code></td>
+<td data-label="Config key"><code>gateway.<wbr>jwks_<wbr>file</code></td>
+<td data-label="Meaning">The path to the gateway's key set file (JWKS), read at boot.</td>
 </tr>
 <tr>
-<td><code>SESAME_OAUTH2_ISSUER</code></td>
-<td><code>oauth2.issuer</code></td>
-<td>The <code>iss</code> claim the bearer token must carry.</td>
+<td data-label="Setting"><code>SESAME_OAUTH2_ISSUER</code></td>
+<td data-label="Config key"><code>oauth2.issuer</code></td>
+<td data-label="Meaning">The <code>iss</code> claim the bearer token must carry.</td>
 </tr>
 <tr>
-<td><code>SESAME_OAUTH2_JWKS_URL</code></td>
-<td><code>oauth2.jwks_url</code></td>
-<td>The URL of the issuer's key set.</td>
+<td data-label="Setting"><code>SESAME_OAUTH2_JWKS_URL</code></td>
+<td data-label="Config key"><code>oauth2.jwks_url</code></td>
+<td data-label="Meaning">The URL of the issuer's key set.</td>
 </tr>
 </tbody>
 </table></div>
@@ -101,12 +101,12 @@ command lines. The scopes each token path needs:</p>
 </thead>
 <tbody>
 <tr>
-<td>curl, PowerShell</td>
-<td><code>read_api</code> (the repository files API)</td>
+<td data-label="Path">curl, PowerShell</td>
+<td data-label="Token scopes"><code>read_api</code> (the repository files API)</td>
 </tr>
 <tr>
-<td>Clone</td>
-<td><code>read_repository</code></td>
+<td data-label="Path">Clone</td>
+<td data-label="Token scopes"><code>read_repository</code></td>
 </tr>
 </tbody>
 </table></div>

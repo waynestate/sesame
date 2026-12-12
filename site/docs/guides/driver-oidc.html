@@ -8,10 +8,10 @@
 <meta name="description" content="Browser sign-in with OpenID Connect (code flow with PKCE), Microsoft Entra ID first, for apps off Citadel and APIs.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="driver-oidc.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -211,136 +211,136 @@ right: Entra's redirect back is a top-level GET, which Lax allows (S41);
 </thead>
 <tbody>
 <tr>
-<td><code>oidc.issuer</code></td>
-<td><code>SESAME_OIDC_ISSUER</code>, then <code>SESAME_OAUTH2_ISSUER</code></td>
-<td>none</td>
-<td>The issuer, exactly as the discovery document's <code>issuer</code>. Required.</td>
+<td data-label="Key"><code>oidc.issuer</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>ISSUER</code>, then <code>SESAME_<wbr>OAUTH2_<wbr>ISSUER</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The issuer, exactly as the discovery document's <code>issuer</code>. Required.</td>
 </tr>
 <tr>
-<td><code>oidc.client_id</code></td>
-<td><code>SESAME_OIDC_CLIENT_ID</code></td>
-<td>none</td>
-<td>The app registration's client id; the ID token's <code>aud</code>. Required.</td>
+<td data-label="Key"><code>oidc.client_id</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>CLIENT_<wbr>ID</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The app registration's client id; the ID token's <code>aud</code>. Required.</td>
 </tr>
 <tr>
-<td><code>oidc.client_secret</code></td>
-<td><code>SESAME_OIDC_CLIENT_SECRET</code></td>
-<td>none</td>
-<td>Environment only, never the playbook, never logged. Held in a <code>SensitiveParameterValue</code>, so <code>var_export</code>, <code>json_encode</code> and dumps show nothing and <code>serialize</code> refuses. Keep PHP's production default <code>zend.exception_ignore_args = On</code> as well. Required.</td>
+<td data-label="Key"><code>oidc.client_secret</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>CLIENT_<wbr>SECRET</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">Environment only, never the playbook, never logged. Held in a <code>SensitiveParamet<wbr>erValue</code>, so <code>var_export</code>, <code>json_encode</code> and dumps show nothing and <code>serialize</code> refuses. Keep PHP's production default <code>zend.<wbr>exception_<wbr>ignore_<wbr>args = On</code> as well. Required.</td>
 </tr>
 <tr>
-<td><code>oidc.redirect_uri</code></td>
-<td><code>SESAME_OIDC_REDIRECT_URI</code></td>
-<td>Laravel: <code>/login/callback</code></td>
-<td>Where Entra sends the browser back. https, or <code>http://localhost</code> for development. Required in raw PHP.</td>
+<td data-label="Key"><code>oidc.redirect_uri</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>REDIRECT_<wbr>URI</code></td>
+<td data-label="Default">Laravel: <code>/login/callback</code></td>
+<td data-label="Meaning">Where Entra sends the browser back. https, or <code>http://<wbr>localhost</code> for development. Required in raw PHP.</td>
 </tr>
 <tr>
-<td><code>oidc.scopes</code></td>
-<td><code>SESAME_OIDC_SCOPES</code></td>
-<td><code>openid profile email</code></td>
-<td><code>openid</code> is always added.</td>
+<td data-label="Key"><code>oidc.scopes</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>SCOPES</code></td>
+<td data-label="Default"><code>openid profile email</code></td>
+<td data-label="Meaning"><code>openid</code> is always added.</td>
 </tr>
 <tr>
-<td><code>oidc.client_auth</code></td>
-<td><code>SESAME_OIDC_CLIENT_AUTH</code></td>
-<td><code>client_secret_post</code></td>
-<td>Or <code>client_secret_basic</code>.</td>
+<td data-label="Key"><code>oidc.client_auth</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>CLIENT_<wbr>AUTH</code></td>
+<td data-label="Default"><code>client_<wbr>secret_<wbr>post</code></td>
+<td data-label="Meaning">Or <code>client_<wbr>secret_<wbr>basic</code>.</td>
 </tr>
 <tr>
-<td><code>oidc.username_claim</code></td>
-<td><code>SESAME_OIDC_USERNAME_CLAIM</code></td>
-<td><code>accessid</code></td>
-<td>The claim the username comes from.</td>
+<td data-label="Key"><code>oidc.username_claim</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>USERNAME_<wbr>CLAIM</code></td>
+<td data-label="Default"><code>accessid</code></td>
+<td data-label="Meaning">The claim the username comes from.</td>
 </tr>
 <tr>
-<td><code>oidc.username_fallback</code></td>
-<td><code>SESAME_OIDC_USERNAME_FALLBACK</code></td>
-<td><code>false</code></td>
-<td>Opt in to the <code>preferred_username</code> prefix when the claim is missing. <code>preferred_username</code> is user-changeable; see the warning above.</td>
+<td data-label="Key"><code>oidc.username_fallback</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>USERNAME_<wbr>FALLBACK</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Opt in to the <code>preferred_<wbr>username</code> prefix when the claim is missing. <code>preferred_<wbr>username</code> is user-changeable; see the warning above.</td>
 </tr>
 <tr>
-<td><code>oidc.roles_claim</code></td>
-<td><code>SESAME_OIDC_ROLES_CLAIM</code></td>
-<td><code>wsu_roles</code></td>
-<td>The claim that becomes the <code>roles</code> attribute; namespaced forms are found.</td>
+<td data-label="Key"><code>oidc.roles_claim</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>ROLES_<wbr>CLAIM</code></td>
+<td data-label="Default"><code>wsu_roles</code></td>
+<td data-label="Meaning">The claim that becomes the <code>roles</code> attribute; namespaced forms are found.</td>
 </tr>
 <tr>
-<td><code>oidc.claims</code></td>
-<td><code>SESAME_OIDC_CLAIMS</code></td>
-<td><code>wsu_roles,accessid</code></td>
-<td>Claims passed to the resolver as attributes under their own names.</td>
+<td data-label="Key"><code>oidc.claims</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>CLAIMS</code></td>
+<td data-label="Default"><code>wsu_<wbr>roles,<wbr>accessid</code></td>
+<td data-label="Meaning">Claims passed to the resolver as attributes under their own names.</td>
 </tr>
 <tr>
-<td><code>oidc.assume_mfa</code></td>
-<td><code>SESAME_OIDC_ASSUME_MFA</code></td>
-<td><code>false</code></td>
-<td>Count a sign-in as MFA when Conditional Access enforces it for the app.</td>
+<td data-label="Key"><code>oidc.assume_mfa</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>ASSUME_<wbr>MFA</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Count a sign-in as MFA when Conditional Access enforces it for the app.</td>
 </tr>
 <tr>
-<td><code>oidc.algorithms</code></td>
-<td>none</td>
-<td><code>['RS256']</code></td>
-<td>The ID token algorithms allowed: <code>RS256</code>, <code>RS384</code>, <code>RS512</code> only.</td>
+<td data-label="Key"><code>oidc.algorithms</code></td>
+<td data-label="Env">none</td>
+<td data-label="Default"><code>['RS256']</code></td>
+<td data-label="Meaning">The ID token algorithms allowed: <code>RS256</code>, <code>RS384</code>, <code>RS512</code> only.</td>
 </tr>
 <tr>
-<td><code>oidc.leeway_seconds</code></td>
-<td><code>SESAME_OIDC_LEEWAY_SECONDS</code></td>
-<td><code>60</code></td>
-<td>Clock skew on <code>exp</code>, <code>nbf</code> and <code>iat</code>, at most 300.</td>
+<td data-label="Key"><code>oidc.leeway_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>LEEWAY_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Meaning">Clock skew on <code>exp</code>, <code>nbf</code> and <code>iat</code>, at most 300.</td>
 </tr>
 <tr>
-<td><code>oidc.post_logout_redirect_uri</code></td>
-<td><code>SESAME_OIDC_POST_LOGOUT_REDIRECT_URI</code></td>
-<td>none</td>
-<td>Set it to log out of Entra too.</td>
+<td data-label="Key"><code>oidc.post_logout_redirect_uri</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>POST_<wbr>LOGOUT_<wbr>REDIRECT_<wbr>URI</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">Set it to log out of Entra too.</td>
 </tr>
 <tr>
-<td><code>oidc.authorization_endpoint</code>, <code>oidc.token_endpoint</code>, <code>oidc.jwks_uri</code>, <code>oidc.end_session_endpoint</code></td>
-<td><code>SESAME_OIDC_AUTHORIZATION_ENDPOINT</code> and so on</td>
-<td>discovered</td>
-<td>Overrides; with the first three set, discovery is skipped.</td>
+<td data-label="Key"><code>oidc.authorization_endpoint</code>, <code>oidc.token_endpoint</code>, <code>oidc.jwks_uri</code>, <code>oidc.end_session_endpoint</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>AUTHORIZATION_<wbr>ENDPOINT</code> and so on</td>
+<td data-label="Default">discovered</td>
+<td data-label="Meaning">Overrides; with the first three set, discovery is skipped.</td>
 </tr>
 <tr>
-<td><code>oidc.cache_ttl_seconds</code></td>
-<td><code>SESAME_OIDC_CACHE_TTL_SECONDS</code></td>
-<td><code>3600</code></td>
-<td>How long the discovery document and key set are kept, 1 to 3600 seconds (at most an hour, so a moved endpoint or revoked key does not live on).</td>
+<td data-label="Key"><code>oidc.cache_ttl_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>CACHE_<wbr>TTL_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>3600</code></td>
+<td data-label="Meaning">How long the discovery document and key set are kept, 1 to 3600 seconds (at most an hour, so a moved endpoint or revoked key does not live on).</td>
 </tr>
 <tr>
-<td><code>oidc.cache_store</code></td>
-<td><code>SESAME_OIDC_CACHE_STORE</code></td>
-<td>the default store</td>
-<td>Laravel only.</td>
+<td data-label="Key"><code>oidc.cache_store</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>CACHE_<wbr>STORE</code></td>
+<td data-label="Default">the default store</td>
+<td data-label="Meaning">Laravel only.</td>
 </tr>
 <tr>
-<td><code>oidc.state_ttl_seconds</code></td>
-<td>none</td>
-<td><code>600</code></td>
-<td>How long a started sign-in may take, 60 to 3600 seconds.</td>
+<td data-label="Key"><code>oidc.state_ttl_seconds</code></td>
+<td data-label="Env">none</td>
+<td data-label="Default"><code>600</code></td>
+<td data-label="Meaning">How long a started sign-in may take, 60 to 3600 seconds.</td>
 </tr>
 <tr>
-<td><code>oidc.step_up.prompt</code></td>
-<td><code>SESAME_OIDC_STEP_UP_PROMPT</code></td>
-<td><code>login</code></td>
-<td>Sent on a step-up only; <code>login</code> or empty.</td>
+<td data-label="Key"><code>oidc.step_up.prompt</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>PROMPT</code></td>
+<td data-label="Default"><code>login</code></td>
+<td data-label="Meaning">Sent on a step-up only; <code>login</code> or empty.</td>
 </tr>
 <tr>
-<td><code>oidc.step_up.max_age</code></td>
-<td><code>SESAME_OIDC_STEP_UP_MAX_AGE</code></td>
-<td>none (300 enforced)</td>
-<td>Seconds; sent on a step-up only, and enforced on <code>auth_time</code>. Unset, it is not sent, but a step-up <code>auth_time</code> older than 300 seconds still fails.</td>
+<td data-label="Key"><code>oidc.step_up.max_age</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>MAX_<wbr>AGE</code></td>
+<td data-label="Default">none (300 enforced)</td>
+<td data-label="Meaning">Seconds; sent on a step-up only, and enforced on <code>auth_time</code>. Unset, it is not sent, but a step-up <code>auth_time</code> older than 300 seconds still fails.</td>
 </tr>
 <tr>
-<td><code>oidc.step_up.acr_values</code></td>
-<td><code>SESAME_OIDC_STEP_UP_ACR_VALUES</code></td>
-<td>none</td>
-<td>Sent on a step-up only.</td>
+<td data-label="Key"><code>oidc.step_up.acr_values</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>ACR_<wbr>VALUES</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">Sent on a step-up only.</td>
 </tr>
 <tr>
-<td><code>oidc.step_up.claims</code></td>
-<td><code>SESAME_OIDC_STEP_UP_CLAIMS</code></td>
-<td>none</td>
-<td>A JSON object (for example an <code>acrs</code> request for an Entra authentication context), sent on a step-up only.</td>
+<td data-label="Key"><code>oidc.step_up.claims</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>CLAIMS</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">A JSON object (for example an <code>acrs</code> request for an Entra authentication context), sent on a step-up only.</td>
 </tr>
 </tbody>
 </table></div>

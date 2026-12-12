@@ -8,10 +8,10 @@
 <meta name="description" content="Browser sign-in as a SAML 2.0 service provider against a Shibboleth-style IdP, opt-in, with signed assertions required.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="driver-saml.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -119,24 +119,24 @@ inetOrgPerson OIDs a Shibboleth IdP releases, then their friendly names:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>accessid</code></td>
-<td><code>urn:oid:0.9.2342.19200300.100.1.1</code>, <code>uid</code></td>
+<td data-label="SESAME name"><code>accessid</code></td>
+<td data-label="SAML attribute names (default)"><code>urn:<wbr>oid:<wbr>0.9.2342.19200300.100.1.1</code>, <code>uid</code></td>
 </tr>
 <tr>
-<td><code>email</code></td>
-<td><code>urn:oid:0.9.2342.19200300.100.1.3</code>, <code>mail</code></td>
+<td data-label="SESAME name"><code>email</code></td>
+<td data-label="SAML attribute names (default)"><code>urn:<wbr>oid:<wbr>0.9.2342.19200300.100.1.3</code>, <code>mail</code></td>
 </tr>
 <tr>
-<td><code>name</code></td>
-<td><code>urn:oid:2.16.840.1.113730.3.1.241</code>, <code>displayName</code></td>
+<td data-label="SESAME name"><code>name</code></td>
+<td data-label="SAML attribute names (default)"><code>urn:<wbr>oid:<wbr>2.16.840.1.113730.3.1.241</code>, <code>displayName</code></td>
 </tr>
 <tr>
-<td><code>affiliations</code></td>
-<td><code>urn:oid:1.3.6.1.4.1.5923.1.1.1.1</code>, <code>eduPersonAffiliation</code></td>
+<td data-label="SESAME name"><code>affiliations</code></td>
+<td data-label="SAML attribute names (default)"><code>urn:<wbr>oid:<wbr>1.3.6.1.4.1.5923.1.1.1.1</code>, <code>eduPersonAffilia<wbr>tion</code></td>
 </tr>
 <tr>
-<td><code>eppn</code></td>
-<td><code>urn:oid:1.3.6.1.4.1.5923.1.1.1.6</code>, <code>eduPersonPrincipalName</code></td>
+<td data-label="SESAME name"><code>eppn</code></td>
+<td data-label="SAML attribute names (default)"><code>urn:<wbr>oid:<wbr>1.3.6.1.4.1.5923.1.1.1.6</code>, <code>eduPersonPrincip<wbr>alName</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -264,14 +264,14 @@ SESAME_SAML_CACHE_STORE=redis
 </thead>
 <tbody>
 <tr>
-<td><code>POST /login/saml/acs</code></td>
-<td><code>sesame.saml.acs</code></td>
-<td>Parks the IdP's Response and answers 303 to <code>/login?saml_handle=...</code>; an unusable POST gets a plain 400. No session, no CSRF token (the IdP cannot send one).</td>
+<td data-label="Route"><code>POST /login/saml/acs</code></td>
+<td data-label="Name"><code>sesame.saml.acs</code></td>
+<td data-label="What it does">Parks the IdP's Response and answers 303 to <code>/<wbr>login?saml_<wbr>handle=...</code>; an unusable POST gets a plain 400. No session, no CSRF token (the IdP cannot send one).</td>
 </tr>
 <tr>
-<td><code>GET /login/saml/metadata</code></td>
-<td><code>sesame.saml.metadata</code></td>
-<td>The SP metadata as <code>application/samlmetadata+xml</code>.</td>
+<td data-label="Route"><code>GET /login/saml/metadata</code></td>
+<td data-label="Name"><code>sesame.<wbr>saml.<wbr>metadata</code></td>
+<td data-label="What it does">The SP metadata as <code>application/<wbr>samlmetadata+xml</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -304,124 +304,124 @@ them with.</li>
 </thead>
 <tbody>
 <tr>
-<td><code>saml.sp.entity_id</code></td>
-<td><code>SESAME_SAML_SP_ENTITY_ID</code></td>
-<td>Laravel: <code>/login/saml/metadata</code></td>
-<td>The SP's entity ID, as the IdP knows the app. Required in raw PHP.</td>
+<td data-label="Key"><code>saml.sp.entity_id</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>SP_<wbr>ENTITY_<wbr>ID</code></td>
+<td data-label="Default">Laravel: <code>/<wbr>login/<wbr>saml/<wbr>metadata</code></td>
+<td data-label="Meaning">The SP's entity ID, as the IdP knows the app. Required in raw PHP.</td>
 </tr>
 <tr>
-<td><code>saml.sp.acs_url</code></td>
-<td><code>SESAME_SAML_SP_ACS_URL</code></td>
-<td>Laravel: <code>/login/saml/acs</code></td>
-<td>Where the IdP posts its Response. https, or <code>http://localhost</code> for development. Required in raw PHP.</td>
+<td data-label="Key"><code>saml.sp.acs_url</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>SP_<wbr>ACS_<wbr>URL</code></td>
+<td data-label="Default">Laravel: <code>/login/saml/acs</code></td>
+<td data-label="Meaning">Where the IdP posts its Response. https, or <code>http://<wbr>localhost</code> for development. Required in raw PHP.</td>
 </tr>
 <tr>
-<td><code>saml.service_url</code></td>
-<td><code>SESAME_SAML_SERVICE_URL</code></td>
-<td>Laravel: <code>/login</code></td>
-<td>The login URL, where a sign-in starts and finishes; every return-to must stay on its host. Required in raw PHP.</td>
+<td data-label="Key"><code>saml.service_url</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>SERVICE_<wbr>URL</code></td>
+<td data-label="Default">Laravel: <code>/login</code></td>
+<td data-label="Meaning">The login URL, where a sign-in starts and finishes; every return-to must stay on its host. Required in raw PHP.</td>
 </tr>
 <tr>
-<td><code>saml.sp.cert_file</code>, <code>saml.sp.key_file</code></td>
-<td><code>SESAME_SAML_SP_CERT_FILE</code>, <code>SESAME_SAML_SP_KEY_FILE</code></td>
-<td>none</td>
-<td>The SP's PEM certificate and private key, as file paths; set both or neither. The key must match the certificate. Never inline, never logged: the key is held in a <code>SensitiveParameterValue</code>.</td>
+<td data-label="Key"><code>saml.sp.cert_file</code>, <code>saml.sp.key_file</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>SP_<wbr>CERT_<wbr>FILE</code>, <code>SESAME_<wbr>SAML_<wbr>SP_<wbr>KEY_<wbr>FILE</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The SP's PEM certificate and private key, as file paths; set both or neither. The key must match the certificate. Never inline, never logged: the key is held in a <code>SensitiveParamet<wbr>erValue</code>.</td>
 </tr>
 <tr>
-<td><code>saml.sign_authn_requests</code></td>
-<td><code>SESAME_SAML_SIGN_AUTHN_REQUESTS</code></td>
-<td><code>false</code></td>
-<td>Sign the AuthnRequest (RSA-SHA256). Needs the SP key pair.</td>
+<td data-label="Key"><code>saml.sign_authn_requests</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>SIGN_<wbr>AUTHN_<wbr>REQUESTS</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Sign the AuthnRequest (RSA-SHA256). Needs the SP key pair.</td>
 </tr>
 <tr>
-<td><code>saml.want_messages_signed</code></td>
-<td><code>SESAME_SAML_WANT_MESSAGES_SIGNED</code></td>
-<td><code>false</code></td>
-<td>Also require a signed Response. The assertion signature is required either way.</td>
+<td data-label="Key"><code>saml.want_messages_signed</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>WANT_<wbr>MESSAGES_<wbr>SIGNED</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Also require a signed Response. The assertion signature is required either way.</td>
 </tr>
 <tr>
-<td><code>saml.idp.metadata_url</code></td>
-<td><code>SESAME_SAML_IDP_METADATA_URL</code></td>
-<td>none</td>
-<td>The IdP's metadata, https only, fetched without following redirects and cached. Set this or the file.</td>
+<td data-label="Key"><code>saml.idp.metadata_url</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>IDP_<wbr>METADATA_<wbr>URL</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The IdP's metadata, https only, fetched without following redirects and cached. Set this or the file.</td>
 </tr>
 <tr>
-<td><code>saml.idp.metadata_file</code></td>
-<td><code>SESAME_SAML_IDP_METADATA_FILE</code></td>
-<td>none</td>
-<td>The IdP's metadata XML as a file, read at boot (a bad file stops the app). Set this or the URL.</td>
+<td data-label="Key"><code>saml.idp.metadata_file</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>IDP_<wbr>METADATA_<wbr>FILE</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The IdP's metadata XML as a file, read at boot (a bad file stops the app). Set this or the URL.</td>
 </tr>
 <tr>
-<td><code>saml.idp.entity_id</code></td>
-<td><code>SESAME_SAML_IDP_ENTITY_ID</code></td>
-<td>none</td>
-<td>Which IdP in the metadata to trust; required when the document holds more than one. No default WSU IdP.</td>
+<td data-label="Key"><code>saml.idp.entity_id</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>IDP_<wbr>ENTITY_<wbr>ID</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">Which IdP in the metadata to trust; required when the document holds more than one. No default WSU IdP.</td>
 </tr>
 <tr>
-<td><code>saml.idp.cert_file</code></td>
-<td><code>SESAME_SAML_IDP_CERT_FILE</code></td>
-<td>the metadata's signing certificates</td>
-<td>Pin the IdP's signing certificate.</td>
+<td data-label="Key"><code>saml.idp.cert_file</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>IDP_<wbr>CERT_<wbr>FILE</code></td>
+<td data-label="Default">the metadata's signing certificates</td>
+<td data-label="Meaning">Pin the IdP's signing certificate.</td>
 </tr>
 <tr>
-<td><code>saml.attributes</code></td>
-<td><code>SESAME_SAML_ATTRIBUTE_ACCESSID</code>, <code>_EMAIL</code>, <code>_NAME</code>, <code>_AFFILIATIONS</code>, <code>_EPPN</code></td>
-<td>the table above</td>
-<td>SESAME's name to SAML attribute names, comma-separated; an empty value keeps the default for that name.</td>
+<td data-label="Key"><code>saml.attributes</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>ATTRIBUTE_<wbr>ACCESSID</code>, <code>_EMAIL</code>, <code>_NAME</code>, <code>_AFFILIATIONS</code>, <code>_EPPN</code></td>
+<td data-label="Default">the table above</td>
+<td data-label="Meaning">SESAME's name to SAML attribute names, comma-separated; an empty value keeps the default for that name.</td>
 </tr>
 <tr>
-<td><code>saml.username_attribute</code></td>
-<td><code>SESAME_SAML_USERNAME_ATTRIBUTE</code></td>
-<td><code>accessid</code></td>
-<td>Which mapped attribute becomes the username.</td>
+<td data-label="Key"><code>saml.username_attribute</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>USERNAME_<wbr>ATTRIBUTE</code></td>
+<td data-label="Default"><code>accessid</code></td>
+<td data-label="Meaning">Which mapped attribute becomes the username.</td>
 </tr>
 <tr>
-<td><code>saml.mfa_contexts</code></td>
-<td><code>SESAME_SAML_MFA_CONTEXTS</code></td>
-<td><code>https://refeds.org/profile/mfa</code></td>
-<td>AuthnContextClassRef values that count as MFA.</td>
+<td data-label="Key"><code>saml.mfa_contexts</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>MFA_<wbr>CONTEXTS</code></td>
+<td data-label="Default"><code>https://<wbr>refeds.<wbr>org/<wbr>profile/<wbr>mfa</code></td>
+<td data-label="Meaning">AuthnContextClassRef values that count as MFA.</td>
 </tr>
 <tr>
-<td><code>saml.assume_mfa</code></td>
-<td><code>SESAME_SAML_ASSUME_MFA</code></td>
-<td><code>false</code></td>
-<td>Count every sign-in as MFA, when the IdP enforces it for this SP.</td>
+<td data-label="Key"><code>saml.assume_mfa</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>ASSUME_<wbr>MFA</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Count every sign-in as MFA, when the IdP enforces it for this SP.</td>
 </tr>
 <tr>
-<td><code>saml.authn_context</code></td>
-<td><code>SESAME_SAML_AUTHN_CONTEXT</code></td>
-<td>none</td>
-<td>AuthnContextClassRef values to request (a RequestedAuthnContext); none is sent by default.</td>
+<td data-label="Key"><code>saml.authn_context</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>AUTHN_<wbr>CONTEXT</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">AuthnContextClassRef values to request (a RequestedAuthnContext); none is sent by default.</td>
 </tr>
 <tr>
-<td><code>saml.leeway_seconds</code></td>
-<td><code>SESAME_SAML_LEEWAY_SECONDS</code></td>
-<td><code>60</code></td>
-<td>Clock skew on the IssueInstant and the step-up checks, 0 to 180 seconds. php-saml's own conditions allow a fixed 180.</td>
+<td data-label="Key"><code>saml.leeway_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>LEEWAY_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Meaning">Clock skew on the IssueInstant and the step-up checks, 0 to 180 seconds. php-saml's own conditions allow a fixed 180.</td>
 </tr>
 <tr>
-<td><code>saml.max_assertion_age_seconds</code></td>
-<td><code>SESAME_SAML_MAX_ASSERTION_AGE_SECONDS</code></td>
-<td><code>300</code></td>
-<td>The oldest an assertion may be, by its IssueInstant, 30 to 3600 seconds.</td>
+<td data-label="Key"><code>saml.max_assertion_age_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>MAX_<wbr>ASSERTION_<wbr>AGE_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>300</code></td>
+<td data-label="Meaning">The oldest an assertion may be, by its IssueInstant, 30 to 3600 seconds.</td>
 </tr>
 <tr>
-<td><code>saml.metadata_cache_ttl_seconds</code></td>
-<td><code>SESAME_SAML_METADATA_CACHE_TTL_SECONDS</code></td>
-<td><code>3600</code></td>
-<td>How long fetched metadata is kept, 60 to 86400 seconds.</td>
+<td data-label="Key"><code>saml.metadata_cache_ttl_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>METADATA_<wbr>CACHE_<wbr>TTL_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>3600</code></td>
+<td data-label="Meaning">How long fetched metadata is kept, 60 to 86400 seconds.</td>
 </tr>
 <tr>
-<td><code>saml.request_ttl_seconds</code></td>
-<td>none</td>
-<td><code>600</code></td>
-<td>How long a started sign-in may take, 60 to 3600 seconds.</td>
+<td data-label="Key"><code>saml.request_ttl_seconds</code></td>
+<td data-label="Env">none</td>
+<td data-label="Default"><code>600</code></td>
+<td data-label="Meaning">How long a started sign-in may take, 60 to 3600 seconds.</td>
 </tr>
 <tr>
-<td><code>saml.cache_store</code></td>
-<td><code>SESAME_SAML_CACHE_STORE</code></td>
-<td>the default store</td>
-<td>Laravel only. Must be shared by every web server of the app.</td>
+<td data-label="Key"><code>saml.cache_store</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SAML_<wbr>CACHE_<wbr>STORE</code></td>
+<td data-label="Default">the default store</td>
+<td data-label="Meaning">Laravel only. Must be shared by every web server of the app.</td>
 </tr>
 </tbody>
 </table></div>
@@ -437,52 +437,52 @@ parentheses, never a value from the XML:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>saml.acs</code></td>
-<td>The ACS got no usable <code>SAMLResponse</code> (not a POST, empty, too large, not base64).</td>
+<td data-label="Reason"><code>saml.acs</code></td>
+<td data-label="What happened">The ACS got no usable <code>SAMLResponse</code> (not a POST, empty, too large, not base64).</td>
 </tr>
 <tr>
-<td><code>saml.handle</code></td>
-<td>The <code>saml_handle</code> is unknown, used, or older than two minutes.</td>
+<td data-label="Reason"><code>saml.handle</code></td>
+<td data-label="What happened">The <code>saml_handle</code> is unknown, used, or older than two minutes.</td>
 </tr>
 <tr>
-<td><code>saml.response</code></td>
-<td>The Response is not well-formed XML, or carries a DOCTYPE.</td>
+<td data-label="Reason"><code>saml.response</code></td>
+<td data-label="What happened">The Response is not well-formed XML, or carries a DOCTYPE.</td>
 </tr>
 <tr>
-<td><code>saml.unsolicited</code></td>
-<td>The Response answers no request (IdP-initiated).</td>
+<td data-label="Reason"><code>saml.<wbr>unsolicited</code></td>
+<td data-label="What happened">The Response answers no request (IdP-initiated).</td>
 </tr>
 <tr>
-<td><code>saml.in_response_to</code></td>
-<td>It answers a request this browser did not send, or one already used or expired.</td>
+<td data-label="Reason"><code>saml.<wbr>in_<wbr>response_<wbr>to</code></td>
+<td data-label="What happened">It answers a request this browser did not send, or one already used or expired.</td>
 </tr>
 <tr>
-<td><code>saml.invalid: &lt;code&gt;</code></td>
-<td>php-saml refused it; the code is its <code>ValidationError</code> name, for example <code>no_signed_assertion</code>, <code>invalid_signature</code>, <code>wrong_audience</code>, <code>wrong_issuer</code>, <code>wrong_destination</code>, <code>assertion_expired</code> or <code>wrong_number_of_assertions</code>.</td>
+<td data-label="Reason"><code>saml.<wbr>invalid: &lt;code&gt;</code></td>
+<td data-label="What happened">php-saml refused it; the code is its <code>ValidationError</code> name, for example <code>no_<wbr>signed_<wbr>assertion</code>, <code>invalid_<wbr>signature</code>, <code>wrong_audience</code>, <code>wrong_issuer</code>, <code>wrong_<wbr>destination</code>, <code>assertion_<wbr>expired</code> or <code>wrong_<wbr>number_<wbr>of_<wbr>assertions</code>.</td>
 </tr>
 <tr>
-<td><code>saml.algorithm</code></td>
-<td>A signature or digest outside SHA-2.</td>
+<td data-label="Reason"><code>saml.algorithm</code></td>
+<td data-label="What happened">A signature or digest outside SHA-2.</td>
 </tr>
 <tr>
-<td><code>saml.issue_instant</code>, <code>saml.too_old</code></td>
-<td>The IssueInstant is in the future beyond the leeway, or older than the maximum age.</td>
+<td data-label="Reason"><code>saml.<wbr>issue_<wbr>instant</code>, <code>saml.too_old</code></td>
+<td data-label="What happened">The IssueInstant is in the future beyond the leeway, or older than the maximum age.</td>
 </tr>
 <tr>
-<td><code>saml.replay</code></td>
-<td>The assertion ID was accepted before.</td>
+<td data-label="Reason"><code>saml.replay</code></td>
+<td data-label="What happened">The assertion ID was accepted before.</td>
 </tr>
 <tr>
-<td><code>saml.step_up</code></td>
-<td>A step-up sign-in was not fresh.</td>
+<td data-label="Reason"><code>saml.step_up</code></td>
+<td data-label="What happened">A step-up sign-in was not fresh.</td>
 </tr>
 <tr>
-<td><code>saml.missing_attribute</code></td>
-<td>The username attribute is missing.</td>
+<td data-label="Reason"><code>saml.<wbr>missing_<wbr>attribute</code></td>
+<td data-label="What happened">The username attribute is missing.</td>
 </tr>
 <tr>
-<td><code>saml.metadata</code></td>
-<td>The IdP metadata could not be fetched or used.</td>
+<td data-label="Reason"><code>saml.metadata</code></td>
+<td data-label="What happened">The IdP metadata could not be fetched or used.</td>
 </tr>
 </tbody>
 </table></div>

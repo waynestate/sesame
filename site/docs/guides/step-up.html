@@ -8,10 +8,10 @@
 <meta name="description" content="Send the user back through a stronger sign-in mid-session, with the prompt, max_age, acr_values and claims parameters a step-up request adds.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="step-up.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -83,28 +83,28 @@ $user = sesame_require_context('c1');
 </thead>
 <tbody>
 <tr>
-<td><code>oidc.step_up.prompt</code></td>
-<td><code>SESAME_OIDC_STEP_UP_PROMPT</code></td>
-<td><code>login</code></td>
-<td>Sent on a step-up only; <code>login</code> or empty.</td>
+<td data-label="Key"><code>oidc.step_up.prompt</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>PROMPT</code></td>
+<td data-label="Default"><code>login</code></td>
+<td data-label="Meaning">Sent on a step-up only; <code>login</code> or empty.</td>
 </tr>
 <tr>
-<td><code>oidc.step_up.max_age</code></td>
-<td><code>SESAME_OIDC_STEP_UP_MAX_AGE</code></td>
-<td>none (300 enforced)</td>
-<td>Seconds; sent on a step-up only, and enforced on <code>auth_time</code>. Unset, it is not sent, but a step-up <code>auth_time</code> older than 300 seconds still fails.</td>
+<td data-label="Key"><code>oidc.step_up.max_age</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>MAX_<wbr>AGE</code></td>
+<td data-label="Default">none (300 enforced)</td>
+<td data-label="Meaning">Seconds; sent on a step-up only, and enforced on <code>auth_time</code>. Unset, it is not sent, but a step-up <code>auth_time</code> older than 300 seconds still fails.</td>
 </tr>
 <tr>
-<td><code>oidc.step_up.acr_values</code></td>
-<td><code>SESAME_OIDC_STEP_UP_ACR_VALUES</code></td>
-<td>none</td>
-<td>Sent on a step-up only.</td>
+<td data-label="Key"><code>oidc.step_up.acr_values</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>ACR_<wbr>VALUES</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">Sent on a step-up only.</td>
 </tr>
 <tr>
-<td><code>oidc.step_up.claims</code></td>
-<td><code>SESAME_OIDC_STEP_UP_CLAIMS</code></td>
-<td>none</td>
-<td>A JSON object (for example an <code>acrs</code> request for an Entra authentication context), sent on a step-up only.</td>
+<td data-label="Key"><code>oidc.step_up.claims</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OIDC_<wbr>STEP_<wbr>UP_<wbr>CLAIMS</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">A JSON object (for example an <code>acrs</code> request for an Entra authentication context), sent on a step-up only.</td>
 </tr>
 </tbody>
 </table></div>

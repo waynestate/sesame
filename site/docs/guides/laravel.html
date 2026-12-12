@@ -8,10 +8,10 @@
 <meta name="description" content="The Laravel adapter binds the core into the container, registers the middleware aliases and the login and logout routes, and holds no rules of its own.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="laravel.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -65,232 +65,232 @@
 </thead>
 <tbody>
 <tr>
-<td><code>driver</code></td>
-<td><code>SESAME_DRIVER</code></td>
-<td><code>cas</code></td>
-<td><code>cas</code>, <code>gateway</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code> or <code>fake</code>. The oidc keys are in <a href="driver-oidc.html">The oidc driver</a>, the saml keys in <a href="driver-saml.html">The saml driver</a>.</td>
+<td data-label="Key"><code>driver</code></td>
+<td data-label="Env"><code>SESAME_DRIVER</code></td>
+<td data-label="Default"><code>cas</code></td>
+<td data-label="Meaning"><code>cas</code>, <code>gateway</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code> or <code>fake</code>. The oidc keys are in <a href="driver-oidc.html">The oidc driver</a>, the saml keys in <a href="driver-saml.html">The saml driver</a>.</td>
 </tr>
 <tr>
-<td><code>cas.base_url</code></td>
-<td><code>SESAME_CAS_BASE_URL</code></td>
-<td>none</td>
-<td>The CAS server, an absolute https:// URL (<code>http://localhost</code> or <code>http://127.0.0.1</code> only in a local environment).</td>
+<td data-label="Key"><code>cas.base_url</code></td>
+<td data-label="Env"><code>SESAME_<wbr>CAS_<wbr>BASE_<wbr>URL</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The CAS server, an absolute https:// URL (<code>http://<wbr>localhost</code> or <code>http://<wbr>127.0.0.1</code> only in a local environment).</td>
 </tr>
 <tr>
-<td><code>cas.service_url</code></td>
-<td><code>SESAME_CAS_SERVICE_URL</code></td>
-<td>the app's <code>/login</code> route</td>
-<td>Where the server sends the user back to: an absolute https:// URL, or <code>http://localhost</code> or <code>http://127.0.0.1</code> in a local environment.</td>
+<td data-label="Key"><code>cas.service_url</code></td>
+<td data-label="Env"><code>SESAME_<wbr>CAS_<wbr>SERVICE_<wbr>URL</code></td>
+<td data-label="Default">the app's <code>/login</code> route</td>
+<td data-label="Meaning">Where the server sends the user back to: an absolute https:// URL, or <code>http://<wbr>localhost</code> or <code>http://<wbr>127.0.0.1</code> in a local environment.</td>
 </tr>
 <tr>
-<td><code>cas.protocol</code></td>
-<td><code>SESAME_CAS_PROTOCOL</code></td>
-<td><code>2.0</code></td>
-<td><code>3.0</code> or <code>2.0</code>.</td>
+<td data-label="Key"><code>cas.protocol</code></td>
+<td data-label="Env"><code>SESAME_<wbr>CAS_<wbr>PROTOCOL</code></td>
+<td data-label="Default"><code>2.0</code></td>
+<td data-label="Meaning"><code>3.0</code> or <code>2.0</code>.</td>
 </tr>
 <tr>
-<td><code>cas.assume_mfa</code></td>
-<td><code>SESAME_CAS_ASSUME_MFA</code></td>
-<td><code>false</code></td>
-<td>A successful validation counts as an MFA sign-in. On only when the CAS server enforces MFA for every sign-in.</td>
+<td data-label="Key"><code>cas.assume_mfa</code></td>
+<td data-label="Env"><code>SESAME_<wbr>CAS_<wbr>ASSUME_<wbr>MFA</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">A successful validation counts as an MFA sign-in. On only when the CAS server enforces MFA for every sign-in.</td>
 </tr>
 <tr>
-<td><code>fake.username</code></td>
-<td><code>SESAME_FAKE_USERNAME</code></td>
-<td>none</td>
-<td>The fake driver's username.</td>
+<td data-label="Key"><code>fake.username</code></td>
+<td data-label="Env"><code>SESAME_<wbr>FAKE_<wbr>USERNAME</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The fake driver's username.</td>
 </tr>
 <tr>
-<td><code>fake.allowed</code></td>
-<td><code>SESAME_FAKE_ALLOWED</code></td>
-<td><code>false</code></td>
-<td>Turns the fake driver on; honoured only when the environment is local or testing.</td>
+<td data-label="Key"><code>fake.allowed</code></td>
+<td data-label="Env"><code>SESAME_<wbr>FAKE_<wbr>ALLOWED</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Turns the fake driver on; honoured only when the environment is local or testing.</td>
 </tr>
 <tr>
-<td><code>gateway.header</code></td>
-<td><code>SESAME_GATEWAY_HEADER</code></td>
-<td><code>X-Sesame-Assertion</code></td>
-<td>The one header that holds the signed assertion.</td>
+<td data-label="Key"><code>gateway.header</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>HEADER</code></td>
+<td data-label="Default"><code>X-Sesame-Assertion</code></td>
+<td data-label="Meaning">The one header that holds the signed assertion.</td>
 </tr>
 <tr>
-<td><code>gateway.algorithm</code></td>
-<td><code>SESAME_GATEWAY_ALGORITHM</code></td>
-<td><code>ES256</code></td>
-<td><code>ES256</code>, <code>RS256</code> or <code>EdDSA</code>.</td>
+<td data-label="Key"><code>gateway.algorithm</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>ALGORITHM</code></td>
+<td data-label="Default"><code>ES256</code></td>
+<td data-label="Meaning"><code>ES256</code>, <code>RS256</code> or <code>EdDSA</code>.</td>
 </tr>
 <tr>
-<td><code>gateway.public_key</code></td>
-<td><code>SESAME_GATEWAY_PUBLIC_KEY</code></td>
-<td>none</td>
-<td>The gateway's public key. Required for the gateway driver.</td>
+<td data-label="Key"><code>gateway.public_key</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>PUBLIC_<wbr>KEY</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The gateway's public key. Required for the gateway driver.</td>
 </tr>
 <tr>
-<td><code>gateway.issuer</code></td>
-<td><code>SESAME_GATEWAY_ISSUER</code></td>
-<td>none</td>
-<td>The <code>iss</code> claim the assertion must carry. Required for the gateway driver.</td>
+<td data-label="Key"><code>gateway.issuer</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>ISSUER</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>iss</code> claim the assertion must carry. Required for the gateway driver.</td>
 </tr>
 <tr>
-<td><code>gateway.audience</code></td>
-<td><code>SESAME_GATEWAY_AUDIENCE</code></td>
-<td>none</td>
-<td>The <code>aud</code> claim the assertion must carry. Required for the gateway driver.</td>
+<td data-label="Key"><code>gateway.audience</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>AUDIENCE</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>aud</code> claim the assertion must carry. Required for the gateway driver.</td>
 </tr>
 <tr>
-<td><code>gateway.leeway_seconds</code></td>
-<td><code>SESAME_GATEWAY_LEEWAY_SECONDS</code></td>
-<td><code>30</code></td>
-<td>Clock skew allowed on the time-claim checks, in seconds.</td>
+<td data-label="Key"><code>gateway.leeway_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>LEEWAY_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>30</code></td>
+<td data-label="Meaning">Clock skew allowed on the time-claim checks, in seconds.</td>
 </tr>
 <tr>
-<td><code>gateway.trusted_proxies</code></td>
-<td><code>SESAME_GATEWAY_TRUSTED_PROXIES</code></td>
-<td>none</td>
-<td>Comma-separated CIDR ranges (or single IPs) the gateway proxy sits behind. Required for the gateway driver.</td>
+<td data-label="Key"><code>gateway.trusted_proxies</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>TRUSTED_<wbr>PROXIES</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">Comma-separated CIDR ranges (or single IPs) the gateway proxy sits behind. Required for the gateway driver.</td>
 </tr>
 <tr>
-<td><code>gateway.max_lifetime</code></td>
-<td><code>SESAME_GATEWAY_MAX_LIFETIME</code></td>
-<td><code>300</code></td>
-<td>The longest an assertion may live, in seconds.</td>
+<td data-label="Key"><code>gateway.max_lifetime</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>MAX_<wbr>LIFETIME</code></td>
+<td data-label="Default"><code>300</code></td>
+<td data-label="Meaning">The longest an assertion may live, in seconds.</td>
 </tr>
 <tr>
-<td><code>gateway.replay_store</code></td>
-<td><code>SESAME_GATEWAY_REPLAY_STORE</code></td>
-<td>the app's default cache store</td>
-<td>The cache store the used <code>jti</code>s are kept in (Laravel only).</td>
+<td data-label="Key"><code>gateway.replay_store</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>REPLAY_<wbr>STORE</code></td>
+<td data-label="Default">the app's default cache store</td>
+<td data-label="Meaning">The cache store the used <code>jti</code>s are kept in (Laravel only).</td>
 </tr>
 <tr>
-<td><code>gateway.allow_without_replay_guard</code></td>
-<td><code>SESAME_GATEWAY_ALLOW_WITHOUT_REPLAY_GUARD</code></td>
-<td><code>false</code></td>
-<td>Skip the replay guard. Local development only.</td>
+<td data-label="Key"><code>gateway.allow_without_replay_guard</code></td>
+<td data-label="Env"><code>SESAME_<wbr>GATEWAY_<wbr>ALLOW_<wbr>WITHOUT_<wbr>REPLAY_<wbr>GUARD</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Skip the replay guard. Local development only.</td>
 </tr>
 <tr>
-<td><code>oauth2.issuer</code></td>
-<td><code>SESAME_OAUTH2_ISSUER</code></td>
-<td>none</td>
-<td>The <code>iss</code> claim the token must carry. Required for the oauth2 driver.</td>
+<td data-label="Key"><code>oauth2.issuer</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>ISSUER</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>iss</code> claim the token must carry. Required for the oauth2 driver.</td>
 </tr>
 <tr>
-<td><code>oauth2.jwks_url</code></td>
-<td><code>SESAME_OAUTH2_JWKS_URL</code></td>
-<td>none</td>
-<td>The URL of the issuer's key set. Required for the oauth2 driver.</td>
+<td data-label="Key"><code>oauth2.jwks_url</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>JWKS_<wbr>URL</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The URL of the issuer's key set. Required for the oauth2 driver.</td>
 </tr>
 <tr>
-<td><code>oauth2.audience</code></td>
-<td><code>SESAME_OAUTH2_AUDIENCE</code></td>
-<td>none</td>
-<td>The <code>aud</code> claim the token must carry. Required for the oauth2 driver.</td>
+<td data-label="Key"><code>oauth2.audience</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>AUDIENCE</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>aud</code> claim the token must carry. Required for the oauth2 driver.</td>
 </tr>
 <tr>
-<td><code>oauth2.leeway_seconds</code></td>
-<td><code>SESAME_OAUTH2_LEEWAY_SECONDS</code></td>
-<td><code>60</code></td>
-<td>Clock skew allowed on the time-claim checks, in seconds.</td>
+<td data-label="Key"><code>oauth2.leeway_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>LEEWAY_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Meaning">Clock skew allowed on the time-claim checks, in seconds.</td>
 </tr>
 <tr>
-<td><code>oauth2.identity_claim</code></td>
-<td><code>SESAME_OAUTH2_IDENTITY_CLAIM</code></td>
-<td><code>preferred_username</code></td>
-<td>The claim the username comes from: <code>preferred_username</code> or <code>accessid</code>.</td>
+<td data-label="Key"><code>oauth2.identity_claim</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>IDENTITY_<wbr>CLAIM</code></td>
+<td data-label="Default"><code>preferred_<wbr>username</code></td>
+<td data-label="Meaning">The claim the username comes from: <code>preferred_<wbr>username</code> or <code>accessid</code>.</td>
 </tr>
 <tr>
-<td><code>oauth2.jwks_cache_ttl_seconds</code></td>
-<td><code>SESAME_OAUTH2_JWKS_CACHE_TTL_SECONDS</code></td>
-<td><code>3600</code></td>
-<td>How long the fetched key set is kept, in seconds.</td>
+<td data-label="Key"><code>oauth2.jwks_cache_ttl_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>JWKS_<wbr>CACHE_<wbr>TTL_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>3600</code></td>
+<td data-label="Meaning">How long the fetched key set is kept, in seconds.</td>
 </tr>
 <tr>
-<td><code>oauth2.jwks_store</code></td>
-<td><code>SESAME_OAUTH2_JWKS_STORE</code></td>
-<td>the app's default cache store</td>
-<td>The cache store the key set is kept in (Laravel only).</td>
+<td data-label="Key"><code>oauth2.jwks_store</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>JWKS_<wbr>STORE</code></td>
+<td data-label="Default">the app's default cache store</td>
+<td data-label="Meaning">The cache store the key set is kept in (Laravel only).</td>
 </tr>
 <tr>
-<td><code>oauth2.require_at_jwt</code></td>
-<td><code>SESAME_OAUTH2_REQUIRE_AT_JWT</code></td>
-<td><code>false</code></td>
-<td>Refuse a token whose <code>typ</code> header is not <code>at+jwt</code> (RFC 9068). Leave it off for Entra.</td>
+<td data-label="Key"><code>oauth2.require_at_jwt</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>REQUIRE_<wbr>AT_<wbr>JWT</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Refuse a token whose <code>typ</code> header is not <code>at+jwt</code> (RFC 9068). Leave it off for Entra.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_url</code></td>
-<td><code>SESAME_OAUTH2_INTROSPECTION_URL</code></td>
-<td>none</td>
-<td>The RFC 7662 endpoint for opaque bearer tokens. Leave it unset to keep the driver JWT-only.</td>
+<td data-label="Key"><code>oauth2.introspection_url</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>INTROSPECTION_<wbr>URL</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The RFC 7662 endpoint for opaque bearer tokens. Leave it unset to keep the driver JWT-only.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_client_id</code></td>
-<td><code>SESAME_OAUTH2_INTROSPECTION_CLIENT_ID</code></td>
-<td>none</td>
-<td>The client id sent as HTTP Basic auth to the introspection endpoint. Required when the URL is set.</td>
+<td data-label="Key"><code>oauth2.introspection_client_id</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>INTROSPECTION_<wbr>CLIENT_<wbr>ID</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The client id sent as HTTP Basic auth to the introspection endpoint. Required when the URL is set.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_client_secret</code></td>
-<td><code>SESAME_OAUTH2_INTROSPECTION_CLIENT_SECRET</code></td>
-<td>none</td>
-<td>The client secret sent as HTTP Basic auth to the introspection endpoint. Required when the URL is set.</td>
+<td data-label="Key"><code>oauth2.introspection_client_secret</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>INTROSPECTION_<wbr>CLIENT_<wbr>SECRET</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The client secret sent as HTTP Basic auth to the introspection endpoint. Required when the URL is set.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_cache_ttl_seconds</code></td>
-<td><code>SESAME_OAUTH2_INTROSPECTION_CACHE_TTL_SECONDS</code></td>
-<td><code>60</code></td>
-<td>How long an accepted introspection answer is kept, in seconds, capped by the token's <code>exp</code>. Zero disables the cache.</td>
+<td data-label="Key"><code>oauth2.introspection_cache_ttl_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>OAUTH2_<wbr>INTROSPECTION_<wbr>CACHE_<wbr>TTL_<wbr>SECONDS</code></td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Meaning">How long an accepted introspection answer is kept, in seconds, capped by the token's <code>exp</code>. Zero disables the cache.</td>
 </tr>
 <tr>
-<td><code>session.idle_minutes</code></td>
-<td><code>SESAME_SESSION_IDLE_MINUTES</code></td>
-<td><code>120</code></td>
-<td>Drop the session after this much quiet time, in minutes.</td>
+<td data-label="Key"><code>session.idle_minutes</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SESSION_<wbr>IDLE_<wbr>MINUTES</code></td>
+<td data-label="Default"><code>120</code></td>
+<td data-label="Meaning">Drop the session after this much quiet time, in minutes.</td>
 </tr>
 <tr>
-<td><code>session.absolute_minutes</code></td>
-<td><code>SESAME_SESSION_ABSOLUTE_MINUTES</code></td>
-<td><code>720</code></td>
-<td>End the session this long after sign-in, in minutes.</td>
+<td data-label="Key"><code>session.absolute_minutes</code></td>
+<td data-label="Env"><code>SESAME_<wbr>SESSION_<wbr>ABSOLUTE_<wbr>MINUTES</code></td>
+<td data-label="Default"><code>720</code></td>
+<td data-label="Meaning">End the session this long after sign-in, in minutes.</td>
 </tr>
 <tr>
-<td><code>mfa.max_age</code></td>
-<td><code>SESAME_MFA_MAX_AGE</code></td>
-<td><code>28800</code></td>
-<td>The longest a user's last MFA sign-in may be, in seconds.</td>
+<td data-label="Key"><code>mfa.max_age</code></td>
+<td data-label="Env"><code>SESAME_<wbr>MFA_<wbr>MAX_<wbr>AGE</code></td>
+<td data-label="Default"><code>28800</code></td>
+<td data-label="Meaning">The longest a user's last MFA sign-in may be, in seconds.</td>
 </tr>
 <tr>
-<td><code>mfa.on_failure</code></td>
-<td><code>SESAME_MFA_ON_FAILURE</code></td>
-<td><code>deny</code></td>
-<td><code>deny</code> answers a 403; <code>reauth</code> redirects to the login route.</td>
+<td data-label="Key"><code>mfa.on_failure</code></td>
+<td data-label="Env"><code>SESAME_<wbr>MFA_<wbr>ON_<wbr>FAILURE</code></td>
+<td data-label="Default"><code>deny</code></td>
+<td data-label="Meaning"><code>deny</code> answers a 403; <code>reauth</code> redirects to the login route.</td>
 </tr>
 <tr>
-<td><code>routes</code></td>
-<td><code>SESAME_ROUTES</code></td>
-<td><code>true</code></td>
-<td>Register the login and logout routes.</td>
+<td data-label="Key"><code>routes</code></td>
+<td data-label="Env"><code>SESAME_ROUTES</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="Meaning">Register the login and logout routes.</td>
 </tr>
 <tr>
-<td><code>route_prefix</code></td>
-<td><code>SESAME_ROUTE_PREFIX</code></td>
-<td>empty</td>
-<td>A path prefix for those routes, such as <code>_laravel</code> (<code>/_laravel/login</code>), for an app whose other half still owns <code>/login</code> (Booster's Laravel strangler). The route names stay the same, and the cas <code>service_url</code>, the oidc <code>redirect_uri</code> and the saml URLs default to the prefixed routes.</td>
+<td data-label="Key"><code>route_prefix</code></td>
+<td data-label="Env"><code>SESAME_<wbr>ROUTE_<wbr>PREFIX</code></td>
+<td data-label="Default">empty</td>
+<td data-label="Meaning">A path prefix for those routes, such as <code>_laravel</code> (<code>/_laravel/login</code>), for an app whose other half still owns <code>/login</code> (Booster's Laravel strangler). The route names stay the same, and the cas <code>service_url</code>, the oidc <code>redirect_uri</code> and the saml URLs default to the prefixed routes.</td>
 </tr>
 <tr>
-<td><code>revocation.path</code></td>
-<td><code>SESAME_REVOCATION_PATH</code></td>
-<td>empty</td>
-<td>A directory this app shares with another app on the same disk. A logout in either one writes a cutoff there, and both sign out any session made at or before it (<code>FileRevocationStore</code>). An app that binds its own <code>Waynestate\Sesame\RevocationStore</code> uses that instead.</td>
+<td data-label="Key"><code>revocation.path</code></td>
+<td data-label="Env"><code>SESAME_<wbr>REVOCATION_<wbr>PATH</code></td>
+<td data-label="Default">empty</td>
+<td data-label="Meaning">A directory this app shares with another app on the same disk. A logout in either one writes a cutoff there, and both sign out any session made at or before it (<code>FileRevocationStore</code>). An app that binds its own <code>Waynestate\Sesam<wbr>e\RevocationStor<wbr>e</code> uses that instead.</td>
 </tr>
 <tr>
-<td><code>revocation.ttl_seconds</code></td>
-<td><code>SESAME_REVOCATION_TTL</code></td>
-<td><code>2592000</code></td>
-<td>How long a cutoff is kept, in seconds: at least the absolute session lifetime.</td>
+<td data-label="Key"><code>revocation.ttl_seconds</code></td>
+<td data-label="Env"><code>SESAME_<wbr>REVOCATION_<wbr>TTL</code></td>
+<td data-label="Default"><code>2592000</code></td>
+<td data-label="Meaning">How long a cutoff is kept, in seconds: at least the absolute session lifetime.</td>
 </tr>
 <tr>
-<td><code>user_resolver</code></td>
-<td><code>SESAME_USER_RESOLVER</code></td>
-<td>none</td>
-<td>The class that resolves a verified identity to the app's user. Required. For a model with a static <code>findOrImportUser</code>, use the ready-made <code>\Waynestate\Sesame\Laravel\ModelUserResolver</code>.</td>
+<td data-label="Key"><code>user_resolver</code></td>
+<td data-label="Env"><code>SESAME_<wbr>USER_<wbr>RESOLVER</code></td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The class that resolves a verified identity to the app's user. Required. For a model with a static <code>findOrImportUser</code>, use the ready-made <code>\Waynestate\Sesa<wbr>me\Laravel\Model<wbr>UserResolver</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -307,29 +307,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>GET</code></td>
-<td><code>/login</code></td>
-<td><code>sesame.login</code></td>
+<td data-label="Method"><code>GET</code></td>
+<td data-label="Path"><code>/login</code></td>
+<td data-label="Name"><code>sesame.login</code></td>
 </tr>
 <tr>
-<td><code>POST</code></td>
-<td><code>/logout</code></td>
-<td><code>sesame.logout</code> (in the <code>web</code> group, so Laravel's CSRF check applies; a form needs <code>@csrf</code>)</td>
+<td data-label="Method"><code>POST</code></td>
+<td data-label="Path"><code>/logout</code></td>
+<td data-label="Name"><code>sesame.logout</code> (in the <code>web</code> group, so Laravel's CSRF check applies; a form needs <code>@csrf</code>)</td>
 </tr>
 <tr>
-<td><code>GET</code></td>
-<td><code>/login/callback</code></td>
-<td><code>sesame.callback</code> (oidc driver only)</td>
+<td data-label="Method"><code>GET</code></td>
+<td data-label="Path"><code>/login/callback</code></td>
+<td data-label="Name"><code>sesame.callback</code> (oidc driver only)</td>
 </tr>
 <tr>
-<td><code>POST</code></td>
-<td><code>/login/saml/acs</code></td>
-<td><code>sesame.saml.acs</code> (saml driver only; outside the <code>web</code> group, so no session and no CSRF token: the IdP's POST cannot carry either)</td>
+<td data-label="Method"><code>POST</code></td>
+<td data-label="Path"><code>/login/saml/acs</code></td>
+<td data-label="Name"><code>sesame.saml.acs</code> (saml driver only; outside the <code>web</code> group, so no session and no CSRF token: the IdP's POST cannot carry either)</td>
 </tr>
 <tr>
-<td><code>GET</code></td>
-<td><code>/login/saml/metadata</code></td>
-<td><code>sesame.saml.metadata</code> (saml driver only; the SP metadata)</td>
+<td data-label="Method"><code>GET</code></td>
+<td data-label="Path"><code>/<wbr>login/<wbr>saml/<wbr>metadata</code></td>
+<td data-label="Name"><code>sesame.<wbr>saml.<wbr>metadata</code> (saml driver only; the SP metadata)</td>
 </tr>
 </tbody>
 </table></div>
@@ -421,46 +421,46 @@
 </thead>
 <tbody>
 <tr>
-<td>Driver</td>
-<td>the driver builds from <code>config/sesame.php</code></td>
-<td></td>
-<td>it does not (the line gives the reason; the fake driver outside local or testing, or without <code>SESAME_FAKE_ALLOWED</code>, is one)</td>
+<td data-label="Line">Driver</td>
+<td data-label="OK">the driver builds from <code>config/<wbr>sesame.<wbr>php</code></td>
+<td data-label="WARN"></td>
+<td data-label="FAIL">it does not (the line gives the reason; the fake driver outside local or testing, or without <code>SESAME_<wbr>FAKE_<wbr>ALLOWED</code>, is one)</td>
 </tr>
 <tr>
-<td>User resolver</td>
-<td><code>sesame.user_resolver</code> names a class that implements <code>Waynestate\Sesame\UserResolver</code></td>
-<td></td>
-<td>it is empty, or names something else</td>
+<td data-label="Line">User resolver</td>
+<td data-label="OK"><code>sesame.<wbr>user_<wbr>resolver</code> names a class that implements <code>Waynestate\Sesam<wbr>e\UserResolver</code></td>
+<td data-label="WARN"></td>
+<td data-label="FAIL">it is empty, or names something else</td>
 </tr>
 <tr>
-<td>Session driver</td>
-<td><code>file</code>, <code>database</code>, <code>redis</code> or any other store</td>
-<td><code>cookie</code> (the whole session lives in the browser)</td>
-<td><code>array</code> (the session ends with the request, so a sign-in never sticks)</td>
+<td data-label="Line">Session driver</td>
+<td data-label="OK"><code>file</code>, <code>database</code>, <code>redis</code> or any other store</td>
+<td data-label="WARN"><code>cookie</code> (the whole session lives in the browser)</td>
+<td data-label="FAIL"><code>array</code> (the session ends with the request, so a sign-in never sticks)</td>
 </tr>
 <tr>
-<td>HttpOnly</td>
-<td><code>session.http_only</code> is <code>true</code></td>
-<td></td>
-<td>anything else</td>
+<td data-label="Line">HttpOnly</td>
+<td data-label="OK"><code>session.<wbr>http_<wbr>only</code> is <code>true</code></td>
+<td data-label="WARN"></td>
+<td data-label="FAIL">anything else</td>
 </tr>
 <tr>
-<td>SameSite</td>
-<td><code>lax</code></td>
-<td><code>none</code>, or no value</td>
-<td><code>strict</code> (the identity provider's return is a cross-site <code>GET</code>, which drops a <code>Strict</code> cookie)</td>
+<td data-label="Line">SameSite</td>
+<td data-label="OK"><code>lax</code></td>
+<td data-label="WARN"><code>none</code>, or no value</td>
+<td data-label="FAIL"><code>strict</code> (the identity provider's return is a cross-site <code>GET</code>, which drops a <code>Strict</code> cookie)</td>
 </tr>
 <tr>
-<td>Secure</td>
-<td><code>true</code></td>
-<td>unset (it follows each request's scheme), or <code>false</code> outside production</td>
-<td><code>false</code> in production</td>
+<td data-label="Line">Secure</td>
+<td data-label="OK"><code>true</code></td>
+<td data-label="WARN">unset (it follows each request's scheme), or <code>false</code> outside production</td>
+<td data-label="FAIL"><code>false</code> in production</td>
 </tr>
 <tr>
-<td>Session lifetime</td>
-<td><code>session.lifetime</code> is at least <code>sesame.session.idle_minutes</code>, or the session ends when the browser closes</td>
-<td>Laravel drops a quiet session before SESAME's idle timeout would</td>
-<td></td>
+<td data-label="Line">Session lifetime</td>
+<td data-label="OK"><code>session.<wbr>lifetime</code> is at least <code>sesame.<wbr>session.<wbr>idle_<wbr>minutes</code>, or the session ends when the browser closes</td>
+<td data-label="WARN">Laravel drops a quiet session before SESAME's idle timeout would</td>
+<td data-label="FAIL"></td>
 </tr>
 </tbody>
 </table></div>

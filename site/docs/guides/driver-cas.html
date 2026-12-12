@@ -8,10 +8,10 @@
 <meta name="description" content="Sign in against a CAS server, CAS 2.0 against Academica by default, with no per-app Entra registration.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="driver-cas.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -104,40 +104,40 @@ $driver = DriverFactory::make($config, $http, new Psr17Factory(), null, null, nu
 </thead>
 <tbody>
 <tr>
-<td><code>cas.base_url</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>The CAS server, an absolute https:// URL (<code>http://localhost</code> only in a local environment), including the path the CAS server lives under (for Academica, <code>/cas</code>).</td>
+<td data-label="Key"><code>cas.base_url</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The CAS server, an absolute https:// URL (<code>http://<wbr>localhost</code> only in a local environment), including the path the CAS server lives under (for Academica, <code>/cas</code>).</td>
 </tr>
 <tr>
-<td><code>cas.service_url</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>Where the server sends the user back to: an absolute https:// URL, or <code>http://localhost</code> or <code>http://127.0.0.1</code> in a local environment.</td>
+<td data-label="Key"><code>cas.service_url</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">Where the server sends the user back to: an absolute https:// URL, or <code>http://<wbr>localhost</code> or <code>http://<wbr>127.0.0.1</code> in a local environment.</td>
 </tr>
 <tr>
-<td><code>cas.protocol</code></td>
-<td>No</td>
-<td><code>2.0</code></td>
-<td><code>3.0</code> or <code>2.0</code>.</td>
+<td data-label="Key"><code>cas.protocol</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>2.0</code></td>
+<td data-label="Meaning"><code>3.0</code> or <code>2.0</code>.</td>
 </tr>
 <tr>
-<td><code>cas.renew</code></td>
-<td>No</td>
-<td><code>false</code></td>
-<td>Send <code>renew</code> on login and validation, so the CAS server requires a fresh, direct login.</td>
+<td data-label="Key"><code>cas.renew</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Send <code>renew</code> on login and validation, so the CAS server requires a fresh, direct login.</td>
 </tr>
 <tr>
-<td><code>cas.assume_mfa</code></td>
-<td>No</td>
-<td><code>false</code></td>
-<td>A successful validation counts as an MFA sign-in: the identity's <code>amr</code> includes <code>mfa</code>. On only when the CAS server enforces MFA for every sign-in.</td>
+<td data-label="Key"><code>cas.assume_mfa</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">A successful validation counts as an MFA sign-in: the identity's <code>amr</code> includes <code>mfa</code>. On only when the CAS server enforces MFA for every sign-in.</td>
 </tr>
 <tr>
-<td><code>cas.require_pending_login</code></td>
-<td>No</td>
-<td><code>true</code></td>
-<td>Bind each sign-in to the browser that started it (blocks login CSRF). Off only for an app that must accept a ticket for a login it did not start, a link from the CAS login page.</td>
+<td data-label="Key"><code>cas.require_pending_login</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="Meaning">Bind each sign-in to the browser that started it (blocks login CSRF). Off only for an app that must accept a ticket for a login it did not start, a link from the CAS login page.</td>
 </tr>
 </tbody>
 </table></div>

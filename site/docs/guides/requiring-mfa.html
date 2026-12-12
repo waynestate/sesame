@@ -8,10 +8,10 @@
 <meta name="description" content="Require proof that the user&#039;s MFA is still good, and pick what happens when the check fails: deny with 403, or send the user back to login.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="requiring-mfa.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -60,29 +60,29 @@
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td><code>NO_AUTH_TIME</code></td>
-<td>The identity has no <code>authTime</code>.</td>
+<td data-label="Order">1</td>
+<td data-label="Reason"><code>NO_AUTH_TIME</code></td>
+<td data-label="When">The identity has no <code>authTime</code>.</td>
 </tr>
 <tr>
-<td>2</td>
-<td><code>FUTURE_AUTH_TIME</code></td>
-<td><code>authTime</code> sits more than 60 seconds in the future (a clock problem).</td>
+<td data-label="Order">2</td>
+<td data-label="Reason"><code>FUTURE_<wbr>AUTH_<wbr>TIME</code></td>
+<td data-label="When"><code>authTime</code> sits more than 60 seconds in the future (a clock problem).</td>
 </tr>
 <tr>
-<td>3</td>
-<td><code>TOO_OLD</code></td>
-<td><code>authTime</code> is older than the allowed age.</td>
+<td data-label="Order">3</td>
+<td data-label="Reason"><code>TOO_OLD</code></td>
+<td data-label="When"><code>authTime</code> is older than the allowed age.</td>
 </tr>
 <tr>
-<td>4</td>
-<td><code>NO_MFA_METHOD</code></td>
-<td>The <code>amr</code> list carries no method that counts as MFA.</td>
+<td data-label="Order">4</td>
+<td data-label="Reason"><code>NO_MFA_METHOD</code></td>
+<td data-label="When">The <code>amr</code> list carries no method that counts as MFA.</td>
 </tr>
 <tr>
-<td>5</td>
-<td><code>SATISFIED</code></td>
-<td>All of the above pass.</td>
+<td data-label="Order">5</td>
+<td data-label="Reason"><code>SATISFIED</code></td>
+<td data-label="When">All of the above pass.</td>
 </tr>
 </tbody>
 </table></div>
@@ -98,32 +98,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mfa</code></td>
-<td>A generic MFA step.</td>
+<td data-label="MFA method"><code>mfa</code></td>
+<td data-label="Meaning">A generic MFA step.</td>
 </tr>
 <tr>
-<td><code>otp</code></td>
-<td>A one-time password.</td>
+<td data-label="MFA method"><code>otp</code></td>
+<td data-label="Meaning">A one-time password.</td>
 </tr>
 <tr>
-<td><code>hwk</code></td>
-<td>A hardware key.</td>
+<td data-label="MFA method"><code>hwk</code></td>
+<td data-label="Meaning">A hardware key.</td>
 </tr>
 <tr>
-<td><code>swk</code></td>
-<td>A software key.</td>
+<td data-label="MFA method"><code>swk</code></td>
+<td data-label="Meaning">A software key.</td>
 </tr>
 <tr>
-<td><code>fido</code></td>
-<td>A FIDO/WebAuthn assertion.</td>
+<td data-label="MFA method"><code>fido</code></td>
+<td data-label="Meaning">A FIDO/WebAuthn assertion.</td>
 </tr>
 <tr>
-<td><code>sms</code></td>
-<td>A one-time code by SMS.</td>
+<td data-label="MFA method"><code>sms</code></td>
+<td data-label="Meaning">A one-time code by SMS.</td>
 </tr>
 <tr>
-<td><code>pop</code></td>
-<td>A possession proof.</td>
+<td data-label="MFA method"><code>pop</code></td>
+<td data-label="Meaning">A possession proof.</td>
 </tr>
 </tbody>
 </table></div>

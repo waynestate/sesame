@@ -8,10 +8,10 @@
 <meta name="description" content="Apps that sign people in through the old Wayne Auth SSO cookie can move to SESAME&#039;s CAS sign-in by changing one line, through a bridge that keeps the old WayneAuth class&#039;s calls.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="moving-off-wayne-auth.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -114,34 +114,34 @@ require_once('config/sesame.php');
 </thead>
 <tbody>
 <tr>
-<td><code>$http</code></td>
-<td>Guzzle, 10 second timeout, redirects off</td>
-<td>The PSR-18 client for the ticket check</td>
+<td data-label="Argument"><code>$http</code></td>
+<td data-label="Default">Guzzle, 10 second timeout, redirects off</td>
+<td data-label="What it does">The PSR-18 client for the ticket check</td>
 </tr>
 <tr>
-<td><code>$requests</code></td>
-<td>nyholm/psr7's factory</td>
-<td>The PSR-17 request factory</td>
+<td data-label="Argument"><code>$requests</code></td>
+<td data-label="Default">nyholm/psr7's factory</td>
+<td data-label="What it does">The PSR-17 request factory</td>
 </tr>
 <tr>
-<td><code>$resolver</code></td>
-<td>the verified username</td>
-<td>Your <code>UserResolver</code>, when the app wants its own user object stored in the session</td>
+<td data-label="Argument"><code>$resolver</code></td>
+<td data-label="Default">the verified username</td>
+<td data-label="What it does">Your <code>UserResolver</code>, when the app wants its own user object stored in the session</td>
 </tr>
 <tr>
-<td><code>$options['on_guest']</code></td>
-<td><code>redirect</code></td>
-<td><code>redirect</code> sends a visitor who is not signed in to CAS from inside <code>authenticateSSO()</code>; <code>deny</code> answers <code>false</code> the way Wayne Auth did, so the app's own else branch runs</td>
+<td data-label="Argument"><code>$options['on_guest']</code></td>
+<td data-label="Default"><code>redirect</code></td>
+<td data-label="What it does"><code>redirect</code> sends a visitor who is not signed in to CAS from inside <code>authenticateSSO()</code>; <code>deny</code> answers <code>false</code> the way Wayne Auth did, so the app's own else branch runs</td>
 </tr>
 <tr>
-<td><code>$options['accessid_case']</code></td>
-<td><code>asis</code></td>
-<td><code>upper</code> or <code>lower</code> when the app compares the AccessID against a list written in one case</td>
+<td data-label="Argument"><code>$options['accessid_case']</code></td>
+<td data-label="Default"><code>asis</code></td>
+<td data-label="What it does"><code>upper</code> or <code>lower</code> when the app compares the AccessID against a list written in one case</td>
 </tr>
 <tr>
-<td><code>$logger</code></td>
-<td>none</td>
-<td>A PSR-3 logger for SESAME's sign-in events</td>
+<td data-label="Argument"><code>$logger</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">A PSR-3 logger for SESAME's sign-in events</td>
 </tr>
 </tbody>
 </table></div>
@@ -156,56 +156,56 @@ require_once('config/sesame.php');
 </thead>
 <tbody>
 <tr>
-<td><code>new WayneAuth($config)</code></td>
-<td>Same. The old keys (<code>sso_host</code>, <code>sso_port</code>, <code>ldap_host</code>, <code>timeout</code> and the rest) are accepted and ignored; <code>$wayne_auth-&gt;config</code> still holds them</td>
+<td data-label="Wayne Auth"><code>new WayneAuth($config)</code></td>
+<td data-label="The bridge">Same. The old keys (<code>sso_host</code>, <code>sso_port</code>, <code>ldap_host</code>, <code>timeout</code> and the rest) are accepted and ignored; <code>$wayne_<wbr>auth-&gt;config</code> still holds them</td>
 </tr>
 <tr>
-<td><code>authenticateSSO()</code> true</td>
-<td>Same: someone is signed in. SESAME's idle (120 minutes, 2 hours) and absolute (12 hours) timeouts apply</td>
+<td data-label="Wayne Auth"><code>authenticateSSO()</code> true</td>
+<td data-label="The bridge">Same: someone is signed in. SESAME's idle (120 minutes, 2 hours) and absolute (12 hours) timeouts apply</td>
 </tr>
 <tr>
-<td><code>authenticateSSO()</code> false for a visitor with no cookie</td>
-<td>Sends the visitor to CAS and stops the script (<code>on_guest =&gt; redirect</code>), or <code>false</code> (<code>on_guest =&gt; deny</code>)</td>
+<td data-label="Wayne Auth"><code>authenticateSSO()</code> false for a visitor with no cookie</td>
+<td data-label="The bridge">Sends the visitor to CAS and stops the script (<code>on_<wbr>guest =&gt; redirect</code>), or <code>false</code> (<code>on_<wbr>guest =&gt; deny</code>)</td>
 </tr>
 <tr>
-<td>(nothing)</td>
-<td>A visitor whose session timed out (2 hours quiet, or 12 hours since the sign-in) is a guest again: the old session is retired, a fresh one takes its place, and the visitor goes through CAS as above (before 0.7.1 this was a blank 500)</td>
+<td data-label="Wayne Auth">(nothing)</td>
+<td data-label="The bridge">A visitor whose session timed out (2 hours quiet, or 12 hours since the sign-in) is a guest again: the old session is retired, a fresh one takes its place, and the visitor goes through CAS as above (before 0.7.1 this was a blank 500)</td>
 </tr>
 <tr>
-<td>(nothing)</td>
-<td>A guest's script request (an XHR save, or a <code>fetch</code> asking for JSON) gets a 401 with <code>{&quot;signedIn&quot;:false}</code> and the script stops, instead of a redirect to CAS the script cannot follow</td>
+<td data-label="Wayne Auth">(nothing)</td>
+<td data-label="The bridge">A guest's script request (an XHR save, or a <code>fetch</code> asking for JSON) gets a 401 with <code>{&quot;signedIn&quot;:<wbr>false}</code> and the script stops, instead of a redirect to CAS the script cannot follow</td>
 </tr>
 <tr>
-<td>(nothing)</td>
-<td>A visitor coming back from CAS with a ticket: the ticket is checked, the user is stored, and the browser is sent on to the service URL without the ticket</td>
+<td data-label="Wayne Auth">(nothing)</td>
+<td data-label="The bridge">A visitor coming back from CAS with a ticket: the ticket is checked, the user is stored, and the browser is sent on to the service URL without the ticket</td>
 </tr>
 <tr>
-<td>(nothing)</td>
-<td>A ticket that does not check out throws <code>AuthenticationFailed</code>. Answering <code>false</code> would send the browser to CAS and back forever</td>
+<td data-label="Wayne Auth">(nothing)</td>
+<td data-label="The bridge">A ticket that does not check out throws <code>AuthenticationFa<wbr>iled</code>. Answering <code>false</code> would send the browser to CAS and back forever</td>
 </tr>
 <tr>
-<td>(nothing)</td>
-<td>CAS down, unreachable or slower than the 10 second timeout while it checks the ticket: throws <code>ProviderUnavailable</code>, a subclass of <code>AuthenticationFailed</code> (see the next section)</td>
+<td data-label="Wayne Auth">(nothing)</td>
+<td data-label="The bridge">CAS down, unreachable or slower than the 10 second timeout while it checks the ticket: throws <code>ProviderUnavailable</code>, a subclass of <code>AuthenticationFa<wbr>iled</code> (see the next section)</td>
 </tr>
 <tr>
-<td><code>false</code> for a refused visitor</td>
-<td>Your resolver returned <code>null</code>: <code>false</code>, nothing stored</td>
+<td data-label="Wayne Auth"><code>false</code> for a refused visitor</td>
+<td data-label="The bridge">Your resolver returned <code>null</code>: <code>false</code>, nothing stored</td>
 </tr>
 <tr>
-<td><code>getAccessID()</code></td>
-<td>The CAS username, the same AccessID. <code>$wayne_auth-&gt;accessid</code> is set too</td>
+<td data-label="Wayne Auth"><code>getAccessID()</code></td>
+<td data-label="The bridge">The CAS username, the same AccessID. <code>$wayne_<wbr>auth-&gt;accessid</code> is set too</td>
 </tr>
 <tr>
-<td><code>_parseSSOCookie('v')</code></td>
-<td><code>['verified' =&gt; true, 'accessid' =&gt; ..., 'timeout' =&gt; seconds left]</code>, or <code>['verified' =&gt; false]</code>; never redirects</td>
+<td data-label="Wayne Auth"><code>_<wbr>parseSSOCookie('v')</code></td>
+<td data-label="The bridge"><code>['verified' =&gt; true, 'accessid' =&gt; ..., 'timeout' =&gt; seconds left]</code>, or <code>['verified' =&gt; false]</code>; never redirects</td>
 </tr>
 <tr>
-<td><code>_parseSSOCookie('d')</code> (the password)</td>
-<td>Throws <code>LogicException</code>. CAS never gives an app the password</td>
+<td data-label="Wayne Auth"><code>_<wbr>parseSSOCookie('d')</code> (the password)</td>
+<td data-label="The bridge">Throws <code>LogicException</code>. CAS never gives an app the password</td>
 </tr>
 <tr>
-<td>Signing out through the SSO logout page</td>
-<td>A POST form to a page that calls <code>sesame_logout()</code> (<a href="raw-php.html#logout">Raw PHP</a>); it ends the app's session and sends the browser to the CAS logout</td>
+<td data-label="Wayne Auth">Signing out through the SSO logout page</td>
+<td data-label="The bridge">A POST form to a page that calls <code>sesame_logout()</code> (<a href="raw-php.html#logout">Raw PHP</a>); it ends the app's session and sends the browser to the CAS logout</td>
 </tr>
 </tbody>
 </table></div>
@@ -257,20 +257,20 @@ try {
 </thead>
 <tbody>
 <tr>
-<td><code>require_once('config/sesame.php')</code> with <code>WayneAuth::boot()</code></td>
-<td>the same file, building <code>Sesame</code> as in <a href="raw-php.html">Raw PHP</a> and calling <code>sesame($sesame)</code></td>
+<td data-label="Bridge"><code>require_<wbr>once('config/<wbr>sesame.<wbr>php')</code> with <code>WayneAuth::<wbr>boot()</code></td>
+<td data-label="Native">the same file, building <code>Sesame</code> as in <a href="raw-php.html">Raw PHP</a> and calling <code>sesame($sesame)</code></td>
 </tr>
 <tr>
-<td><code>if ($wayne_auth-&gt;authenticateSSO()) { ... } else { redirect }</code></td>
-<td><code>$user = sesame_login();</code> (it sends guests to CAS and stops the script)</td>
+<td data-label="Bridge"><code>if ($wayne_<wbr>auth-&gt;authenticateSSO()) { ... } else { redirect }</code></td>
+<td data-label="Native"><code>$user = sesame_<wbr>login();</code> (it sends guests to CAS and stops the script)</td>
 </tr>
 <tr>
-<td><code>$wayne_auth-&gt;getAccessID()</code></td>
-<td>the username your <code>UserResolver</code> received, or <code>sesame()-&gt;sessionStatus()['username']</code></td>
+<td data-label="Bridge"><code>$wayne_<wbr>auth-&gt;getAccessID()</code></td>
+<td data-label="Native">the username your <code>UserResolver</code> received, or <code>sesame()-&gt;sessionStatus()[<wbr>'username']</code></td>
 </tr>
 <tr>
-<td><code>authorized_ids</code> checks after the sign-in</td>
-<td>your resolver returns <code>null</code> for anyone not allowed, so they are never signed in</td>
+<td data-label="Bridge"><code>authorized_ids</code> checks after the sign-in</td>
+<td data-label="Native">your resolver returns <code>null</code> for anyone not allowed, so they are never signed in</td>
 </tr>
 </tbody>
 </table></div>

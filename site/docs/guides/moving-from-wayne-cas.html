@@ -8,10 +8,10 @@
 <meta name="description" content="Apps that use wayne-cas can move to SESAME without rewriting their auth, through Booster&#039;s cas-to-sesame hop or by hand.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="moving-from-wayne-cas.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -73,32 +73,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>wayne-cas.root</code></td>
-<td><code>sesame.cas.base_url</code></td>
+<td data-label="wayne-cas"><code>wayne-cas.root</code></td>
+<td data-label="SESAME 0.8.0"><code>sesame.<wbr>cas.<wbr>base_<wbr>url</code></td>
 </tr>
 <tr>
-<td><code>auth.providers.users.model</code></td>
-<td><code>auth.providers.users.model</code> (unchanged)</td>
+<td data-label="wayne-cas"><code>auth.<wbr>providers.<wbr>users.<wbr>model</code></td>
+<td data-label="SESAME 0.8.0"><code>auth.<wbr>providers.<wbr>users.<wbr>model</code> (unchanged)</td>
 </tr>
 <tr>
-<td>the model's <code>WayneCasable</code> trait</td>
-<td>the model keeps its static <code>findOrImportUser</code>; <code>config/sesame.php</code> sets <code>user_resolver</code> to <code>\Waynestate\Sesame\Laravel\ModelUserResolver::class</code></td>
+<td data-label="wayne-cas">the model's <code>WayneCasable</code> trait</td>
+<td data-label="SESAME 0.8.0">the model keeps its static <code>findOrImportUser</code>; <code>config/<wbr>sesame.<wbr>php</code> sets <code>user_resolver</code> to <code>\Waynestate\Sesa<wbr>me\Laravel\Model<wbr>UserResolver::<wbr>class</code></td>
 </tr>
 <tr>
-<td>the model's read-only attributes</td>
-<td>the app's own copy of the <code>ReadOnlyAttributes</code> trait (<code>app/Models/Concerns/ReadOnlyAttributes.php</code>)</td>
+<td data-label="wayne-cas">the model's read-only attributes</td>
+<td data-label="SESAME 0.8.0">the app's own copy of the <code>ReadOnlyAttributes</code> trait (<code>app/<wbr>Models/<wbr>Concerns/<wbr>ReadOnlyAttributes.<wbr>php</code>)</td>
 </tr>
 <tr>
-<td><code>WayneAuthenticate</code> middleware</td>
-<td><code>auth.sesame</code> on the app's route groups (a guest gets a redirect to the login route, a JSON request a 401, not wayne-cas's 403)</td>
+<td data-label="wayne-cas"><code>WayneAuthenticate</code> middleware</td>
+<td data-label="SESAME 0.8.0"><code>auth.sesame</code> on the app's route groups (a guest gets a redirect to the login route, a JSON request a 401, not wayne-cas's 403)</td>
 </tr>
 <tr>
-<td><code>auth()-&gt;user()</code> through the <code>wayneCas</code> guard</td>
-<td><code>auth()-&gt;user()</code> with the guard pointed at <code>sesame</code>, or <code>app(Sesame::class)-&gt;user()</code></td>
+<td data-label="wayne-cas"><code>auth()-&gt;user()</code> through the <code>wayneCas</code> guard</td>
+<td data-label="SESAME 0.8.0"><code>auth()-&gt;user()</code> with the guard pointed at <code>sesame</code>, or <code>app(Sesame::<wbr>class)-&gt;user()</code></td>
 </tr>
 <tr>
-<td><code>use2FA</code></td>
-<td>not carried; require MFA with the <code>sesame.mfa</code> middleware or leave it to Duo at the IdP</td>
+<td data-label="wayne-cas"><code>use2FA</code></td>
+<td data-label="SESAME 0.8.0">not carried; require MFA with the <code>sesame.mfa</code> middleware or leave it to Duo at the IdP</td>
 </tr>
 </tbody>
 </table></div>

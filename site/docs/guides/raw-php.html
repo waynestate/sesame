@@ -8,10 +8,10 @@
 <meta name="description" content="How a framework-free PHP app starts the session, builds the Sesame facade, signs the user in, and reads the user back.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="raw-php.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -138,36 +138,36 @@ sesame_logout('https://app.example.test/');
 </thead>
 <tbody>
 <tr>
-<td><code>sesame(?Sesame $instance = null)</code></td>
-<td>Hold the one <code>Sesame</code> instance for this process: pass the instance to set it, pass nothing to read it. Throws <code>LogicException</code> when read before it is set.</td>
+<td data-label="Function"><code>sesame(?Sesame $instance = null)</code></td>
+<td data-label="What it does">Hold the one <code>Sesame</code> instance for this process: pass the instance to set it, pass nothing to read it. Throws <code>LogicException</code> when read before it is set.</td>
 </tr>
 <tr>
-<td><code>sesame_request()</code></td>
-<td>Build the PSR-7 request for the current request from the globals, using the <code>nyholm/psr7</code> factories the library already requires.</td>
+<td data-label="Function"><code>sesame_<wbr>request()</code></td>
+<td data-label="What it does">Build the PSR-7 request for the current request from the globals, using the <code>nyholm/psr7</code> factories the library already requires.</td>
 </tr>
 <tr>
-<td><code>sesame_login(): mixed</code></td>
-<td>Run a login against the current request. Sends the 302 and stops the script when the driver answers with a redirect; returns the app's user, or <code>null</code> when the resolver refused the identity. A script's request (JSON <code>Accept</code>, or <code>X-Requested-With: XMLHttpRequest</code>) with no one signed in gets a 401 with <code>{&quot;signedIn&quot;:false}</code> instead of the redirect. Throws <code>ProviderUnavailable</code> when the provider cannot be reached, and <code>AuthenticationFailed</code> when it refuses the sign-in.</td>
+<td data-label="Function"><code>sesame_<wbr>login(): mixed</code></td>
+<td data-label="What it does">Run a login against the current request. Sends the 302 and stops the script when the driver answers with a redirect; returns the app's user, or <code>null</code> when the resolver refused the identity. A script's request (JSON <code>Accept</code>, or <code>X-Requested-With: XMLHttpRequest</code>) with no one signed in gets a 401 with <code>{&quot;signedIn&quot;:<wbr>false}</code> instead of the redirect. Throws <code>ProviderUnavailable</code> when the provider cannot be reached, and <code>AuthenticationFa<wbr>iled</code> when it refuses the sign-in.</td>
 </tr>
 <tr>
-<td><code>sesame_user(): mixed</code></td>
-<td>The app's user for the current session, or <code>null</code> when there is none.</td>
+<td data-label="Function"><code>sesame_<wbr>user(): mixed</code></td>
+<td data-label="What it does">The app's user for the current session, or <code>null</code> when there is none.</td>
 </tr>
 <tr>
-<td><code>sesame_require_mfa(int $maxAgeSeconds = 28800): mixed</code></td>
-<td>Require that the signed-in user's MFA is still good. Returns the user when satisfied, throws <code>MfaNotSatisfied</code> otherwise.</td>
+<td data-label="Function"><code>sesame_<wbr>require_<wbr>mfa(int $maxAgeSeconds = 28800): mixed</code></td>
+<td data-label="What it does">Require that the signed-in user's MFA is still good. Returns the user when satisfied, throws <code>MfaNotSatisfied</code> otherwise.</td>
 </tr>
 <tr>
-<td><code>sesame_require_context(string $id): mixed</code></td>
-<td>Require that the signed-in identity has the given authentication context. Returns the user when it does, throws <code>AuthContextNotSatisfied</code> otherwise.</td>
+<td data-label="Function"><code>sesame_<wbr>require_<wbr>context(string $id): mixed</code></td>
+<td data-label="What it does">Require that the signed-in identity has the given authentication context. Returns the user when it does, throws <code>AuthContextNotSa<wbr>tisfied</code> otherwise.</td>
 </tr>
 <tr>
-<td><code>sesame_logout_token(): string</code></td>
-<td>The logout CSRF token for this session, for the logout form. The token is hex, so it needs no escaping in HTML.</td>
+<td data-label="Function"><code>sesame_<wbr>logout_<wbr>token(): string</code></td>
+<td data-label="What it does">The logout CSRF token for this session, for the logout form. The token is hex, so it needs no escaping in HTML.</td>
 </tr>
 <tr>
-<td><code>sesame_logout(string $returnTo): void</code></td>
-<td>Log the user out, then send them on. Invalidates the app session, redirects to the identity provider's logout URL when the driver has one, otherwise to the safe return-to, and stops the script.</td>
+<td data-label="Function"><code>sesame_<wbr>logout(string $returnTo): void</code></td>
+<td data-label="What it does">Log the user out, then send them on. Invalidates the app session, redirects to the identity provider's logout URL when the driver has one, otherwise to the safe return-to, and stops the script.</td>
 </tr>
 </tbody>
 </table></div>
@@ -183,29 +183,29 @@ sesame_logout('https://app.example.test/');
 </thead>
 <tbody>
 <tr>
-<td><code>sesame.login</code></td>
-<td><code>info</code></td>
-<td>A verified identity resolved to a user and the session was stored.</td>
+<td data-label="Event"><code>sesame.login</code></td>
+<td data-label="Level"><code>info</code></td>
+<td data-label="When">A verified identity resolved to a user and the session was stored.</td>
 </tr>
 <tr>
-<td><code>sesame.login_failed</code></td>
-<td><code>warning</code></td>
-<td>The driver's login threw <code>AuthenticationFailed</code>.</td>
+<td data-label="Event"><code>sesame.login_failed</code></td>
+<td data-label="Level"><code>warning</code></td>
+<td data-label="When">The driver's login threw <code>AuthenticationFa<wbr>iled</code>.</td>
 </tr>
 <tr>
-<td><code>sesame.login_refused</code></td>
-<td><code>warning</code></td>
-<td>The resolver refused the identity and returned null.</td>
+<td data-label="Event"><code>sesame.login_refused</code></td>
+<td data-label="Level"><code>warning</code></td>
+<td data-label="When">The resolver refused the identity and returned null.</td>
 </tr>
 <tr>
-<td><code>sesame.logout</code></td>
-<td><code>info</code></td>
-<td>The session was signed out (a logout, a timeout, or a deleted user).</td>
+<td data-label="Event"><code>sesame.logout</code></td>
+<td data-label="Level"><code>info</code></td>
+<td data-label="When">The session was signed out (a logout, a timeout, or a deleted user).</td>
 </tr>
 <tr>
-<td><code>sesame.session_anomaly</code></td>
-<td><code>warning</code></td>
-<td>The session state looks wrong or tampered with: <code>reason</code> is <code>missing_timestamps</code>, <code>bad_identity</code> or <code>bad_session_ref</code>.</td>
+<td data-label="Event"><code>sesame.session_anomaly</code></td>
+<td data-label="Level"><code>warning</code></td>
+<td data-label="When">The session state looks wrong or tampered with: <code>reason</code> is <code>missing_<wbr>timestamps</code>, <code>bad_identity</code> or <code>bad_session_ref</code>.</td>
 </tr>
 </tbody>
 </table></div>

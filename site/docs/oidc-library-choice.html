@@ -8,10 +8,10 @@
 <meta name="description" content="Which library the oidc driver stands on, what else was weighed, and why.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/sesame.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="oidc-library-choice.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -81,44 +81,44 @@ verifiers to keep correct.</p>
 </thead>
 <tbody>
 <tr>
-<td>facile-it/php-openid-client</td>
-<td>1.0.0, 2026-06-12</td>
-<td>^8.2</td>
-<td>PSR-18/17 via php-http/discovery</td>
-<td>Not documented in the README</td>
-<td>Yes, through web-token/jwt-library and facile-it/php-jose-verifier</td>
-<td>Heavy: web-token/jwt-library, php-jose-verifier (which requires symfony/http-client outright), spomky-labs/aes-key-wrap, pki-framework, brick/math, psr/http-server-middleware</td>
-<td>None for the package; web-token/jwt-library had four in June 2026, one an algorithm confusion in <code>JWSVerifier</code> (fixed in 4.0.7 / 4.1.7)</td>
+<td data-label="Package">facile-it/php-openid-client</td>
+<td data-label="Latest release">1.0.0, 2026-06-12</td>
+<td data-label="PHP">^8.2</td>
+<td data-label="HTTP">PSR-18/17 via php-http/discovery</td>
+<td data-label="PKCE">Not documented in the README</td>
+<td data-label="ID token validation">Yes, through web-token/jwt-library and facile-it/php-jose-verifier</td>
+<td data-label="Weight">Heavy: web-token/jwt-library, php-jose-verifier (which requires symfony/http-client outright), spomky-labs/aes-key-wrap, pki-framework, brick/math, psr/http-server-middleware</td>
+<td data-label="Advisories">None for the package; web-token/jwt-library had four in June 2026, one an algorithm confusion in <code>JWSVerifier</code> (fixed in 4.0.7 / 4.1.7)</td>
 </tr>
 <tr>
-<td>jumbojett/openid-connect-php</td>
-<td>v1.0.2, 2024-09-13</td>
-<td>&gt;=7.0</td>
-<td>ext-curl directly, no PSR-18</td>
-<td>Yes</td>
-<td>Its own, through phpseclib</td>
-<td>Light</td>
-<td>None listed</td>
+<td data-label="Package">jumbojett/openid-connect-php</td>
+<td data-label="Latest release">v1.0.2, 2024-09-13</td>
+<td data-label="PHP">&gt;=7.0</td>
+<td data-label="HTTP">ext-curl directly, no PSR-18</td>
+<td data-label="PKCE">Yes</td>
+<td data-label="ID token validation">Its own, through phpseclib</td>
+<td data-label="Weight">Light</td>
+<td data-label="Advisories">None listed</td>
 </tr>
 <tr>
-<td>league/oauth2-client</td>
-<td>2.9.1, 2026-09-16</td>
-<td>^7.1 or &gt;=8.0 &lt;8.6</td>
-<td>Guzzle (required)</td>
-<td>Yes, S256 built in since 2.7</td>
-<td>No: OAuth 2.0 only</td>
-<td>Light: Guzzle and guzzlehttp/psr7</td>
-<td>None listed</td>
+<td data-label="Package">league/oauth2-client</td>
+<td data-label="Latest release">2.9.1, 2026-09-16</td>
+<td data-label="PHP">^7.1 or &gt;=8.0 &lt;8.6</td>
+<td data-label="HTTP">Guzzle (required)</td>
+<td data-label="PKCE">Yes, S256 built in since 2.7</td>
+<td data-label="ID token validation">No: OAuth 2.0 only</td>
+<td data-label="Weight">Light: Guzzle and guzzlehttp/psr7</td>
+<td data-label="Advisories">None listed</td>
 </tr>
 <tr>
-<td>thenetworg/oauth2-azure</td>
-<td>v2.2.6, 2026-06-22</td>
-<td>^7.1 or ^8.0</td>
-<td>Guzzle, through league/oauth2-client</td>
-<td>Through league</td>
-<td>Yes, Azure-specific, with its own key fetching on firebase/php-jwt</td>
-<td>league plus Azure-specific code</td>
-<td>None listed</td>
+<td data-label="Package">thenetworg/oauth2-azure</td>
+<td data-label="Latest release">v2.2.6, 2026-06-22</td>
+<td data-label="PHP">^7.1 or ^8.0</td>
+<td data-label="HTTP">Guzzle, through league/oauth2-client</td>
+<td data-label="PKCE">Through league</td>
+<td data-label="ID token validation">Yes, Azure-specific, with its own key fetching on firebase/php-jwt</td>
+<td data-label="Weight">league plus Azure-specific code</td>
+<td data-label="Advisories">None listed</td>
 </tr>
 </tbody>
 </table></div>

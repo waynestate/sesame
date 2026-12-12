@@ -8,10 +8,10 @@
 <meta name="description" content="The full list of drivers and their status: fake, cas, gateway, saml, oauth2 and oidc.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="drivers.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -57,28 +57,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fake</code></td>
-<td>Now. Local development and tests only: it boots only when the environment is <code>local</code> or <code>testing</code> and <code>SESAME_FAKE_ALLOWED</code> is <code>true</code>.</td>
+<td data-label="Driver"><code>fake</code></td>
+<td data-label="Status">Now. Local development and tests only: it boots only when the environment is <code>local</code> or <code>testing</code> and <code>SESAME_<wbr>FAKE_<wbr>ALLOWED</code> is <code>true</code>.</td>
 </tr>
 <tr>
-<td><code>cas</code></td>
-<td>Now. CAS 2.0 against Academica by default.</td>
+<td data-label="Driver"><code>cas</code></td>
+<td data-label="Status">Now. CAS 2.0 against Academica by default.</td>
 </tr>
 <tr>
-<td><code>gateway</code></td>
-<td>Now (built and tested). The recommended driver for apps on Citadel once Drawbridge is live: a signed JWT assertion from the auth gateway (on Citadel, that is <code>auth.apps.wayne.edu</code>, the first planned one), never a bare header. No Entra registration per app: Drawbridge holds it once. Drawbridge is released but has no production gateway yet, so a Citadel app uses <code>cas</code> today.</td>
+<td data-label="Driver"><code>gateway</code></td>
+<td data-label="Status">Now (built and tested). The recommended driver for apps on Citadel once Drawbridge is live: a signed JWT assertion from the auth gateway (on Citadel, that is <code>auth.<wbr>apps.<wbr>wayne.<wbr>edu</code>, the first planned one), never a bare header. No Entra registration per app: Drawbridge holds it once. Drawbridge is released but has no production gateway yet, so a Citadel app uses <code>cas</code> today.</td>
 </tr>
 <tr>
-<td><code>saml</code></td>
-<td>Now, opt-in. A SAML 2.0 service provider for a Shibboleth-style IdP; signed assertions required. No default IdP: the app names the IdP's metadata. Needs <code>onelogin/php-saml</code> 4.3.2 or later.</td>
+<td data-label="Driver"><code>saml</code></td>
+<td data-label="Status">Now, opt-in. A SAML 2.0 service provider for a Shibboleth-style IdP; signed assertions required. No default IdP: the app names the IdP's metadata. Needs <code>onelogin/<wbr>php-saml</code> 4.3.2 or later.</td>
 </tr>
 <tr>
-<td><code>oauth2</code></td>
-<td>Now. A JWT bearer token verified against the issuer's key set (JWKS), RS256 only. Microsoft Entra ID first. APIs only.</td>
+<td data-label="Driver"><code>oauth2</code></td>
+<td data-label="Status">Now. A JWT bearer token verified against the issuer's key set (JWKS), RS256 only. Microsoft Entra ID first. APIs only.</td>
 </tr>
 <tr>
-<td><code>oidc</code></td>
-<td>Now. Browser sign-in with OpenID Connect (code flow with PKCE), Microsoft Entra ID first. Needs its own Entra registration per app; for apps off Citadel and APIs. Needs <code>league/oauth2-client</code>.</td>
+<td data-label="Driver"><code>oidc</code></td>
+<td data-label="Status">Now. Browser sign-in with OpenID Connect (code flow with PKCE), Microsoft Entra ID first. Needs its own Entra registration per app; for apps off Citadel and APIs. Needs <code>league/<wbr>oauth2-client</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -104,34 +104,34 @@
 </thead>
 <tbody>
 <tr>
-<td><code>$http</code> (PSR-18 client)</td>
-<td><code>cas</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code> (metadata URL only)</td>
-<td>Talks to the identity provider over HTTP. The factory cannot build an HTTP client itself, so the app passes one.</td>
+<td data-label="Argument"><code>$http</code> (PSR-18 client)</td>
+<td data-label="Driven by"><code>cas</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code> (metadata URL only)</td>
+<td data-label="What it does">Talks to the identity provider over HTTP. The factory cannot build an HTTP client itself, so the app passes one.</td>
 </tr>
 <tr>
-<td><code>$requests</code> (PSR-17 request factory)</td>
-<td><code>cas</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code> (metadata URL only)</td>
-<td>Builds the HTTP requests the drivers send.</td>
+<td data-label="Argument"><code>$requests</code> (PSR-17 request factory)</td>
+<td data-label="Driven by"><code>cas</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code> (metadata URL only)</td>
+<td data-label="What it does">Builds the HTTP requests the drivers send.</td>
 </tr>
 <tr>
-<td><code>$clock</code> (PSR-20 clock)</td>
-<td><code>cas</code>, <code>gateway</code>, <code>oauth2</code></td>
-<td>Supplies the sign-in time. Without one, those drivers use the system clock.</td>
+<td data-label="Argument"><code>$clock</code> (PSR-20 clock)</td>
+<td data-label="Driven by"><code>cas</code>, <code>gateway</code>, <code>oauth2</code></td>
+<td data-label="What it does">Supplies the sign-in time. Without one, those drivers use the system clock.</td>
 </tr>
 <tr>
-<td><code>$replayGuard</code> (a <code>ReplayGuard</code>, for example a <code>Psr16ReplayGuard</code> over a PSR-16 cache)</td>
-<td><code>gateway</code>, <code>saml</code></td>
-<td>Remembers used assertion <code>jti</code> values (for <code>saml</code>, assertion IDs) so a captured assertion cannot be replayed. Fifth argument. Optional for <code>saml</code>, which builds a <code>Psr16ReplayGuard</code> over the sixth argument's cache without one.</td>
+<td data-label="Argument"><code>$replayGuard</code> (a <code>ReplayGuard</code>, for example a <code>Psr16ReplayGuard</code> over a PSR-16 cache)</td>
+<td data-label="Driven by"><code>gateway</code>, <code>saml</code></td>
+<td data-label="What it does">Remembers used assertion <code>jti</code> values (for <code>saml</code>, assertion IDs) so a captured assertion cannot be replayed. Fifth argument. Optional for <code>saml</code>, which builds a <code>Psr16ReplayGuard</code> over the sixth argument's cache without one.</td>
 </tr>
 <tr>
-<td><code>$jwksCache</code> (PSR-16 cache)</td>
-<td><code>oauth2</code>, <code>oidc</code>, <code>saml</code></td>
-<td>Holds the fetched key set. Sixth argument. Required for <code>oauth2</code>; optional for <code>oidc</code>, which keeps the discovery document and the key set in process memory without one. Required for <code>saml</code>, which parks the IdP's response there, keeps fetched metadata and remembers used assertion IDs.</td>
+<td data-label="Argument"><code>$jwksCache</code> (PSR-16 cache)</td>
+<td data-label="Driven by"><code>oauth2</code>, <code>oidc</code>, <code>saml</code></td>
+<td data-label="What it does">Holds the fetched key set. Sixth argument. Required for <code>oauth2</code>; optional for <code>oidc</code>, which keeps the discovery document and the key set in process memory without one. Required for <code>saml</code>, which parks the IdP's response there, keeps fetched metadata and remembers used assertion IDs.</td>
 </tr>
 <tr>
-<td><code>$session</code> (the app's <code>SessionPort</code>)</td>
-<td><code>cas</code>, <code>oidc</code>, <code>saml</code></td>
-<td>Holds the driver's pending sign-in (for <code>oidc</code> the state, nonce and PKCE verifier; for <code>saml</code> the AuthnRequest ID), bound to the browser. Seventh argument.</td>
+<td data-label="Argument"><code>$session</code> (the app's <code>SessionPort</code>)</td>
+<td data-label="Driven by"><code>cas</code>, <code>oidc</code>, <code>saml</code></td>
+<td data-label="What it does">Holds the driver's pending sign-in (for <code>oidc</code> the state, nonce and PKCE verifier; for <code>saml</code> the AuthnRequest ID), bound to the browser. Seventh argument.</td>
 </tr>
 </tbody>
 </table></div>
@@ -145,52 +145,52 @@
 </thead>
 <tbody>
 <tr>
-<td>PSR-18 client for <code>cas</code></td>
-<td><code>The cas driver needs a PSR-18 client. Pass $http to DriverFactory::make().</code></td>
+<td data-label="Missing">PSR-18 client for <code>cas</code></td>
+<td data-label="Message"><code>The cas driver needs a PSR-18 client. Pass $http to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td>PSR-17 request factory</td>
-<td><code>The cas, oauth2 and oidc drivers need a PSR-17 request factory. Pass $requests to DriverFactory::make().</code></td>
+<td data-label="Missing">PSR-17 request factory</td>
+<td data-label="Message"><code>The cas, oauth2 and oidc drivers need a PSR-17 request factory. Pass $requests to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td>PSR-18 client for <code>oauth2</code></td>
-<td><code>The oauth2 driver needs a PSR-18 client to fetch the issuer's key set. Pass $http to DriverFactory::make().</code></td>
+<td data-label="Missing">PSR-18 client for <code>oauth2</code></td>
+<td data-label="Message"><code>The oauth2 driver needs a PSR-18 client to fetch the issuer's key set. Pass $http to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td>PSR-16 cache for <code>oauth2</code></td>
-<td><code>The oauth2 driver needs a PSR-16 cache to hold the fetched key set. Pass $jwksCache to DriverFactory::make().</code></td>
+<td data-label="Missing">PSR-16 cache for <code>oauth2</code></td>
+<td data-label="Message"><code>The oauth2 driver needs a PSR-16 cache to hold the fetched key set. Pass $jwksCache to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td><code>oidc</code> config block</td>
-<td><code>The oidc driver needs the &quot;oidc&quot; config block.</code></td>
+<td data-label="Missing"><code>oidc</code> config block</td>
+<td data-label="Message"><code>The oidc driver needs the &quot;oidc&quot; config block.</code></td>
 </tr>
 <tr>
-<td>PSR-18 client for <code>oidc</code></td>
-<td><code>The oidc driver needs a PSR-18 client for discovery, the key set and the token request. Pass $http to DriverFactory::make().</code></td>
+<td data-label="Missing">PSR-18 client for <code>oidc</code></td>
+<td data-label="Message"><code>The oidc driver needs a PSR-18 client for discovery, the key set and the token request. Pass $http to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td>App session for <code>oidc</code></td>
-<td><code>The oidc driver needs the app session to bind each sign-in to the browser. Pass $session to DriverFactory::make().</code></td>
+<td data-label="Missing">App session for <code>oidc</code></td>
+<td data-label="Message"><code>The oidc driver needs the app session to bind each sign-in to the browser. Pass $session to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td><code>saml</code> config block</td>
-<td><code>The saml driver needs the &quot;saml&quot; config block.</code></td>
+<td data-label="Missing"><code>saml</code> config block</td>
+<td data-label="Message"><code>The saml driver needs the &quot;saml&quot; config block.</code></td>
 </tr>
 <tr>
-<td>App session for <code>saml</code></td>
-<td><code>The saml driver needs the app session to bind each sign-in to the browser. Pass $session to DriverFactory::make().</code></td>
+<td data-label="Missing">App session for <code>saml</code></td>
+<td data-label="Message"><code>The saml driver needs the app session to bind each sign-in to the browser. Pass $session to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td>PSR-16 cache for <code>saml</code></td>
-<td><code>The saml driver needs a PSR-16 cache to park the IdP response and remember used assertions. Pass $jwksCache to DriverFactory::make().</code></td>
+<td data-label="Missing">PSR-16 cache for <code>saml</code></td>
+<td data-label="Message"><code>The saml driver needs a PSR-16 cache to park the IdP response and remember used assertions. Pass $jwksCache to DriverFactory::<wbr>make().</code></td>
 </tr>
 <tr>
-<td>Non-empty <code>gateway.public_key</code>, <code>gateway.issuer</code> or <code>gateway.audience</code> (and <code>oauth2.issuer</code>, <code>oauth2.jwks_url</code>, <code>oauth2.audience</code>)</td>
-<td><code>The config key &quot;%s&quot; must be a non-empty string.</code></td>
+<td data-label="Missing">Non-empty <code>gateway.<wbr>public_<wbr>key</code>, <code>gateway.issuer</code> or <code>gateway.<wbr>audience</code> (and <code>oauth2.issuer</code>, <code>oauth2.jwks_url</code>, <code>oauth2.audience</code>)</td>
+<td data-label="Message"><code>The config key &quot;%s&quot; must be a non-empty string.</code></td>
 </tr>
 <tr>
-<td>Unknown driver</td>
-<td><code>Unknown driver &quot;%s&quot;.</code></td>
+<td data-label="Missing">Unknown driver</td>
+<td data-label="Message"><code>Unknown driver &quot;%s&quot;.</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -205,28 +205,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Name</td>
-<td><code>fake</code></td>
+<td data-label="Value">Name</td>
+<td data-label="Exact"><code>fake</code></td>
 </tr>
 <tr>
-<td>Allowed environments</td>
-<td><code>local</code> and <code>testing</code> (an allowlist, matched after lowercasing and trimming)</td>
+<td data-label="Value">Allowed environments</td>
+<td data-label="Exact"><code>local</code> and <code>testing</code> (an allowlist, matched after lowercasing and trimming)</td>
 </tr>
 <tr>
-<td>Opt-in</td>
-<td><code>SESAME_FAKE_ALLOWED</code> (config <code>fake.allowed</code>) must be true; without it the driver throws even in local and testing</td>
+<td data-label="Value">Opt-in</td>
+<td data-label="Exact"><code>SESAME_<wbr>FAKE_<wbr>ALLOWED</code> (config <code>fake.allowed</code>) must be true; without it the driver throws even in local and testing</td>
 </tr>
 <tr>
-<td>Identity</td>
-<td>The username and attributes it was built with, every time</td>
+<td data-label="Value">Identity</td>
+<td data-label="Exact">The username and attributes it was built with, every time</td>
 </tr>
 <tr>
-<td>Missing the environment or the opt-in</td>
-<td>Throws <code>FakeDriverInProduction</code> with <code>The fake driver runs only when the environment is local or testing and SESAME_FAKE_ALLOWED is true.</code></td>
+<td data-label="Value">Missing the environment or the opt-in</td>
+<td data-label="Exact">Throws <code>FakeDriverInProd<wbr>uction</code> with <code>The fake driver runs only when the environment is local or testing and SESAME_<wbr>FAKE_<wbr>ALLOWED is true.</code></td>
 </tr>
 <tr>
-<td><code>logoutUrl()</code>, <code>serviceUrl()</code></td>
-<td><code>null</code></td>
+<td data-label="Value"><code>logoutUrl()</code>, <code>serviceUrl()</code></td>
+<td data-label="Exact"><code>null</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -249,28 +249,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Protocol</td>
-<td><code>2.0</code> by default; only <code>2.0</code> or <code>3.0</code> are accepted</td>
+<td data-label="Value">Protocol</td>
+<td data-label="Exact"><code>2.0</code> by default; only <code>2.0</code> or <code>3.0</code> are accepted</td>
 </tr>
 <tr>
-<td><code>cas.base_url</code>, <code>cas.service_url</code></td>
-<td>Must be absolute <code>https://</code> URLs; <code>http://localhost</code> and <code>http://127.0.0.1</code> pass only when the environment is local (<code>local</code>, <code>development</code>, <code>dev</code>, <code>testing</code> or <code>test</code>)</td>
+<td data-label="Value"><code>cas.base_url</code>, <code>cas.service_url</code></td>
+<td data-label="Exact">Must be absolute <code>https://</code> URLs; <code>http://<wbr>localhost</code> and <code>http://<wbr>127.0.0.1</code> pass only when the environment is local (<code>local</code>, <code>development</code>, <code>dev</code>, <code>testing</code> or <code>test</code>)</td>
 </tr>
 <tr>
-<td>Ticket</td>
-<td>An <code>ST-</code> service ticket, at most 256 characters (<code>^ST-[A-Za-z0-9._\-]{1,253}$</code>)</td>
+<td data-label="Value">Ticket</td>
+<td data-label="Exact">An <code>ST-</code> service ticket, at most 256 characters (<code>^ST-[A-Za-z0-9._<wbr>\-]{1,<wbr>253}$</code>)</td>
 </tr>
 <tr>
-<td>Validation path</td>
-<td><code>/serviceValidate</code> for 2.0, <code>/p3/serviceValidate</code> for 3.0</td>
+<td data-label="Value">Validation path</td>
+<td data-label="Exact"><code>/<wbr>serviceValidate</code> for 2.0, <code>/<wbr>p3/<wbr>serviceValidate</code> for 3.0</td>
 </tr>
 <tr>
-<td>Login query</td>
-<td><code>service=</code> always; <code>renew=true</code> when <code>renew</code> is on</td>
+<td data-label="Value">Login query</td>
+<td data-label="Exact"><code>service=</code> always; <code>renew=true</code> when <code>renew</code> is on</td>
 </tr>
 <tr>
-<td>Logout URL</td>
-<td><code>/logout?service=&lt;return&gt;&amp;url=&lt;return&gt;</code> (Academica reads <code>url=</code>; <code>service=</code> is the CAS-standard parameter name)</td>
+<td data-label="Value">Logout URL</td>
+<td data-label="Exact"><code>/<wbr>logout?service=&lt;return&gt;&amp;url=&lt;return&gt;</code> (Academica reads <code>url=</code>; <code>service=</code> is the CAS-standard parameter name)</td>
 </tr>
 </tbody>
 </table></div>
@@ -284,16 +284,16 @@
 </thead>
 <tbody>
 <tr>
-<td>Bad protocol</td>
-<td><code>The config key &quot;cas.protocol&quot; must be &quot;3.0&quot; or &quot;2.0&quot;, got &quot;%s&quot;.</code></td>
+<td data-label="Condition">Bad protocol</td>
+<td data-label="Message"><code>The config key &quot;cas.<wbr>protocol&quot; must be &quot;3.0&quot; or &quot;2.0&quot;, got &quot;%s&quot;.</code></td>
 </tr>
 <tr>
-<td>Bad URL</td>
-<td><code>The config key &quot;%s&quot; must be an absolute https:// URL, got &quot;%s&quot;.</code></td>
+<td data-label="Condition">Bad URL</td>
+<td data-label="Message"><code>The config key &quot;%s&quot; must be an absolute https:// URL, got &quot;%s&quot;.</code></td>
 </tr>
 <tr>
-<td>Bad ticket</td>
-<td><code>The ticket in the request is not a valid CAS ticket.</code></td>
+<td data-label="Condition">Bad ticket</td>
+<td data-label="Message"><code>The ticket in the request is not a valid CAS ticket.</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -316,32 +316,32 @@
 </thead>
 <tbody>
 <tr>
-<td>Assertion header</td>
-<td><code>X-Sesame-Assertion</code> by default (the factory's default when the config names none)</td>
+<td data-label="Value">Assertion header</td>
+<td data-label="Exact"><code>X-Sesame-Assertion</code> by default (the factory's default when the config names none)</td>
 </tr>
 <tr>
-<td>Max assertion lifetime</td>
-<td>300 seconds (the constructor default for <code>maxLifetimeSeconds</code>)</td>
+<td data-label="Value">Max assertion lifetime</td>
+<td data-label="Exact">300 seconds (the constructor default for <code>maxLifetimeSeconds</code>)</td>
 </tr>
 <tr>
-<td>Replay guard</td>
-<td>Required unless <code>gateway.allow_without_replay_guard</code> is on (local development only)</td>
+<td data-label="Value">Replay guard</td>
+<td data-label="Exact">Required unless <code>gateway.<wbr>allow_<wbr>without_<wbr>replay_<wbr>guard</code> is on (local development only)</td>
 </tr>
 <tr>
-<td>Required claims</td>
-<td>A subject, an issue time and an expiry, plus the <code>jti</code> for the replay guard</td>
+<td data-label="Value">Required claims</td>
+<td data-label="Exact">A subject, an issue time and an expiry, plus the <code>jti</code> for the replay guard</td>
 </tr>
 <tr>
-<td>Public keys</td>
-<td>a single <code>gateway.public_key</code>, <code>gateway.public_keys</code> as a map of <code>kid</code> to key, or <code>gateway.jwks_file</code>, a JWKS file of the same keys read at boot</td>
+<td data-label="Value">Public keys</td>
+<td data-label="Exact">a single <code>gateway.<wbr>public_<wbr>key</code>, <code>gateway.<wbr>public_<wbr>keys</code> as a map of <code>kid</code> to key, or <code>gateway.<wbr>jwks_<wbr>file</code>, a JWKS file of the same keys read at boot</td>
 </tr>
 <tr>
-<td>Choosing a key</td>
-<td>the token's <code>kid</code> names the listed key; an unknown <code>kid</code> is refused, and so is a missing one when two or more keys are listed (one listed key verifies a token without a <code>kid</code>)</td>
+<td data-label="Value">Choosing a key</td>
+<td data-label="Exact">the token's <code>kid</code> names the listed key; an unknown <code>kid</code> is refused, and so is a missing one when two or more keys are listed (one listed key verifies a token without a <code>kid</code>)</td>
 </tr>
 <tr>
-<td>Key set file limits</td>
-<td>at most 64 KB and 8 keys, public keys only, one <code>kid</code> each, the type <code>gateway.algorithm</code> needs</td>
+<td data-label="Value">Key set file limits</td>
+<td data-label="Exact">at most 64 KB and 8 keys, public keys only, one <code>kid</code> each, the type <code>gateway.<wbr>algorithm</code> needs</td>
 </tr>
 </tbody>
 </table></div>
@@ -355,24 +355,24 @@
 </thead>
 <tbody>
 <tr>
-<td>No replay guard</td>
-<td><code>The gateway driver needs a ReplayGuard so a captured assertion cannot be replayed. Pass one to the driver (or to DriverFactory::make()), or set gateway.allow_without_replay_guard to true for local development only.</code></td>
+<td data-label="Condition">No replay guard</td>
+<td data-label="Message"><code>The gateway driver needs a ReplayGuard so a captured assertion cannot be replayed. Pass one to the driver (or to DriverFactory::<wbr>make()), or set gateway.<wbr>allow_<wbr>without_<wbr>replay_<wbr>guard to true for local development only.</code></td>
 </tr>
 <tr>
-<td>Empty key map</td>
-<td><code>The config key &quot;gateway.public_keys&quot; must be a non-empty map of kid to key.</code></td>
+<td data-label="Condition">Empty key map</td>
+<td data-label="Message"><code>The config key &quot;gateway.<wbr>public_<wbr>keys&quot; must be a non-empty map of kid to key.</code></td>
 </tr>
 <tr>
-<td>Two key settings with a key set file</td>
-<td><code>Set only one of &quot;gateway.public_key&quot;, &quot;gateway.public_keys&quot; and &quot;gateway.jwks_file&quot;: they are three ways to give the same keys.</code></td>
+<td data-label="Condition">Two key settings with a key set file</td>
+<td data-label="Message"><code>Set only one of &quot;gateway.<wbr>public_<wbr>key&quot;, &quot;gateway.<wbr>public_<wbr>keys&quot; and &quot;gateway.<wbr>jwks_<wbr>file&quot;: they are three ways to give the same keys.</code></td>
 </tr>
 <tr>
-<td>Missing key set file</td>
-<td><code>The gateway key set file named by &quot;gateway.jwks_file&quot; does not exist or cannot be read.</code></td>
+<td data-label="Condition">Missing key set file</td>
+<td data-label="Message"><code>The gateway key set file named by &quot;gateway.<wbr>jwks_<wbr>file&quot; does not exist or cannot be read.</code></td>
 </tr>
 <tr>
-<td>Private key material in the key set</td>
-<td><code>The key &quot;&lt;kid&gt;&quot; in the gateway key set (&quot;gateway.jwks_file&quot;) holds private key material. Publish only the public half, and treat that private key as exposed.</code></td>
+<td data-label="Condition">Private key material in the key set</td>
+<td data-label="Message"><code>The key &quot;&lt;kid&gt;&quot; in the gateway key set (&quot;gateway.<wbr>jwks_<wbr>file&quot;) holds private key material. Publish only the public half, and treat that private key as exposed.</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -394,24 +394,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Token</td>
-<td>A Bearer token in the <code>Authorization</code> header (RFC 6750)</td>
+<td data-label="Value">Token</td>
+<td data-label="Exact">A Bearer token in the <code>Authorization</code> header (RFC 6750)</td>
 </tr>
 <tr>
-<td>Algorithm</td>
-<td>RS256 only; <code>none</code> and HMAC are refused</td>
+<td data-label="Value">Algorithm</td>
+<td data-label="Exact">RS256 only; <code>none</code> and HMAC are refused</td>
 </tr>
 <tr>
-<td>Identity claim</td>
-<td><code>preferred_username</code> by default, or <code>accessid</code></td>
+<td data-label="Value">Identity claim</td>
+<td data-label="Exact"><code>preferred_<wbr>username</code> by default, or <code>accessid</code></td>
 </tr>
 <tr>
-<td>Key set</td>
-<td>Fetched from <code>jwks_url</code> over HTTP and kept in the PSR-16 cache</td>
+<td data-label="Value">Key set</td>
+<td data-label="Exact">Fetched from <code>jwks_url</code> over HTTP and kept in the PSR-16 cache</td>
 </tr>
 <tr>
-<td>Unknown key</td>
-<td><code>AuthenticationFailed</code> with <code>No published signing key matches the access token (oauth2.unknown_key).</code></td>
+<td data-label="Value">Unknown key</td>
+<td data-label="Exact"><code>AuthenticationFa<wbr>iled</code> with <code>No published signing key matches the access token (oauth2.<wbr>unknown_<wbr>key).</code></td>
 </tr>
 </tbody>
 </table></div>

@@ -8,10 +8,10 @@
 <meta name="description" content="A table that matches your situation to a driver and tells you the Entra registration it needs.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="which-driver.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -58,29 +58,29 @@
 </thead>
 <tbody>
 <tr>
-<td>App on Citadel today</td>
-<td><code>cas</code></td>
-<td>None.</td>
+<td data-label="Situation">App on Citadel today</td>
+<td data-label="Driver"><code>cas</code></td>
+<td data-label="Entra registration">None.</td>
 </tr>
 <tr>
-<td>App on Citadel once Drawbridge is live</td>
-<td><code>gateway</code></td>
-<td>None per app (Drawbridge holds it once).</td>
+<td data-label="Situation">App on Citadel once Drawbridge is live</td>
+<td data-label="Driver"><code>gateway</code></td>
+<td data-label="Entra registration">None per app (Drawbridge holds it once).</td>
 </tr>
 <tr>
-<td>App off Citadel or an API with its own audience</td>
-<td><code>oidc</code> or <code>oauth2</code></td>
-<td>Its own registration.</td>
+<td data-label="Situation">App off Citadel or an API with its own audience</td>
+<td data-label="Driver"><code>oidc</code> or <code>oauth2</code></td>
+<td data-label="Entra registration">Its own registration.</td>
 </tr>
 <tr>
-<td>App that must sign in through a SAML IdP (Shibboleth-style), opt-in</td>
-<td><code>saml</code></td>
-<td>None; the IdP's administrators register the app's SP metadata instead.</td>
+<td data-label="Situation">App that must sign in through a SAML IdP (Shibboleth-style), opt-in</td>
+<td data-label="Driver"><code>saml</code></td>
+<td data-label="Entra registration">None; the IdP's administrators register the app's SP metadata instead.</td>
 </tr>
 <tr>
-<td>Local development</td>
-<td><code>fake</code></td>
-<td>None.</td>
+<td data-label="Situation">Local development</td>
+<td data-label="Driver"><code>fake</code></td>
+<td data-label="Entra registration">None.</td>
 </tr>
 </tbody>
 </table></div>

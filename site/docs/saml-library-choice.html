@@ -8,10 +8,10 @@
 <meta name="description" content="Which library the saml driver stands on, what else was weighed, why, and the version floor.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/sesame.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="saml-library-choice.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -78,20 +78,20 @@ InResponseTo, the time conditions and the bearer subject confirmation.</li>
 </thead>
 <tbody>
 <tr>
-<td>onelogin/php-saml</td>
-<td>4.4.1, 2026-11-04 (4.3.2, 2026-05-07, on the 4.3 line)</td>
-<td>MIT</td>
-<td>&gt;=8.0 (4.4), &gt;=7.3 (4.3)</td>
-<td>robrichards/xmlseclibs only (4.4 pulls xmlseclibs 4, which brings phpseclib 3; 4.3 uses xmlseclibs 3.1, with no further packages)</td>
-<td>3, the newest (CVE-2025-66475, through xmlseclibs) fixed in 4.3.1</td>
+<td data-label="Package">onelogin/php-saml</td>
+<td data-label="Latest release">4.4.1, 2026-11-04 (4.3.2, 2026-05-07, on the 4.3 line)</td>
+<td data-label="License">MIT</td>
+<td data-label="PHP">&gt;=8.0 (4.4), &gt;=7.3 (4.3)</td>
+<td data-label="Dependencies">robrichards/xmlseclibs only (4.4 pulls xmlseclibs 4, which brings phpseclib 3; 4.3 uses xmlseclibs 3.1, with no further packages)</td>
+<td data-label="Advisories (all time)">3, the newest (CVE-2025-66475, through xmlseclibs) fixed in 4.3.1</td>
 </tr>
 <tr>
-<td>simplesamlphp/saml2</td>
-<td>v6.3.1, 2026-11-05; v7 in release candidates</td>
-<td>LGPL-2.1-or-later</td>
-<td>^8.2 to ^8.5 by release; v7 needs ^8.5</td>
-<td>nyholm/psr7, psr/clock, psr/log, simplesamlphp/assert, xml-common, xml-security and xml-soap</td>
-<td>9, two of them in July 2026 (CVE-2026-49283, CVE-2026-49289); simplesamlphp/xml-security has 2 more</td>
+<td data-label="Package">simplesamlphp/saml2</td>
+<td data-label="Latest release">v6.3.1, 2026-11-05; v7 in release candidates</td>
+<td data-label="License">LGPL-2.1-or-later</td>
+<td data-label="PHP">^8.2 to ^8.5 by release; v7 needs ^8.5</td>
+<td data-label="Dependencies">nyholm/psr7, psr/clock, psr/log, simplesamlphp/assert, xml-common, xml-security and xml-soap</td>
+<td data-label="Advisories (all time)">9, two of them in July 2026 (CVE-2026-49283, CVE-2026-49289); simplesamlphp/xml-security has 2 more</td>
 </tr>
 </tbody>
 </table></div>

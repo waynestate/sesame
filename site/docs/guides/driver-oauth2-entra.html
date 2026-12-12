@@ -8,10 +8,10 @@
 <meta name="description" content="Sign in from a JWT bearer token verified against the issuer&#039;s key set, or from an opaque token through RFC 7662 introspection, Microsoft Entra ID first, APIs only.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="driver-oauth2-entra.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -110,88 +110,88 @@ $driver = DriverFactory::make($config, $http, new Psr17Factory(), null, null, ne
 </thead>
 <tbody>
 <tr>
-<td><code>oauth2.issuer</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>The <code>iss</code> claim the token must carry. For Entra, the <code>issuer</code> value in the tenant's discovery document.</td>
+<td data-label="Key"><code>oauth2.issuer</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>iss</code> claim the token must carry. For Entra, the <code>issuer</code> value in the tenant's discovery document.</td>
 </tr>
 <tr>
-<td><code>oauth2.jwks_url</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>The URL of the issuer's JSON Web Key Set. For Entra, the <code>jwks_uri</code> value in the tenant's discovery document.</td>
+<td data-label="Key"><code>oauth2.jwks_url</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The URL of the issuer's JSON Web Key Set. For Entra, the <code>jwks_uri</code> value in the tenant's discovery document.</td>
 </tr>
 <tr>
-<td><code>oauth2.audience</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>The <code>aud</code> claim the token must carry. For Entra, the app's client id.</td>
+<td data-label="Key"><code>oauth2.audience</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>aud</code> claim the token must carry. For Entra, the app's client id.</td>
 </tr>
 <tr>
-<td><code>oauth2.leeway_seconds</code></td>
-<td>No</td>
-<td><code>60</code></td>
-<td>Clock skew allowed on the <code>exp</code> and <code>nbf</code> checks, in seconds.</td>
+<td data-label="Key"><code>oauth2.leeway_seconds</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Meaning">Clock skew allowed on the <code>exp</code> and <code>nbf</code> checks, in seconds.</td>
 </tr>
 <tr>
-<td><code>oauth2.required_scopes</code></td>
-<td>No</td>
-<td><code>[]</code></td>
-<td>Scopes the token's <code>scp</code> claim must cover, all of them. An empty list checks nothing.</td>
+<td data-label="Key"><code>oauth2.required_scopes</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>[]</code></td>
+<td data-label="Meaning">Scopes the token's <code>scp</code> claim must cover, all of them. An empty list checks nothing.</td>
 </tr>
 <tr>
-<td><code>oauth2.required_roles</code></td>
-<td>No</td>
-<td><code>[]</code></td>
-<td>Roles the token's <code>roles</code> claim must include, all of them. An empty list checks nothing.</td>
+<td data-label="Key"><code>oauth2.required_roles</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>[]</code></td>
+<td data-label="Meaning">Roles the token's <code>roles</code> claim must include, all of them. An empty list checks nothing.</td>
 </tr>
 <tr>
-<td><code>oauth2.identity_claim</code></td>
-<td>No</td>
-<td><code>preferred_username</code></td>
-<td>The claim the username comes from: <code>preferred_username</code>, or <code>accessid</code> (the UPN's mail prefix, Entra's user claim).</td>
+<td data-label="Key"><code>oauth2.identity_claim</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>preferred_<wbr>username</code></td>
+<td data-label="Meaning">The claim the username comes from: <code>preferred_<wbr>username</code>, or <code>accessid</code> (the UPN's mail prefix, Entra's user claim).</td>
 </tr>
 <tr>
-<td><code>oauth2.jwks_cache_ttl_seconds</code></td>
-<td>No</td>
-<td><code>3600</code></td>
-<td>How long the fetched key set is kept before it is refetched, in seconds.</td>
+<td data-label="Key"><code>oauth2.jwks_cache_ttl_seconds</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>3600</code></td>
+<td data-label="Meaning">How long the fetched key set is kept before it is refetched, in seconds.</td>
 </tr>
 <tr>
-<td><code>oauth2.jwks_store</code></td>
-<td>No</td>
-<td>the app's default cache store</td>
-<td>The cache store the key set is kept in (Laravel only; raw PHP passes its own PSR-16 cache).</td>
+<td data-label="Key"><code>oauth2.jwks_store</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default">the app's default cache store</td>
+<td data-label="Meaning">The cache store the key set is kept in (Laravel only; raw PHP passes its own PSR-16 cache).</td>
 </tr>
 <tr>
-<td><code>oauth2.require_at_jwt</code></td>
-<td>No</td>
-<td><code>false</code></td>
-<td>When <code>true</code>, the token's <code>typ</code> header must be <code>at+jwt</code> or <code>application/at+jwt</code> (RFC 9068), and any other token is refused. <strong>Off by default on purpose:</strong> Microsoft Entra v2 access tokens are typed <code>JWT</code>, so turning it on refuses every Entra token. Turn it on only for an identity provider that issues RFC 9068 tokens.</td>
+<td data-label="Key"><code>oauth2.require_at_jwt</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">When <code>true</code>, the token's <code>typ</code> header must be <code>at+jwt</code> or <code>application/<wbr>at+jwt</code> (RFC 9068), and any other token is refused. <strong>Off by default on purpose:</strong> Microsoft Entra v2 access tokens are typed <code>JWT</code>, so turning it on refuses every Entra token. Turn it on only for an identity provider that issues RFC 9068 tokens.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_url</code></td>
-<td>No</td>
-<td>none</td>
-<td>The RFC 7662 endpoint for opaque bearer tokens: <code>https://</code> only (<code>http://localhost</code> and <code>http://127.0.0.1</code> are allowed for tests). Leave it unset to keep the driver JWT-only.</td>
+<td data-label="Key"><code>oauth2.introspection_url</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The RFC 7662 endpoint for opaque bearer tokens: <code>https://</code> only (<code>http://<wbr>localhost</code> and <code>http://<wbr>127.0.0.1</code> are allowed for tests). Leave it unset to keep the driver JWT-only.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_client_id</code></td>
-<td>No</td>
-<td>none</td>
-<td>The client id sent as HTTP Basic auth to the introspection endpoint. Required when <code>oauth2.introspection_url</code> is set.</td>
+<td data-label="Key"><code>oauth2.introspection_client_id</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The client id sent as HTTP Basic auth to the introspection endpoint. Required when <code>oauth2.<wbr>introspection_<wbr>url</code> is set.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_client_secret</code></td>
-<td>No</td>
-<td>none</td>
-<td>The client secret sent as HTTP Basic auth to the introspection endpoint. Required when <code>oauth2.introspection_url</code> is set.</td>
+<td data-label="Key"><code>oauth2.introspection_client_secret</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The client secret sent as HTTP Basic auth to the introspection endpoint. Required when <code>oauth2.<wbr>introspection_<wbr>url</code> is set.</td>
 </tr>
 <tr>
-<td><code>oauth2.introspection_cache_ttl_seconds</code></td>
-<td>No</td>
-<td><code>60</code></td>
-<td>How long an accepted introspection answer is kept, in seconds, capped by the token's <code>exp</code>. Zero disables the cache.</td>
+<td data-label="Key"><code>oauth2.introspection_cache_ttl_seconds</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Meaning">How long an accepted introspection answer is kept, in seconds, capped by the token's <code>exp</code>. Zero disables the cache.</td>
 </tr>
 </tbody>
 </table></div>

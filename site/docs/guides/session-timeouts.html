@@ -8,10 +8,10 @@
 <meta name="description" content="Every signed-in session has two clocks: an idle timeout that drops it after quiet time and an absolute lifetime that ends it no matter how active it is.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="session-timeouts.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -67,24 +67,24 @@ spot the first time anything asks who is signed in.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>session.idle_minutes</code></td>
-<td><code>120</code></td>
-<td>Drop the session after this much quiet time (2 hours by default).</td>
+<td data-label="Key"><code>session.idle_minutes</code></td>
+<td data-label="Default"><code>120</code></td>
+<td data-label="Meaning">Drop the session after this much quiet time (2 hours by default).</td>
 </tr>
 <tr>
-<td><code>session.absolute_minutes</code></td>
-<td><code>720</code></td>
-<td>End the session this long after sign-in, even if it is still active (12 hours by default).</td>
+<td data-label="Key"><code>session.absolute_minutes</code></td>
+<td data-label="Default"><code>720</code></td>
+<td data-label="Meaning">End the session this long after sign-in, even if it is still active (12 hours by default).</td>
 </tr>
 <tr>
-<td><code>logoutReuseTtlSeconds</code></td>
-<td><code>60</code></td>
-<td>The window in which a reused logged-out session ID is logged as an anomaly, in seconds. A <code>new NativeSession()</code> option, not a config key; <code>0</code> makes <code>invalidate()</code> destroy the session outright instead of leaving the logout marker.</td>
+<td data-label="Key"><code>logoutReuseTtlSeconds</code></td>
+<td data-label="Default"><code>60</code></td>
+<td data-label="Meaning">The window in which a reused logged-out session ID is logged as an anomaly, in seconds. A <code>new NativeSession()</code> option, not a config key; <code>0</code> makes <code>invalidate()</code> destroy the session outright instead of leaving the logout marker.</td>
 </tr>
 <tr>
-<td><code>checkSessionSettings</code></td>
-<td><code>null</code></td>
-<td>How a native session treats <code>session.use_strict_mode</code>, <code>session.use_only_cookies</code> and the session cookie's flags. A <code>new NativeSession()</code> option, not a config key. <code>null</code> turns both settings on whenever no session is active and warns once per request (<code>E_USER_WARNING</code>) when the app started its session with either one off, or with a cookie that lacks <code>HttpOnly</code>, <code>Secure</code> (on https) or a <code>Lax</code> <code>SameSite</code> (a <code>Strict</code> one is named as the reason sign-in fails); <code>true</code> also turns the settings on but throws <code>LogicException</code> on every call instead of warning; <code>false</code> leaves the settings alone and stays quiet. SESAME never sets a cookie flag.</td>
+<td data-label="Key"><code>checkSessionSettings</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">How a native session treats <code>session.<wbr>use_<wbr>strict_<wbr>mode</code>, <code>session.<wbr>use_<wbr>only_<wbr>cookies</code> and the session cookie's flags. A <code>new NativeSession()</code> option, not a config key. <code>null</code> turns both settings on whenever no session is active and warns once per request (<code>E_USER_WARNING</code>) when the app started its session with either one off, or with a cookie that lacks <code>HttpOnly</code>, <code>Secure</code> (on https) or a <code>Lax</code> <code>SameSite</code> (a <code>Strict</code> one is named as the reason sign-in fails); <code>true</code> also turns the settings on but throws <code>LogicException</code> on every call instead of warning; <code>false</code> leaves the settings alone and stays quiet. SESAME never sets a cookie flag.</td>
 </tr>
 </tbody>
 </table></div>
@@ -106,20 +106,20 @@ the request:</p>
 </thead>
 <tbody>
 <tr>
-<td>A page (a browser navigation)</td>
-<td>The sign-in, as for any guest: <code>sesame_login()</code> and the Wayne Auth bridge send the browser to CAS (or the driver's identity provider), and the Laravel middleware to the login route. With a live CAS session the trip is silent.</td>
+<td data-label="Request">A page (a browser navigation)</td>
+<td data-label="Answer">The sign-in, as for any guest: <code>sesame_login()</code> and the Wayne Auth bridge send the browser to CAS (or the driver's identity provider), and the Laravel middleware to the login route. With a live CAS session the trip is silent.</td>
 </tr>
 <tr>
-<td>A script (an XHR, or a <code>fetch</code> whose first <code>Accept</code> type is JSON)</td>
-<td>A 401 instead of a redirect the script could not follow. <code>sesame_login()</code> and the Wayne Auth bridge send <code>{&quot;signedIn&quot;:false}</code> (the signed-out answer of <code>sesame_status()</code>), with <code>Cache-Control: no-store</code>; the Laravel middleware sends its plain 401. Treat it as &quot;reload the page&quot;.</td>
+<td data-label="Request">A script (an XHR, or a <code>fetch</code> whose first <code>Accept</code> type is JSON)</td>
+<td data-label="Answer">A 401 instead of a redirect the script could not follow. <code>sesame_login()</code> and the Wayne Auth bridge send <code>{&quot;signedIn&quot;:<wbr>false}</code> (the signed-out answer of <code>sesame_status()</code>), with <code>Cache-Control: no-store</code>; the Laravel middleware sends its plain 401. Treat it as &quot;reload the page&quot;.</td>
 </tr>
 <tr>
-<td><code>sesame_status()</code> or <code>GET /sesame/status</code></td>
-<td><code>{&quot;signedIn&quot;:false}</code> with a 401, as for any signed-out session.</td>
+<td data-label="Request"><code>sesame_status()</code> or <code>GET /<wbr>sesame/<wbr>status</code></td>
+<td data-label="Answer"><code>{&quot;signedIn&quot;:<wbr>false}</code> with a 401, as for any signed-out session.</td>
 </tr>
 <tr>
-<td>The sign-out form</td>
-<td>The sign-out runs as usual: there is nothing left to end in the app, and the browser still goes to the provider's logout.</td>
+<td data-label="Request">The sign-out form</td>
+<td data-label="Answer">The sign-out runs as usual: there is nothing left to end in the app, and the browser still goes to the provider's logout.</td>
 </tr>
 </tbody>
 </table></div>

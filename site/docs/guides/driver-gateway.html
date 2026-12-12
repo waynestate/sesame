@@ -8,10 +8,10 @@
 <meta name="description" content="The recommended path on Citadel: verify the signed JWT assertion the Drawbridge gateway sends in one header, never a bare identity header.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="driver-gateway.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -93,76 +93,76 @@ $driver = DriverFactory::make($config, null, null, null, $guard);
 </thead>
 <tbody>
 <tr>
-<td><code>gateway.header</code></td>
-<td>No</td>
-<td><code>X-Sesame-Assertion</code></td>
-<td>The one header that holds the signed assertion.</td>
+<td data-label="Key"><code>gateway.header</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>X-Sesame-Assertion</code></td>
+<td data-label="Meaning">The one header that holds the signed assertion.</td>
 </tr>
 <tr>
-<td><code>gateway.algorithm</code></td>
-<td>No</td>
-<td><code>ES256</code></td>
-<td><code>ES256</code>, <code>RS256</code> or <code>EdDSA</code>. Pinned, so a token that claims another algorithm is refused.</td>
+<td data-label="Key"><code>gateway.algorithm</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>ES256</code></td>
+<td data-label="Meaning"><code>ES256</code>, <code>RS256</code> or <code>EdDSA</code>. Pinned, so a token that claims another algorithm is refused.</td>
 </tr>
 <tr>
-<td><code>gateway.public_key</code></td>
-<td>Yes, unless <code>public_keys</code> or <code>jwks_file</code> is set</td>
-<td>none</td>
-<td>The gateway's public key: a PEM string (or a path to one) for <code>ES256</code> and <code>RS256</code>, or a base64-encoded raw key (or a path to one) for <code>EdDSA</code>.</td>
+<td data-label="Key"><code>gateway.public_key</code></td>
+<td data-label="Required">Yes, unless <code>public_keys</code> or <code>jwks_file</code> is set</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The gateway's public key: a PEM string (or a path to one) for <code>ES256</code> and <code>RS256</code>, or a base64-encoded raw key (or a path to one) for <code>EdDSA</code>.</td>
 </tr>
 <tr>
-<td><code>gateway.public_keys</code></td>
-<td>No</td>
-<td>none</td>
-<td>A map of <code>kid</code> to public key, for rotating the gateway's signing key.</td>
+<td data-label="Key"><code>gateway.public_keys</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">A map of <code>kid</code> to public key, for rotating the gateway's signing key.</td>
 </tr>
 <tr>
-<td><code>gateway.jwks_file</code></td>
-<td>No</td>
-<td>none</td>
-<td>A path to a JWKS file of the gateway's public keys by <code>kid</code> (Drawbridge's <code>keys:jwks</code> writes it), read at boot. Set one of <code>public_key</code>, <code>public_keys</code> and <code>jwks_file</code>.</td>
+<td data-label="Key"><code>gateway.jwks_file</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">A path to a JWKS file of the gateway's public keys by <code>kid</code> (Drawbridge's <code>keys:jwks</code> writes it), read at boot. Set one of <code>public_key</code>, <code>public_keys</code> and <code>jwks_file</code>.</td>
 </tr>
 <tr>
-<td><code>gateway.issuer</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>The <code>iss</code> claim the assertion must carry.</td>
+<td data-label="Key"><code>gateway.issuer</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>iss</code> claim the assertion must carry.</td>
 </tr>
 <tr>
-<td><code>gateway.audience</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>The <code>aud</code> claim the assertion must carry.</td>
+<td data-label="Key"><code>gateway.audience</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">The <code>aud</code> claim the assertion must carry.</td>
 </tr>
 <tr>
-<td><code>gateway.leeway_seconds</code></td>
-<td>No</td>
-<td><code>30</code></td>
-<td>Clock skew allowed on the <code>iat</code>, <code>nbf</code> and <code>exp</code> checks, in seconds.</td>
+<td data-label="Key"><code>gateway.leeway_seconds</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>30</code></td>
+<td data-label="Meaning">Clock skew allowed on the <code>iat</code>, <code>nbf</code> and <code>exp</code> checks, in seconds.</td>
 </tr>
 <tr>
-<td><code>gateway.trusted_proxies</code></td>
-<td>Yes</td>
-<td>none</td>
-<td>A non-empty array of CIDR ranges (or single IPs) the gateway proxy sits behind. List only that proxy's address (or its smallest range); every address listed can claim to be the gateway.</td>
+<td data-label="Key"><code>gateway.trusted_proxies</code></td>
+<td data-label="Required">Yes</td>
+<td data-label="Default">none</td>
+<td data-label="Meaning">A non-empty array of CIDR ranges (or single IPs) the gateway proxy sits behind. List only that proxy's address (or its smallest range); every address listed can claim to be the gateway.</td>
 </tr>
 <tr>
-<td><code>gateway.max_lifetime</code></td>
-<td>No</td>
-<td><code>300</code></td>
-<td>The longest an assertion may live (<code>exp</code> minus <code>iat</code>), in seconds. Longer assertions are refused, so a stolen long-lived token is useless.</td>
+<td data-label="Key"><code>gateway.max_lifetime</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>300</code></td>
+<td data-label="Meaning">The longest an assertion may live (<code>exp</code> minus <code>iat</code>), in seconds. Longer assertions are refused, so a stolen long-lived token is useless.</td>
 </tr>
 <tr>
-<td><code>gateway.replay_store</code></td>
-<td>No</td>
-<td>the app's default cache store</td>
-<td>The cache store the used <code>jti</code>s are kept in (Laravel only; raw PHP passes its own PSR-16 cache to the guard).</td>
+<td data-label="Key"><code>gateway.replay_store</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default">the app's default cache store</td>
+<td data-label="Meaning">The cache store the used <code>jti</code>s are kept in (Laravel only; raw PHP passes its own PSR-16 cache to the guard).</td>
 </tr>
 <tr>
-<td><code>gateway.allow_without_replay_guard</code></td>
-<td>No</td>
-<td><code>false</code></td>
-<td>Skip the replay guard entirely. Local development only: a production app must keep replay protection on.</td>
+<td data-label="Key"><code>gateway.allow_without_replay_guard</code></td>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">Skip the replay guard entirely. Local development only: a production app must keep replay protection on.</td>
 </tr>
 </tbody>
 </table></div>

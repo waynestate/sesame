@@ -8,10 +8,10 @@
 <meta name="description" content="SESAME can count every finished sign-in as sesame_logins_total, by driver and outcome, in HELMET&#039;s metrics store, so it shows on HELMET&#039;s /metrics. Off by default.">
 <meta name="docs-version" content="0.11.1">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/sesame.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
 <link rel="alternate" type="text/markdown" href="metrics.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -60,12 +60,12 @@ SESAME writes the counter, HELMET serves it.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>driver</code></td>
-<td><code>cas</code>, <code>fake</code>, <code>gateway</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code>, else <code>other</code></td>
+<td data-label="Label"><code>driver</code></td>
+<td data-label="Values"><code>cas</code>, <code>fake</code>, <code>gateway</code>, <code>oauth2</code>, <code>oidc</code>, <code>saml</code>, else <code>other</code></td>
 </tr>
 <tr>
-<td><code>outcome</code></td>
-<td><code>success</code>, <code>failed</code>, <code>refused</code>, <code>unavailable</code>, else <code>other</code></td>
+<td data-label="Label"><code>outcome</code></td>
+<td data-label="Values"><code>success</code>, <code>failed</code>, <code>refused</code>, <code>unavailable</code>, else <code>other</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -79,24 +79,24 @@ SESAME writes the counter, HELMET serves it.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>success</code></td>
-<td>The identity was verified and the app's resolver returned a user.</td>
-<td><code>sesame.login</code></td>
+<td data-label="Outcome"><code>success</code></td>
+<td data-label="When">The identity was verified and the app's resolver returned a user.</td>
+<td data-label="The log event next to it"><code>sesame.login</code></td>
 </tr>
 <tr>
-<td><code>failed</code></td>
-<td>The driver refused the sign-in: a bad ticket, token or assertion.</td>
-<td><code>sesame.login_failed</code></td>
+<td data-label="Outcome"><code>failed</code></td>
+<td data-label="When">The driver refused the sign-in: a bad ticket, token or assertion.</td>
+<td data-label="The log event next to it"><code>sesame.<wbr>login_<wbr>failed</code></td>
 </tr>
 <tr>
-<td><code>refused</code></td>
-<td>The identity was verified, but the resolver returned null (the app said no).</td>
-<td><code>sesame.login_refused</code></td>
+<td data-label="Outcome"><code>refused</code></td>
+<td data-label="When">The identity was verified, but the resolver returned null (the app said no).</td>
+<td data-label="The log event next to it"><code>sesame.<wbr>login_<wbr>refused</code></td>
 </tr>
 <tr>
-<td><code>unavailable</code></td>
-<td>The identity provider could not be reached, timed out or answered with a 5xx (<code>ProviderUnavailable</code>).</td>
-<td><code>sesame.login_failed</code></td>
+<td data-label="Outcome"><code>unavailable</code></td>
+<td data-label="When">The identity provider could not be reached, timed out or answered with a 5xx (<code>ProviderUnavailable</code>).</td>
+<td data-label="The log event next to it"><code>sesame.<wbr>login_<wbr>failed</code></td>
 </tr>
 </tbody>
 </table></div>
