@@ -120,42 +120,57 @@ const SETTING_SHA256 = '40b5c56a1574dac9ba68a567b3c3be4b177434d36ba43e20a129fa27
 // not including the newline after the begin marker or the one before the end
 // marker, so a round trip through --write is byte-stable.
 const SHARED_SECTION = <<<'SHARED_SECTION'
-## Get Playbook with your own GitLab token
+## Get Playbook with your own git.wayne.edu sign-in
 
-The repository is private, so every path below authenticates with a personal
-access token of your own. Pick the one that fits:
+Playbook is private to Wayne State: it lives on git.wayne.edu as a private
+project and never goes to GitHub. Authenticate to git.wayne.edu first: your
+normal sign-in for the browser, or a personal access token of your own for the
+command lines. The scopes each token path needs:
 
-### Composer
+| Path | Token scopes |
+|---|---|
+| curl, PowerShell | `read_api` (the repository files API) |
+| Clone | `read_repository` |
 
-Point Composer at the instance in your `composer.json`:
+Composer has no row: it signs in with your own git credentials, not a token.
+Then pick a path.
+
+### Composer (a plain git repository)
+
+Point Composer at the instance:
 
 ```json
 {
     "repositories": [
         {
-            "type": "vcs",
+            "type": "git",
             "url": "https://git.wayne.edu/enterprise-apps/playbook.git"
         }
-    ]
+    ],
+    "require": {
+        "waynestate/playbook": "^0.3"
+    }
 }
 ```
 
-Then require the package:
+No token and no `auth.json`: Composer clones the repository with your own
+git sign-in (an SSH key on your git.wayne.edu profile, or HTTPS through Git's
+credential manager).
 
-```sh
-composer require waynestate/playbook
-```
+Use a caret on a tag you trust, as above; never `*` or `dev-main`.
 
-The credential goes in `auth.json` (a `gitlab-token` entry for git.wayne.edu),
-never in the repository.
-
-### Fetch the values file directly
+### curl (Linux and macOS)
 
 ```sh
 curl --fail -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
     "https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main" \
     -o .env.playbook
 ```
+
+A fetched `.env.playbook` is plain `KEY=value` lines to copy into the app's
+`.env` (gitignore it in your app).
+
+### PowerShell (Windows)
 
 ```powershell
 Invoke-WebRequest `
@@ -164,8 +179,10 @@ Invoke-WebRequest `
     -OutFile .env.playbook
 ```
 
-A fetched `.env.playbook` is plain `KEY=value` lines to copy into the app's
-`.env`.
+### Browser
+
+Sign in at git.wayne.edu, open the repo, open `playbook.env`, copy it. This
+path is for a human checking a value, not for scripts.
 
 ### Clone
 
@@ -173,12 +190,30 @@ A fetched `.env.playbook` is plain `KEY=value` lines to copy into the app's
 git clone https://git.wayne.edu/enterprise-apps/playbook.git
 ```
 
-The token is your own: `read_api` for curl, `read_repository` for clone and
-Composer; keep it out of the repo. Playbook is private, so on a 404 ask the
-Enterprise Applications team for read access.
+### In a CI pipeline
+
+An app that requires Playbook needs read access in CI too, or
+`composer install` stops at the private repository. There is one recipe: the
+job's own CI token as an http-basic login for git.wayne.edu, at the top level
+of the app's `.gitlab-ci.yml`:
+
+```yaml
+variables:
+  # Playbook is private on git.wayne.edu: the job's own CI token is the password of an http-basic
+  # login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.
+  # Top level, so the included Preflight jobs get it too. No stored secret.
+  COMPOSER_AUTH: '{"http-basic":{"git.wayne.edu":{"username":"gitlab-ci-token","password":"$CI_JOB_TOKEN"}}}'
+```
+
+The app's project must also be on Playbook's CI/CD job token allowlist; an
+owner of the Playbook project adds it. A package that only suggests Playbook
+never needs this: its CI installs without it.
+
+Any token is your own; keep it out of the repo. Playbook is private, so on a
+404 ask the Enterprise Applications team for read access.
 SHARED_SECTION;
 
-const SECTION_SHA256 = 'f565bee6921391c658cd552575f11cef7c47c772d2f8a5975099891d0982642a';
+const SECTION_SHA256 = '1b738106409e3479c3543c1b6eea32f91925afeab6f65d5c73a98102408fa9c1';
 
 $rawArgs = $GLOBALS['argv'] ?? [];
 $args = [];

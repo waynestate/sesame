@@ -53,6 +53,9 @@ and this project adheres to <a rel="noopener" href="https://semver.org/spec/v2.0
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Docs: the &quot;WSU values&quot; section and <code>bin/setting-sync.php</code> are synced from Playbook e2b9cd2: Composer reaches Playbook as a plain git repository with no token, and the section gains the browser path and the CI recipe.</p>
+</li>
+<li>
 <p>Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between <code>stack-parts</code> markers, so it matches every other README in the stack. <code>composer stack-parts</code> rewrites it (with ADVISOR cloned beside this repo), and the new <code>stack-parts</code> CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.</p>
 </li>
 <li>

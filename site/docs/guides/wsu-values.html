@@ -87,43 +87,84 @@
 <p>Set them in the environment, as with every other setting. When the environment is empty, the private <a rel="noopener" href="https://git.wayne.edu/enterprise-apps/playbook">waynestate/playbook</a> package supplies the university's values, so a fresh app boots against the real services without a <code>.env</code> full of addresses. The environment always wins: a set variable beats the playbook, and an empty one counts as unset.</p>
 <p>The playbook is never required. It sits in <code>suggest</code>, not <code>require</code>, and SESAME runs fine without it, reading these five from the environment alone.</p>
 <!-- playbook:wsu-values:begin -->
-<h2 id="get-playbook-with-your-own-gitlab-token">Get Playbook with your own GitLab <span class="docs-heading-tail"><span>token</span><a class="docs-heading-link" aria-label="Link to this section" href="#get-playbook-with-your-own-gitlab-token">#</a></span></h2>
-<p>The repository is private, so every path below authenticates with a personal
-access token of your own. Pick the one that fits:</p>
-<h3 id="composer"><span class="docs-heading-tail"><span>Composer</span><a class="docs-heading-link" aria-label="Link to this section" href="#composer">#</a></span></h3>
-<p>Point Composer at the instance in your <code>composer.json</code>:</p>
+<h2 id="get-playbook-with-your-own-git-wayne-edu-sign-in">Get Playbook with your own git.wayne.edu <span class="docs-heading-tail"><span>sign-in</span><a class="docs-heading-link" aria-label="Link to this section" href="#get-playbook-with-your-own-git-wayne-edu-sign-in">#</a></span></h2>
+<p>Playbook is private to Wayne State: it lives on git.wayne.edu as a private
+project and never goes to GitHub. Authenticate to git.wayne.edu first: your
+normal sign-in for the browser, or a personal access token of your own for the
+command lines. The scopes each token path needs:</p>
+<div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Token scopes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curl, PowerShell</td>
+<td><code>read_api</code> (the repository files API)</td>
+</tr>
+<tr>
+<td>Clone</td>
+<td><code>read_repository</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Composer has no row: it signs in with your own git credentials, not a token.
+Then pick a path.</p>
+<h3 id="composer-a-plain-git-repository">Composer (a plain git <span class="docs-heading-tail"><span>repository)</span><a class="docs-heading-link" aria-label="Link to this section" href="#composer-a-plain-git-repository">#</a></span></h3>
+<p>Point Composer at the instance:</p>
 <pre tabindex="0"><code class="language-json">{
     &quot;repositories&quot;: [
         {
-            &quot;type&quot;: &quot;vcs&quot;,
+            &quot;type&quot;: &quot;git&quot;,
             &quot;url&quot;: &quot;https://git.wayne.edu/enterprise-apps/playbook.git&quot;
         }
-    ]
+    ],
+    &quot;require&quot;: {
+        &quot;waynestate/playbook&quot;: &quot;^0.3&quot;
+    }
 }
 </code></pre>
-<p>Then require the package:</p>
-<pre tabindex="0"><code class="language-sh">composer require waynestate/playbook
-</code></pre>
-<p>The credential goes in <code>auth.json</code> (a <code>gitlab-token</code> entry for git.wayne.edu),
-never in the repository.</p>
-<h3 id="fetch-the-values-file-directly">Fetch the values file <span class="docs-heading-tail"><span>directly</span><a class="docs-heading-link" aria-label="Link to this section" href="#fetch-the-values-file-directly">#</a></span></h3>
+<p>No token and no <code>auth.json</code>: Composer clones the repository with your own
+git sign-in (an SSH key on your git.wayne.edu profile, or HTTPS through Git's
+credential manager).</p>
+<p>Use a caret on a tag you trust, as above; never <code>*</code> or <code>dev-main</code>.</p>
+<h3 id="curl-linux-and-macos">curl (Linux and <span class="docs-heading-tail"><span>macOS)</span><a class="docs-heading-link" aria-label="Link to this section" href="#curl-linux-and-macos">#</a></span></h3>
 <pre tabindex="0"><code class="language-sh">curl --fail -H &quot;PRIVATE-TOKEN: $GITLAB_TOKEN&quot; \
     &quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot; \
     -o .env.playbook
 </code></pre>
+<p>A fetched <code>.env.playbook</code> is plain <code>KEY=value</code> lines to copy into the app's
+<code>.env</code> (gitignore it in your app).</p>
+<h3 id="powershell-windows">PowerShell <span class="docs-heading-tail"><span>(Windows)</span><a class="docs-heading-link" aria-label="Link to this section" href="#powershell-windows">#</a></span></h3>
 <pre tabindex="0"><code class="language-powershell">Invoke-WebRequest `
     -Headers @{ 'PRIVATE-TOKEN' = $env:GITLAB_TOKEN } `
     -Uri &quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot; `
     -OutFile .env.playbook
 </code></pre>
-<p>A fetched <code>.env.playbook</code> is plain <code>KEY=value</code> lines to copy into the app's
-<code>.env</code>.</p>
+<h3 id="browser"><span class="docs-heading-tail"><span>Browser</span><a class="docs-heading-link" aria-label="Link to this section" href="#browser">#</a></span></h3>
+<p>Sign in at git.wayne.edu, open the repo, open <code>playbook.env</code>, copy it. This
+path is for a human checking a value, not for scripts.</p>
 <h3 id="clone"><span class="docs-heading-tail"><span>Clone</span><a class="docs-heading-link" aria-label="Link to this section" href="#clone">#</a></span></h3>
 <pre tabindex="0"><code class="language-sh">git clone https://git.wayne.edu/enterprise-apps/playbook.git
 </code></pre>
-<p>The token is your own: <code>read_api</code> for curl, <code>read_repository</code> for clone and
-Composer; keep it out of the repo. Playbook is private, so on a 404 ask the
-Enterprise Applications team for read access.</p>
+<h3 id="in-a-ci-pipeline">In a CI <span class="docs-heading-tail"><span>pipeline</span><a class="docs-heading-link" aria-label="Link to this section" href="#in-a-ci-pipeline">#</a></span></h3>
+<p>An app that requires Playbook needs read access in CI too, or
+<code>composer install</code> stops at the private repository. There is one recipe: the
+job's own CI token as an http-basic login for git.wayne.edu, at the top level
+of the app's <code>.gitlab-ci.yml</code>:</p>
+<pre tabindex="0"><code class="language-yaml">variables:
+  # Playbook is private on git.wayne.edu: the job's own CI token is the password of an http-basic
+  # login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.
+  # Top level, so the included Preflight jobs get it too. No stored secret.
+  COMPOSER_AUTH: '{&quot;http-basic&quot;:{&quot;git.wayne.edu&quot;:{&quot;username&quot;:&quot;gitlab-ci-token&quot;,&quot;password&quot;:&quot;$CI_JOB_TOKEN&quot;}}}'
+</code></pre>
+<p>The app's project must also be on Playbook's CI/CD job token allowlist; an
+owner of the Playbook project adds it. A package that only suggests Playbook
+never needs this: its CI installs without it.</p>
+<p>Any token is your own; keep it out of the repo. Playbook is private, so on a
+404 ask the Enterprise Applications team for read access.</p>
 <!-- playbook:wsu-values:end -->
 <h2 id="use-the-values">Use the <span class="docs-heading-tail"><span>values</span><a class="docs-heading-link" aria-label="Link to this section" href="#use-the-values">#</a></span></h2>
 <p>A fetched <code>.env.playbook</code> is plain <code>KEY=value</code> lines: copy the ones you need into your app's <code>.env</code> (or your Citadel environment). SESAME does not read <code>.env.playbook</code> itself.</p>
@@ -143,7 +184,7 @@ $baseUrl = Setting::get('SESAME_CAS_BASE_URL'); // env, then playbook, else null
     </main>
     <nav class="docs-pager" aria-label="Pages"><a class="docs-pager__link" href="../../docs/guides/which-driver.html"><span class="docs-pager__dir">Previous</span><span class="docs-pager__title">Which driver for my app?</span></a><a class="docs-pager__link docs-pager__link--next" href="../../docs/guides/raw-php.html"><span class="docs-pager__dir">Next</span><span class="docs-pager__title">Raw PHP</span></a></nav>
   </div>
-  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#get-playbook-with-your-own-gitlab-token">Get Playbook with your own GitLab token</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#composer">Composer</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#fetch-the-values-file-directly">Fetch the values file directly</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#clone">Clone</a></li><li class="docs-toc__item"><a href="#use-the-values">Use the values</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><h2 class="docs-toc__title">On this page</h2><ul class="docs-toc__list"><li class="docs-toc__item"><a href="#get-playbook-with-your-own-git-wayne-edu-sign-in">Get Playbook with your own git.wayne.edu sign-in</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#composer-a-plain-git-repository">Composer (a plain git repository)</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#curl-linux-and-macos">curl (Linux and macOS)</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#powershell-windows">PowerShell (Windows)</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#browser">Browser</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#clone">Clone</a></li><li class="docs-toc__item docs-toc__item--sub"><a href="#in-a-ci-pipeline">In a CI pipeline</a></li><li class="docs-toc__item"><a href="#use-the-values">Use the values</a></li><li class="docs-toc__item"><a href="#related">Related</a></li></ul></nav>
 </div>
 <footer class="docs-footer">
   <span>Documents SESAME <span data-docs-version>0.11.1</span></span>
