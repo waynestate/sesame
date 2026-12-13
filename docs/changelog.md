@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Security: laminas/laminas-diactoros 3.10.1 in the lock (was 3.10.0; GHSA-j3w3-jvjp-wgcf). Dev dependency only, reached through cakephp/http and cakephp/authentication for the CakePHP adapter tests; nothing ships to apps.
+
 ## [0.11.2] - 2026-12-12
 
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
