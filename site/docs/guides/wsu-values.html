@@ -8,8 +8,8 @@
 <meta name="description" content="Five settings carry Wayne State&#039;s shared values: where the CAS server lives, and who signs the gateway and oauth2 assertions.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="wsu-values.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -115,14 +115,14 @@ Then pick a path.</p>
 <h3 id="composer-a-plain-git-repository">Composer (a plain git <span class="docs-heading-tail"><span>repository)</span><a class="docs-heading-link" aria-label="Link to this section" href="#composer-a-plain-git-repository">#</a></span></h3>
 <p>Point Composer at the instance:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;repositories&quot;: [
+    <span class="hl-property">&quot;repositories&quot;</span>: [
         {
-            &quot;type&quot;: &quot;git&quot;,
-            &quot;url&quot;: &quot;https://git.wayne.edu/enterprise-apps/playbook.git&quot;
+            <span class="hl-property">&quot;type&quot;</span>: <span class="hl-string">&quot;git&quot;</span>,
+            <span class="hl-property">&quot;url&quot;</span>: <span class="hl-string">&quot;https://git.wayne.edu/enterprise-apps/playbook.git&quot;</span>
         }
     ],
-    &quot;require&quot;: {
-        &quot;waynestate/playbook&quot;: &quot;^0.3&quot;
+    <span class="hl-property">&quot;require&quot;</span>: {
+        <span class="hl-property">&quot;waynestate/playbook&quot;</span>: <span class="hl-string">&quot;^0.3&quot;</span>
     }
 }
 </code></pre>
@@ -131,34 +131,34 @@ git sign-in (an SSH key on your git.wayne.edu profile, or HTTPS through Git's
 credential manager).</p>
 <p>Use a caret on a tag you trust, as above; never <code>*</code> or <code>dev-main</code>.</p>
 <h3 id="curl-linux-and-macos">curl (Linux and <span class="docs-heading-tail"><span>macOS)</span><a class="docs-heading-link" aria-label="Link to this section" href="#curl-linux-and-macos">#</a></span></h3>
-<pre tabindex="0"><code class="language-sh">curl --fail -H &quot;PRIVATE-TOKEN: $GITLAB_TOKEN&quot; \
-    &quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot; \
-    -o .env.playbook
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">--fail -H</span> <span class="hl-string">&quot;PRIVATE-TOKEN: </span><span class="hl-variable">$GITLAB_TOKEN</span><span class="hl-string">&quot;</span> <span class="hl-constant">\</span>
+    <span class="hl-string">&quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot;</span> <span class="hl-constant">\</span>
+    <span class="hl-attribute">-o</span> .env.playbook
 </code></pre>
 <p>A fetched <code>.env.playbook</code> is plain <code>KEY=value</code> lines to copy into the app's
 <code>.env</code> (gitignore it in your app).</p>
 <h3 id="powershell-windows">PowerShell <span class="docs-heading-tail"><span>(Windows)</span><a class="docs-heading-link" aria-label="Link to this section" href="#powershell-windows">#</a></span></h3>
-<pre tabindex="0"><code class="language-powershell">Invoke-WebRequest `
-    -Headers @{ 'PRIVATE-TOKEN' = $env:GITLAB_TOKEN } `
-    -Uri &quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot; `
+<pre tabindex="0"><code class="language-powershell"><span class="hl-function">Invoke-WebRequest</span> `
+    -Headers <span class="hl-keyword">@</span>{ <span class="hl-string">'PRIVATE-TOKEN'</span> = <span class="hl-variable">$env:GITLAB_TOKEN</span> } `
+    -Uri <span class="hl-string">&quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot;</span> `
     -OutFile .env.playbook
 </code></pre>
 <h3 id="browser"><span class="docs-heading-tail"><span>Browser</span><a class="docs-heading-link" aria-label="Link to this section" href="#browser">#</a></span></h3>
 <p>Sign in at git.wayne.edu, open the repo, open <code>playbook.env</code>, copy it. This
 path is for a human checking a value, not for scripts.</p>
 <h3 id="clone"><span class="docs-heading-tail"><span>Clone</span><a class="docs-heading-link" aria-label="Link to this section" href="#clone">#</a></span></h3>
-<pre tabindex="0"><code class="language-sh">git clone https://git.wayne.edu/enterprise-apps/playbook.git
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">git</span> clone https://git.wayne.edu/enterprise-apps/playbook.git
 </code></pre>
 <h3 id="in-a-ci-pipeline">In a CI <span class="docs-heading-tail"><span>pipeline</span><a class="docs-heading-link" aria-label="Link to this section" href="#in-a-ci-pipeline">#</a></span></h3>
 <p>An app that requires Playbook needs read access in CI too, or
 <code>composer install</code> stops at the private repository. There is one recipe: the
 job's own CI token as an http-basic login for git.wayne.edu, at the top level
 of the app's <code>.gitlab-ci.yml</code>:</p>
-<pre tabindex="0"><code class="language-yaml">variables:
-  # Playbook is private on git.wayne.edu: the job's own CI token is the password of an http-basic
-  # login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.
-  # Top level, so the included Preflight jobs get it too. No stored secret.
-  COMPOSER_AUTH: '{&quot;http-basic&quot;:{&quot;git.wayne.edu&quot;:{&quot;username&quot;:&quot;gitlab-ci-token&quot;,&quot;password&quot;:&quot;$CI_JOB_TOKEN&quot;}}}'
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">variables</span>:
+  <span class="hl-comment"># Playbook is private on git.wayne.edu: the job's own CI token is the password of an http-basic</span>
+  <span class="hl-comment"># login for git.wayne.edu, so Composer's git clone of the private Playbook package signs in with it.</span>
+  <span class="hl-comment"># Top level, so the included Preflight jobs get it too. No stored secret.</span>
+  <span class="hl-property">COMPOSER_AUTH</span>: <span class="hl-string">'{&quot;http-basic&quot;:{&quot;git.wayne.edu&quot;:{&quot;username&quot;:&quot;gitlab-ci-token&quot;,&quot;password&quot;:&quot;$CI_JOB_TOKEN&quot;}}}'</span>
 </code></pre>
 <p>The app's project must also be on Playbook's CI/CD job token allowlist; an
 owner of the Playbook project adds it. A package that only suggests Playbook
@@ -171,9 +171,9 @@ never needs this: its CI installs without it.</p>
 <p>The token is your own: <code>read_api</code> for curl, <code>read_repository</code> for clone and Composer.</p>
 <p>Playbook is private on git.wayne.edu. If you get a 404, ask the Enterprise Applications team for read access.</p>
 <p>Raw-PHP apps that build their config by hand can resolve a value the same way the Laravel config does:</p>
-<pre tabindex="0"><code class="language-php">use Waynestate\Sesame\Support\Setting;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Sesame\Support\<span class="hl-type">Setting</span>;
 
-$baseUrl = Setting::get('SESAME_CAS_BASE_URL'); // env, then playbook, else null
+<span class="hl-variable">$baseUrl</span> = <span class="hl-type">Setting</span>::<span class="hl-function">get</span>(<span class="hl-string">'SESAME_CAS_BASE_URL'</span>); <span class="hl-comment">// env, then playbook, else null</span>
 </code></pre>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>
 <ul>

@@ -8,8 +8,8 @@
 <meta name="description" content="The Laravel adapter binds the core into the container, registers the middleware aliases and the login and logout routes, and holds no rules of its own.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="laravel.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -49,7 +49,7 @@
 <p>The Laravel adapter is a service provider that binds the core into the container, registers the <code>auth.sesame</code>, <code>sesame.mfa</code> and <code>sesame.context</code> middleware aliases, and, unless the app has taken the routes over, registers the login and logout routes. It holds no rules of its own: every rule lives in the core. This page is how to wire it into an app and read the signed-in user back; next, see <a href="requiring-mfa.html">Requiring MFA</a> and <a href="step-up.html">Step-up (authentication context)</a> for the checks the middleware runs.</p>
 <h2 id="install-and-publish">Install and <span class="docs-heading-tail"><span>publish</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-and-publish">#</a></span></h2>
 <p>The provider is discovered automatically. Publish the config with:</p>
-<pre tabindex="0"><code>php artisan vendor:publish --tag=sesame-config
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">php</span> artisan vendor:publish <span class="hl-attribute">--tag=sesame-config</span>
 </code></pre>
 <p>The app's environment becomes the core's <code>environment</code>, the <code>cas.service_url</code> falls back to the app's <code>/login</code> route when the app has not set one, and the oidc driver's <code>redirect_uri</code> falls back to the app's <code>/login/callback</code> route. For the saml driver, <code>saml.service_url</code>, <code>saml.sp.acs_url</code> and <code>saml.sp.entity_id</code> fall back to the app's <code>/login</code>, <code>/login/saml/acs</code> and <code>/login/saml/metadata</code> routes.</p>
 <h2 id="config"><span class="docs-heading-tail"><span>Config</span><a class="docs-heading-link" aria-label="Link to this section" href="#config">#</a></span></h2>
@@ -336,48 +336,48 @@
 <p>Set <code>SESAME_ROUTES=false</code> when the app defines its own login and logout routes. The <code>auth.sesame</code> middleware still points at the <code>sesame.login</code> route name, so the app's login route must keep that name.</p>
 <h2 id="middleware"><span class="docs-heading-tail"><span>Middleware</span><a class="docs-heading-link" aria-label="Link to this section" href="#middleware">#</a></span></h2>
 <p>Protect a route with the <code>auth.sesame</code> middleware:</p>
-<pre tabindex="0"><code class="language-php">Route::get('/dashboard', fn () =&gt; view('dashboard'))-&gt;middleware('auth.sesame');
+<pre tabindex="0"><code class="language-php"><span class="hl-type">Route</span>::<span class="hl-function">get</span>(<span class="hl-string">'/dashboard'</span>, <span class="hl-keyword">fn</span> () =&gt; <span class="hl-function">view</span>(<span class="hl-string">'dashboard'</span>))-&gt;<span class="hl-function">middleware</span>(<span class="hl-string">'auth.sesame'</span>);
 </code></pre>
 <p>A guest is sent to the login route; a JSON guest gets a 401.</p>
 <p>Require MFA on a route with the <code>sesame.mfa</code> middleware:</p>
-<pre tabindex="0"><code class="language-php">Route::get('/vault', fn () =&gt; view('vault'))-&gt;middleware(['auth.sesame', 'sesame.mfa']);
+<pre tabindex="0"><code class="language-php"><span class="hl-type">Route</span>::<span class="hl-function">get</span>(<span class="hl-string">'/vault'</span>, <span class="hl-keyword">fn</span> () =&gt; <span class="hl-function">view</span>(<span class="hl-string">'vault'</span>))-&gt;<span class="hl-function">middleware</span>([<span class="hl-string">'auth.sesame'</span>, <span class="hl-string">'sesame.mfa'</span>]);
 </code></pre>
 <p>It lets the request through when the signed-in user's MFA is still good, and otherwise stops it: a 403 by default, a JSON 403 for JSON requests, and a redirect to the login route when <code>mfa.on_failure</code> is <code>reauth</code>. The allowed age comes from the route parameter when there is one, and from <code>mfa.max_age</code> when there is not:</p>
-<pre tabindex="0"><code class="language-php">Route::get('/vault', fn () =&gt; view('vault'))-&gt;middleware(['auth.sesame', 'sesame.mfa:3600']);
+<pre tabindex="0"><code class="language-php"><span class="hl-type">Route</span>::<span class="hl-function">get</span>(<span class="hl-string">'/vault'</span>, <span class="hl-keyword">fn</span> () =&gt; <span class="hl-function">view</span>(<span class="hl-string">'vault'</span>))-&gt;<span class="hl-function">middleware</span>([<span class="hl-string">'auth.sesame'</span>, <span class="hl-string">'sesame.mfa:3600'</span>]);
 </code></pre>
 <p>The <code>sesame.context</code> middleware does the step-up context check on a route:</p>
-<pre tabindex="0"><code class="language-php">Route::get('/vault', [VaultController::class, 'index'])
-    -&gt;middleware(['web', 'auth.sesame', 'sesame.context:c1']);
+<pre tabindex="0"><code class="language-php"><span class="hl-type">Route</span>::<span class="hl-function">get</span>(<span class="hl-string">'/vault'</span>, [<span class="hl-type">VaultController</span>::<span class="hl-keyword">class</span>, <span class="hl-string">'index'</span>])
+    -&gt;<span class="hl-function">middleware</span>([<span class="hl-string">'web'</span>, <span class="hl-string">'auth.sesame'</span>, <span class="hl-string">'sesame.context:c1'</span>]);
 </code></pre>
 <p>A request without the context gets a 403, or a JSON 403 with a <code>message</code> for JSON requests. A route that names no context fails closed. See <a href="step-up.html">Step-up (authentication context)</a>.</p>
 <p>An app moving off wayne-cas follows <a href="moving-from-wayne-cas.html">Moving from wayne-cas</a>.</p>
 <h2 id="reading-the-user">Reading the <span class="docs-heading-tail"><span>user</span><a class="docs-heading-link" aria-label="Link to this section" href="#reading-the-user">#</a></span></h2>
 <p>The app's user is available through the facade:</p>
-<pre tabindex="0"><code class="language-php">$user = app(\Waynestate\Sesame\Sesame::class)-&gt;user();
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$user</span> = <span class="hl-function">app</span>(\Waynestate\Sesame\<span class="hl-type">Sesame</span>::<span class="hl-keyword">class</span>)-&gt;<span class="hl-function">user</span>();
 </code></pre>
 <p>SESAME stores the user your resolver returned at sign-in and hands back that same copy until the session ends. When the app wants the signed-in user read back from its own store on every request, so a change made after the sign-in (a removed role, a deleted account) shows up from the next request on, the resolver also implements <code>Waynestate\Sesame\RefreshesUser</code>: its <code>refreshUser($user)</code> runs on every request, and a <code>null</code> answer signs the session out. <code>\Waynestate\Sesame\Laravel\ModelUserResolver</code> is the ready-made resolver for a model with a static <code>findOrImportUser</code>: it implements both interfaces, looks the user up through <code>auth.providers.users.model</code>, and an Eloquent model works as it is, with or without JSON session serialization, so an app needs no resolver of its own. An app moving off wayne-cas points <code>user_resolver</code> at it as well; see <a href="moving-from-wayne-cas.html">Moving from wayne-cas</a>. A resolver that does not implement <code>RefreshesUser</code> keeps handing back the stored copy, as it always has.</p>
 <p>The identity SESAME keeps next to the user (<code>sesame.identity</code>, read by the shared logout check, <code>logout()</code>, <code>requireMfa()</code> and <code>hasAuthContext()</code>) is stored as plain data since 0.10.1, so it reads the same with <code>'serialization' =&gt; 'json'</code> (Sourdough's default) as with PHP serialization. On 0.10.0 a JSON session handed it back as an array and those checks quietly skipped it; upgrade.</p>
 <p>On Laravel 13, a resolver of your own must implement it. Laravel 13 stores sessions as JSON, so the user SESAME saved at sign-in comes back on the next request as a plain array instead of the app's User model, and a resolver that hands the array back leaves the guard seeing nobody. <code>ModelUserResolver</code> looks the array up through the model itself, so an app on it needs no change. <code>refreshUser()</code> receives that array (or the model itself when the session is still PHP-serialized) and must return the app's User: look it up by a stable key such as the username or the primary key, and return <code>null</code> when the user is gone, which signs the session out. Sourdough's Laravel templates already ship this:</p>
-<pre tabindex="0"><code class="language-php">public function refreshUser(mixed $user): mixed
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">refreshUser</span>(<span class="hl-keyword">mixed</span> <span class="hl-variable">$user</span>): <span class="hl-keyword">mixed</span>
 {
-    $username = match (true) {
-        $user instanceof User =&gt; $user-&gt;username,
-        is_array($user) =&gt; $user['username'] ?? null,
-        default =&gt; null,
+    <span class="hl-variable">$username</span> = <span class="hl-keyword">match</span> (<span class="hl-constant">true</span>) {
+        <span class="hl-variable">$user</span> instanceof <span class="hl-type">User</span> <span class="hl-keyword">=&gt;</span> <span class="hl-variable">$user</span>-&gt;<span class="hl-variable">username</span>,
+        <span class="hl-function">is_array</span>(<span class="hl-variable">$user</span>) <span class="hl-keyword">=&gt;</span> <span class="hl-variable">$user</span>[<span class="hl-string">'username'</span>] ?? <span class="hl-constant">null</span>,
+        <span class="hl-keyword">default =&gt;</span> <span class="hl-constant">null</span>,
     };
 
-    if (! is_string($username) || $username === '') {
-        return null;
+    <span class="hl-keyword">if</span> (! <span class="hl-function">is_string</span>(<span class="hl-variable">$username</span>) || <span class="hl-variable">$username</span> === <span class="hl-string">''</span>) {
+        <span class="hl-keyword">return</span> <span class="hl-constant">null</span>;
     }
 
-    return User::where('username', $username)-&gt;first();
+    <span class="hl-keyword">return</span> <span class="hl-type">User</span>::<span class="hl-function">where</span>(<span class="hl-string">'username'</span>, <span class="hl-variable">$username</span>)-&gt;<span class="hl-function">first</span>();
 }
 </code></pre>
 <p>The same user is available through Laravel's own auth, because the provider registers a <code>sesame</code> guard driver. Point a guard in <code>config/auth.php</code> at it:</p>
-<pre tabindex="0"><code class="language-php">'guards' =&gt; [
-    'web' =&gt; [
-        'driver' =&gt; 'sesame',
-        'provider' =&gt; 'users',
+<pre tabindex="0"><code class="language-php"><span class="hl-string">'guards'</span> =&gt; [
+    <span class="hl-string">'web'</span> =&gt; [
+        <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'sesame'</span>,
+        <span class="hl-string">'provider'</span> =&gt; <span class="hl-string">'users'</span>,
     ],
 ],
 </code></pre>
@@ -385,9 +385,9 @@
 <p><code>auth()-&gt;logout()</code> signs the user out of both sides, the Laravel session and the SESAME session. The identity provider's single sign-on session is left alone.</p>
 <h2 id="http-client-and-caches">HTTP client and <span class="docs-heading-tail"><span>caches</span><a class="docs-heading-link" aria-label="Link to this section" href="#http-client-and-caches">#</a></span></h2>
 <p>The cas and oauth2 drivers need a PSR-18 client. The adapter uses the app's <code>Psr\Http\Client\ClientInterface</code> binding when there is one, Guzzle when it is installed (with redirects off), and nothing when there is neither. Bind a client when the app has neither:</p>
-<pre tabindex="0"><code class="language-php">app()-&gt;singleton(
-    Psr\Http\Client\ClientInterface::class,
-    fn () =&gt; new \Symfony\Component\HttpClient\Psr18Client(),
+<pre tabindex="0"><code class="language-php"><span class="hl-function">app</span>()-&gt;<span class="hl-function">singleton</span>(
+    Psr\Http\Client\<span class="hl-type">ClientInterface</span>::<span class="hl-keyword">class</span>,
+    <span class="hl-keyword">fn</span> () =&gt; <span class="hl-keyword">new</span> \Symfony\Component\HttpClient\<span class="hl-type">Psr18Client</span>(),
 );
 </code></pre>
 <p>The oauth2 driver also keeps its fetched key set in a PSR-16 cache. The adapter wires one up from the app's cache, using the store named by <code>oauth2.jwks_store</code>, or the default store when none is named. The gateway driver's replay guard is wired the same way, from the store named by <code>gateway.replay_store</code>, so a captured assertion cannot be played back a second time.</p>

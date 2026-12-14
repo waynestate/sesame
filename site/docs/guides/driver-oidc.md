@@ -18,7 +18,7 @@ This is the exception, not the default. On Citadel prefer the `gateway` driver b
 
 Open sesame, said straight to Entra. The oidc driver signs a person in through the browser with OpenID Connect: the authorization code flow with PKCE (S256), the ID token checked against the issuer's key set. It is the Entra-direct path beside `cas` and `gateway` (Drawbridge), and it needs `league/oauth2-client`, which SESAME suggests but does not require:
 
-```
+```sh
 composer require league/oauth2-client
 ```
 
@@ -115,7 +115,7 @@ A protected page sends a guest to `login.php?return_to=<its own https URL>`, and
 
 ## Laravel [#](https://sesame.apps.wayne.edu/docs/guides/driver-oidc.html#laravel)
 
-```
+```dotenv
 SESAME_DRIVER=oidc
 SESAME_OIDC_CLIENT_ID=<application (client) id>
 SESAME_OIDC_CLIENT_SECRET=<client secret value>

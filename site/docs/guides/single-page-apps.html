@@ -8,8 +8,8 @@
 <meta name="description" content="A single-page app reads a JSON answer to see who is signed in: sesame_status() in raw PHP and GET /sesame/status in Laravel, 200 with the session facts or 401 when signed out, never cacheable.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="single-page-apps.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -56,30 +56,30 @@ answer carries.</p>
 <code>GET /sesame/status</code> route in Laravel. Both send the session facts with a 200
 when someone is signed in, and <code>{&quot;signedIn&quot;:false}</code> with a 401 when no one is:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;signedIn&quot;: true,
-    &quot;username&quot;: &quot;jdoe&quot;,
-    &quot;driver&quot;: &quot;cas&quot;,
-    &quot;authenticatedAt&quot;: &quot;2026-11-03T09:15:00+00:00&quot;,
-    &quot;authTime&quot;: null,
-    &quot;amr&quot;: [],
-    &quot;idleExpiresAt&quot;: &quot;2026-11-03T11:15:00+00:00&quot;,
-    &quot;absoluteExpiresAt&quot;: &quot;2026-11-04T09:15:00+00:00&quot;,
-    &quot;logoutToken&quot;: &quot;3f7a1c9e8b2d4a6f&quot;,
-    &quot;user&quot;: null
+    <span class="hl-property">&quot;signedIn&quot;</span>: <span class="hl-constant">true</span>,
+    <span class="hl-property">&quot;username&quot;</span>: <span class="hl-string">&quot;jdoe&quot;</span>,
+    <span class="hl-property">&quot;driver&quot;</span>: <span class="hl-string">&quot;cas&quot;</span>,
+    <span class="hl-property">&quot;authenticatedAt&quot;</span>: <span class="hl-string">&quot;2026-11-03T09:15:00+00:00&quot;</span>,
+    <span class="hl-property">&quot;authTime&quot;</span>: <span class="hl-constant">null</span>,
+    <span class="hl-property">&quot;amr&quot;</span>: [],
+    <span class="hl-property">&quot;idleExpiresAt&quot;</span>: <span class="hl-string">&quot;2026-11-03T11:15:00+00:00&quot;</span>,
+    <span class="hl-property">&quot;absoluteExpiresAt&quot;</span>: <span class="hl-string">&quot;2026-11-04T09:15:00+00:00&quot;</span>,
+    <span class="hl-property">&quot;logoutToken&quot;</span>: <span class="hl-string">&quot;3f7a1c9e8b2d4a6f&quot;</span>,
+    <span class="hl-property">&quot;user&quot;</span>: <span class="hl-constant">null</span>
 }
 </code></pre>
 <p>and, when signed out:</p>
-<pre tabindex="0"><code class="language-json">{&quot;signedIn&quot;:false}
+<pre tabindex="0"><code class="language-json">{<span class="hl-property">&quot;signedIn&quot;</span>:<span class="hl-constant">false</span>}
 </code></pre>
 <p>The times are always UTC. Every answer carries <code>Cache-Control: no-store</code>,
 <code>Content-Type: application/json; charset=utf-8</code> and <code>X-Content-Type-Options: nosniff</code>, so a browser or proxy never caches who is signed in.</p>
 <h2 id="in-raw-php">In raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#in-raw-php">#</a></span></h2>
 <p>Put the function at the end of a small endpoint script, after the same
 bootstrap a protected page uses:</p>
-<pre tabindex="0"><code class="language-php">// status.php
-require __DIR__.'/bootstrap.php'; // your usual session_start() and sesame($sesame)
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">// status.php</span>
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/bootstrap.php'</span>; <span class="hl-comment">// your usual session_start() and sesame($sesame)</span>
 
-sesame_status();
+<span class="hl-function">sesame_status</span>();
 </code></pre>
 <p><code>sesame_status()</code> stops the script after the answer, so nothing after it runs
 in that request. Only GET (and HEAD) ask the question; any other method

@@ -22,7 +22,7 @@ The canonical repository is [enterprise-apps/sesame](https://git.wayne.edu/enter
 
 ## Install [#](https://sesame.apps.wayne.edu/docs/#install)
 
-```
+```sh
 composer require waynestate/sesame
 ```
 

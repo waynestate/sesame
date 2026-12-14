@@ -8,8 +8,8 @@
 <meta name="description" content="All notable changes to this project.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="changelog.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -52,6 +52,7 @@
 and this project adheres to <a rel="noopener" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>[Unreleased]</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
+<li>Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 29 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.</li>
 <li>Security: laminas/laminas-diactoros 3.10.1 in the lock (was 3.10.0; GHSA-j3w3-jvjp-wgcf). Dev dependency only, reached through cakephp/http and cakephp/authentication for the CakePHP adapter tests; nothing ships to apps.</li>
 </ul>
 <h2 id="0-11-2-2026-12-12">[0.11.2] - <span class="docs-heading-tail"><span>2026-12-12</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-11-2-2026-12-12">#</a></span></h2>

@@ -2127,6 +2127,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### \[Unreleased\] [#](https://sesame.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 29 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 - Security: laminas/laminas-diactoros 3.10.1 in the lock (was 3.10.0; GHSA-j3w3-jvjp-wgcf). Dev dependency only, reached through cakephp/http and cakephp/authentication for the CakePHP adapter tests; nothing ships to apps.
 
 ### \[0.11.2\] - 2026-12-12 [#](https://sesame.apps.wayne.edu/docs/changelog.html#0-11-2-2026-12-12)
@@ -2474,7 +2475,7 @@ The CakePHP adapter is two thin classes over the core. `Waynestate\Sesame\Cake\C
 
 ### Install [#](https://sesame.apps.wayne.edu/docs/guides/cakephp.html#install)
 
-```
+```sh
 composer require waynestate/sesame cakephp/authentication guzzlehttp/guzzle
 ```
 
@@ -3002,7 +3003,7 @@ This is the exception, not the default. On Citadel prefer the `gateway` driver b
 
 Open sesame, said straight to Entra. The oidc driver signs a person in through the browser with OpenID Connect: the authorization code flow with PKCE (S256), the ID token checked against the issuer's key set. It is the Entra-direct path beside `cas` and `gateway` (Drawbridge), and it needs `league/oauth2-client`, which SESAME suggests but does not require:
 
-```
+```sh
 composer require league/oauth2-client
 ```
 
@@ -3099,7 +3100,7 @@ A protected page sends a guest to `login.php?return_to=<its own https URL>`, and
 
 ### Laravel [#](https://sesame.apps.wayne.edu/docs/guides/driver-oidc.html#laravel)
 
-```
+```dotenv
 SESAME_DRIVER=oidc
 SESAME_OIDC_CLIENT_ID=<application (client) id>
 SESAME_OIDC_CLIENT_SECRET=<client secret value>
@@ -3182,7 +3183,7 @@ The saml driver is opt-in. Nothing in it runs unless `SESAME_DRIVER=saml`, and S
 
 Open sesame, in a language with a schema. The saml driver stands on `onelogin/php-saml`, which SESAME suggests but does not require:
 
-```
+```sh
 composer require onelogin/php-saml
 ```
 
@@ -3318,7 +3319,7 @@ A protected page sends a guest to `login.php?return_to=<its own https URL>`, and
 
 ### Laravel [#](https://sesame.apps.wayne.edu/docs/guides/driver-saml.html#laravel)
 
-```
+```dotenv
 SESAME_DRIVER=saml
 SESAME_SAML_IDP_METADATA_URL=<the IdP's metadata URL>
 # or SESAME_SAML_IDP_METADATA_FILE=/path/to/idp-metadata.xml
@@ -3457,7 +3458,7 @@ The Laravel adapter is a service provider that binds the core into the container
 
 The provider is discovered automatically. Publish the config with:
 
-```
+```sh
 php artisan vendor:publish --tag=sesame-config
 ```
 
@@ -4223,7 +4224,7 @@ Source: https://sesame.apps.wayne.edu/docs/guides/quick-start.html
 The shortest walk through the door: a framework-free PHP page and the `fake` driver, which needs no server and no registration. Every snippet below is the [Raw PHP](https://sesame.apps.wayne.edu/docs/guides/raw-php.html) example, one move at a time.
 
 1. **Require the package.**
-   ```
+   ```sh
    composer require waynestate/sesame
    ```
    Expected: `waynestate/sesame` is in `composer.json` and installed in `vendor/`.
@@ -4998,7 +4999,7 @@ The canonical repository is [enterprise-apps/sesame](https://git.wayne.edu/enter
 
 ### Install [#](https://sesame.apps.wayne.edu/docs/#install)
 
-```
+```sh
 composer require waynestate/sesame
 ```
 
@@ -5082,7 +5083,7 @@ Source: https://sesame.apps.wayne.edu/docs/install.html
 
 ### Install [#](https://sesame.apps.wayne.edu/docs/install.html#install-1)
 
-```
+```sh
 composer require waynestate/sesame
 ```
 
@@ -5707,7 +5708,7 @@ $baseUrl = Setting::get('SESAME_CAS_BASE_URL'); // env, then playbook, else null
 
 The Laravel oidc block, straight from the README:
 
-```
+```dotenv
 SESAME_DRIVER=oidc
 SESAME_OIDC_CLIENT_ID=<application (client) id>
 SESAME_OIDC_CLIENT_SECRET=<client secret value>
@@ -6072,7 +6073,7 @@ Maintainers: how to build, test and release this project, and where its data com
 
 No PHP on the machine? Fine. Docker runs the suite:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2 composer install --no-interaction
 docker run --rm -v "${PWD}:/app" -w /app php:8.3-cli vendor/bin/phpunit
 docker run --rm -v "${PWD}:/app" -w /app php:8.4-cli vendor/bin/phpunit
@@ -6081,7 +6082,7 @@ docker run --rm -v "${PWD}:/app" -w /app php:8.5-cli vendor/bin/phpunit
 
 Static analysis is PHPStan at level 8 from Pinstripe's strict preset (`vendor/waynestate/pinstripe/phpstan/strict.neon`, included through the `waynestate/pinstripe` dev dependency): strict rules stay on, and a call to a deprecated method fails the build. `composer ci` runs the whole gate, validate through tests, Pint and PHPStan:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2 composer ci
 ```
 
@@ -6217,7 +6218,7 @@ Open sesame opens the door; this page is for when it does not. Each symptom belo
 
 **Fix.** Install the library:
 
-```
+```sh
 composer require league/oauth2-client
 ```
 
@@ -6229,7 +6230,7 @@ composer require league/oauth2-client
 
 **Fix.** Install or update the library:
 
-```
+```sh
 composer require onelogin/php-saml
 composer update onelogin/php-saml robrichards/xmlseclibs
 ```
@@ -6427,7 +6428,7 @@ Then sit a signed-in session for more than 24 quiet minutes; it stays signed in 
 }
 ```
 
-```
+```sh
 composer require waynestate/playbook
 ```
 
@@ -6503,7 +6504,7 @@ composer ci
 
 **Fix.** Rebuild the docs site:
 
-```
+```sh
 composer docs
 ```
 
@@ -6515,7 +6516,7 @@ composer docs
 
 **Fix.** Docker runs the suite:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2 composer install --no-interaction
 docker run --rm -v "${PWD}:/app" -w /app php:8.3-cli vendor/bin/phpunit
 docker run --rm -v "${PWD}:/app" -w /app php:8.4-cli vendor/bin/phpunit
@@ -6689,7 +6690,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 **Steps.**
 
 1. Update the package (and, if Composer reports the conflict above, the SAML libraries with it):
-   ```
+   ```sh
    composer require waynestate/sesame:^0.6
    ```
 2. Optional: turn on what is new. The `saml` driver is in the README driver table; introspection for opaque OAuth2 tokens is `oauth2.introspection_url` (env `SESAME_OAUTH2_INTROSPECTION_URL`).
@@ -6712,7 +6713,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 **Steps.**
 
 1. Move the constraint and update:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.5
    ```
 2. If the app builds the `cas` driver by hand (raw PHP), pass the app's session as the seventh argument to `DriverFactory::make()`:
@@ -6732,7 +6733,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 **Steps.**
 
 1. Move the constraint and update:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.4
    ```
 2. If your app sends OAuth2 access tokens to a gateway endpoint, stop: those tokens are refused now by design. Route API calls through the `oauth2` driver instead.
@@ -6740,7 +6741,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 
 **How to verify.** Run the gate:
 
-```
+```sh
 composer ci
 ```
 
@@ -6755,7 +6756,7 @@ then sign in through the gateway with a normal assertion (missing `typ` or `JWT`
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.3
    ```
 2. If the app reads the user through `auth()->user()`, point the guard at the new `sesame` driver: set `auth.guards.web.driver` to `sesame` and the users provider to `eloquent`. A Laravel login, `onceUsingId()` or `actingAs()` still wins for the request.
@@ -6772,7 +6773,7 @@ then sign in through the gateway with a normal assertion (missing `typ` or `JWT`
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.2
    ```
 2. If the app reads roles from the oidc identity under the old name, add `oidc.roles_claim` (env `SESAME_OIDC_ROLES_CLAIM`) set to `wsuRoles`, and the same for `oidc.claims` (env `SESAME_OIDC_CLAIMS`).
@@ -6783,7 +6784,7 @@ then sign in through the gateway with a normal assertion (missing `typ` or `JWT`
 
 No breaks in this release: it adds the agent-ready site from Squire's kit, fixes the oauth2 peg on the site, writes project names as words except acronyms, fixes stale capability claims, and shows the oidc driver on the site. Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.2
 ```
 
@@ -6796,7 +6797,7 @@ composer require waynestate/sesame:^0.2
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.2
    ```
 2. In raw-PHP apps, replace the logout link with a POST form:
@@ -6815,7 +6816,7 @@ composer require waynestate/sesame:^0.2
 
 No breaks in this release: the four shared WSU values (`SESAME_CAS_BASE_URL`, `SESAME_GATEWAY_ISSUER`, `SESAME_OAUTH2_ISSUER`, `SESAME_OAUTH2_JWKS_URL`) now resolve through `Waynestate\Sesame\Support\Setting::get()` (the environment wins, and when it is empty the private `waynestate/playbook` package supplies the value, suggested, never required), and a missing routed setting now fails with `Missing required setting SESAME_.... Set it in the environment, or install waynestate/playbook (see the README).` instead of naming the config key. Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.1
 ```
 
@@ -6823,7 +6824,7 @@ composer require waynestate/sesame:^0.1
 
 No breaks in this release: the CAS driver reads `serviceValidate` responses by namespace URI instead of prefix, so a body that binds the `cas:` prefix to a different namespace can no longer be read as a success, while a body that binds another prefix (or none) to the real CAS namespace keeps working. Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.1
 ```
 
@@ -6836,7 +6837,7 @@ composer require waynestate/sesame:^0.1
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.1
    ```
 2. Remove any `slo` (or `single_logout`) key from the config.
@@ -6848,7 +6849,7 @@ composer require waynestate/sesame:^0.1
 
 First tagged release. There is nothing to upgrade from. Install with:
 
-```
+```sh
 composer require waynestate/sesame
 ```
 

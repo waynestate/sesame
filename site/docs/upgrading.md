@@ -157,7 +157,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 **Steps.**
 
 1. Update the package (and, if Composer reports the conflict above, the SAML libraries with it):
-   ```
+   ```sh
    composer require waynestate/sesame:^0.6
    ```
 2. Optional: turn on what is new. The `saml` driver is in the README driver table; introspection for opaque OAuth2 tokens is `oauth2.introspection_url` (env `SESAME_OAUTH2_INTROSPECTION_URL`).
@@ -180,7 +180,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 **Steps.**
 
 1. Move the constraint and update:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.5
    ```
 2. If the app builds the `cas` driver by hand (raw PHP), pass the app's session as the seventh argument to `DriverFactory::make()`:
@@ -200,7 +200,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 **Steps.**
 
 1. Move the constraint and update:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.4
    ```
 2. If your app sends OAuth2 access tokens to a gateway endpoint, stop: those tokens are refused now by design. Route API calls through the `oauth2` driver instead.
@@ -208,7 +208,7 @@ No breaks. SESAME's routes now point at `SesameController` methods instead of cl
 
 **How to verify.** Run the gate:
 
-```
+```sh
 composer ci
 ```
 
@@ -223,7 +223,7 @@ then sign in through the gateway with a normal assertion (missing `typ` or `JWT`
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.3
    ```
 2. If the app reads the user through `auth()->user()`, point the guard at the new `sesame` driver: set `auth.guards.web.driver` to `sesame` and the users provider to `eloquent`. A Laravel login, `onceUsingId()` or `actingAs()` still wins for the request.
@@ -240,7 +240,7 @@ then sign in through the gateway with a normal assertion (missing `typ` or `JWT`
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.2
    ```
 2. If the app reads roles from the oidc identity under the old name, add `oidc.roles_claim` (env `SESAME_OIDC_ROLES_CLAIM`) set to `wsuRoles`, and the same for `oidc.claims` (env `SESAME_OIDC_CLAIMS`).
@@ -251,7 +251,7 @@ then sign in through the gateway with a normal assertion (missing `typ` or `JWT`
 
 No breaks in this release: it adds the agent-ready site from Squire's kit, fixes the oauth2 peg on the site, writes project names as words except acronyms, fixes stale capability claims, and shows the oidc driver on the site. Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.2
 ```
 
@@ -264,7 +264,7 @@ composer require waynestate/sesame:^0.2
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.2
    ```
 2. In raw-PHP apps, replace the logout link with a POST form:
@@ -283,7 +283,7 @@ composer require waynestate/sesame:^0.2
 
 No breaks in this release: the four shared WSU values (`SESAME_CAS_BASE_URL`, `SESAME_GATEWAY_ISSUER`, `SESAME_OAUTH2_ISSUER`, `SESAME_OAUTH2_JWKS_URL`) now resolve through `Waynestate\Sesame\Support\Setting::get()` (the environment wins, and when it is empty the private `waynestate/playbook` package supplies the value, suggested, never required), and a missing routed setting now fails with `Missing required setting SESAME_.... Set it in the environment, or install waynestate/playbook (see the README).` instead of naming the config key. Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.1
 ```
 
@@ -291,7 +291,7 @@ composer require waynestate/sesame:^0.1
 
 No breaks in this release: the CAS driver reads `serviceValidate` responses by namespace URI instead of prefix, so a body that binds the `cas:` prefix to a different namespace can no longer be read as a success, while a body that binds another prefix (or none) to the real CAS namespace keeps working. Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.1
 ```
 
@@ -304,7 +304,7 @@ composer require waynestate/sesame:^0.1
 **Steps.**
 
 1. Update the package:
-   ```
+   ```sh
    composer require waynestate/sesame:^0.1
    ```
 2. Remove any `slo` (or `single_logout`) key from the config.
@@ -316,7 +316,7 @@ composer require waynestate/sesame:^0.1
 
 First tagged release. There is nothing to upgrade from. Install with:
 
-```
+```sh
 composer require waynestate/sesame
 ```
 

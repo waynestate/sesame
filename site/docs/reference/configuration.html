@@ -8,8 +8,8 @@
 <meta name="description" content="Every SESAME config key, its environment variable, its default and its meaning.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="configuration.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -49,7 +49,7 @@
 <p>Every setting SESAME reads, from the plain array <code>Config::fromArray()</code> takes to the environment variables the Laravel config resolves. The magic word here is a config array, not an incantation. Start here when you are wiring a driver; the driver guides show the full examples.</p>
 <h2 id="reading-config">Reading <span class="docs-heading-tail"><span>config</span><a class="docs-heading-link" aria-label="Link to this section" href="#reading-config">#</a></span></h2>
 <p>SESAME reads its config from a plain array through one method on the <code>final readonly class Config</code>:</p>
-<pre tabindex="0"><code class="language-php">$config = Config::fromArray($configArray);
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>(<span class="hl-variable">$configArray</span>);
 </code></pre>
 <ul>
 <li><code>driver</code> and <code>environment</code> are always required.</li>
@@ -693,18 +693,18 @@
 </table></div>
 <p>Set them in the environment, as with every other setting. When the environment is empty, the private waynestate/playbook package supplies the university's values, so a fresh app boots against the real services without a <code>.env</code> full of addresses. The environment always wins: a set variable beats the playbook, and an empty one counts as unset. The playbook is never required: it sits in <code>suggest</code>, not <code>require</code>, and SESAME runs fine without it, reading these five from the environment alone. See the <a href="../guides/wsu-values.html">WSU values guide</a> for how to get it.</p>
 <p>Raw-PHP apps that build their config by hand can resolve a value the same way the Laravel config does:</p>
-<pre tabindex="0"><code class="language-php">use Waynestate\Sesame\Support\Setting;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Sesame\Support\<span class="hl-type">Setting</span>;
 
-$baseUrl = Setting::get('SESAME_CAS_BASE_URL'); // env, then playbook, else null
+<span class="hl-variable">$baseUrl</span> = <span class="hl-type">Setting</span>::<span class="hl-function">get</span>(<span class="hl-string">'SESAME_CAS_BASE_URL'</span>); <span class="hl-comment">// env, then playbook, else null</span>
 </code></pre>
 <h2 id="example-env-block">Example .env <span class="docs-heading-tail"><span>block</span><a class="docs-heading-link" aria-label="Link to this section" href="#example-env-block">#</a></span></h2>
 <p>The Laravel oidc block, straight from the README:</p>
-<pre tabindex="0"><code>SESAME_DRIVER=oidc
-SESAME_OIDC_CLIENT_ID=&lt;application (client) id&gt;
-SESAME_OIDC_CLIENT_SECRET=&lt;client secret value&gt;
-# SESAME_OIDC_ISSUER falls back to SESAME_OAUTH2_ISSUER (and the playbook).
-# SESAME_OIDC_REDIRECT_URI defaults to the app's /login/callback route.
-SESAME_OIDC_POST_LOGOUT_REDIRECT_URI=https://app.example.test/
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">SESAME_DRIVER</span>=oidc
+<span class="hl-property">SESAME_OIDC_CLIENT_ID</span>=&lt;application (client) id&gt;
+<span class="hl-property">SESAME_OIDC_CLIENT_SECRET</span>=&lt;client secret value&gt;
+<span class="hl-comment"># SESAME_OIDC_ISSUER falls back to SESAME_OAUTH2_ISSUER (and the playbook).</span>
+<span class="hl-comment"># SESAME_OIDC_REDIRECT_URI defaults to the app's /login/callback route.</span>
+<span class="hl-property">SESAME_OIDC_POST_LOGOUT_REDIRECT_URI</span>=https://app.example.test/
 </code></pre>
 <aside class="docs-callout docs-callout--danger" role="note"><p class="docs-callout__label">Danger</p><p><code>SESAME_OIDC_CLIENT_SECRET</code> is environment only: never the playbook, never logged. It is held in a <code>SensitiveParameterValue</code>, so <code>var_export</code>, <code>json_encode</code> and dumps show nothing and <code>serialize</code> refuses. Keep PHP's production default <code>zend.exception_ignore_args = On</code> as well.</p></aside>
 <h2 id="config-keys">Config <span class="docs-heading-tail"><span>keys</span><a class="docs-heading-link" aria-label="Link to this section" href="#config-keys">#</a></span></h2>

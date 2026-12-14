@@ -8,8 +8,8 @@
 <meta name="description" content="How a framework-free PHP app starts the session, builds the Sesame facade, signs the user in, and reads the user back.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="raw-php.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -48,61 +48,61 @@
       <article class="docs-article"><h1 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h1>
 <p>This page shows how a framework-free PHP app boots SESAME, signs the user in, reads the user back, and signs the user out. Start with the boot example, then wire up your protected pages.</p>
 <h2 id="boot-the-app">Boot the <span class="docs-heading-tail"><span>app</span><a class="docs-heading-link" aria-label="Link to this section" href="#boot-the-app">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-declare(strict_types=1);
+<span class="hl-keyword">declare</span>(<span class="hl-constant">strict_types</span>=<span class="hl-constant">1</span>);
 
-require __DIR__.'/vendor/autoload.php';
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/vendor/autoload.php'</span>;
 
-use Waynestate\Sesame\Config;
-use Waynestate\Sesame\DriverFactory;
-use Waynestate\Sesame\Identity;
-use Waynestate\Sesame\Sesame;
-use Waynestate\Sesame\Session\NativeSession;
-use Waynestate\Sesame\UserResolver;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Config</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">DriverFactory</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Identity</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Sesame</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Session\<span class="hl-type">NativeSession</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">UserResolver</span>;
 
-// Or call helmet_boot(), which sets all of this. NativeSession warns without it.
-ini_set('session.use_strict_mode', '1');
-session_set_cookie_params(['httponly' =&gt; true, 'secure' =&gt; true, 'samesite' =&gt; 'Lax']);
-session_start();
+<span class="hl-comment">// Or call helmet_boot(), which sets all of this. NativeSession warns without it.</span>
+<span class="hl-function">ini_set</span>(<span class="hl-string">'session.use_strict_mode'</span>, <span class="hl-string">'1'</span>);
+<span class="hl-function">session_set_cookie_params</span>([<span class="hl-string">'httponly'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'secure'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'samesite'</span> =&gt; <span class="hl-string">'Lax'</span>]);
+<span class="hl-function">session_start</span>();
 
-$config = Config::fromArray([
-    'driver' =&gt; 'fake',
-    'environment' =&gt; 'local',
-    'fake' =&gt; [
-        'username' =&gt; 'jdoe',
-        // The fake driver boots only in local or testing, and only when opted in.
-        'allowed' =&gt; true,
-        'attributes' =&gt; ['cn' =&gt; ['John Doe']],
+<span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>([
+    <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'fake'</span>,
+    <span class="hl-string">'environment'</span> =&gt; <span class="hl-string">'local'</span>,
+    <span class="hl-string">'fake'</span> =&gt; [
+        <span class="hl-string">'username'</span> =&gt; <span class="hl-string">'jdoe'</span>,
+        <span class="hl-comment">// The fake driver boots only in local or testing, and only when opted in.</span>
+        <span class="hl-string">'allowed'</span> =&gt; <span class="hl-constant">true</span>,
+        <span class="hl-string">'attributes'</span> =&gt; [<span class="hl-string">'cn'</span> =&gt; [<span class="hl-string">'John Doe'</span>]],
     ],
 ]);
 
-$sesame = new Sesame(
-    DriverFactory::make($config),
-    new class implements UserResolver {
-        public function findOrImportUser(Identity $identity): mixed
+<span class="hl-variable">$sesame</span> = <span class="hl-keyword">new</span> <span class="hl-type">Sesame</span>(
+    <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(<span class="hl-variable">$config</span>),
+    <span class="hl-keyword">new class implements</span> <span class="hl-type">UserResolver</span> {
+        <span class="hl-keyword">public function</span> <span class="hl-function">findOrImportUser</span>(<span class="hl-type">Identity</span> <span class="hl-variable">$identity</span>): <span class="hl-keyword">mixed</span>
         {
-            return $identity-&gt;username;
+            <span class="hl-keyword">return</span> <span class="hl-variable">$identity</span>-&gt;<span class="hl-variable">username</span>;
         }
     },
-    new NativeSession(),
-    $config,
+    <span class="hl-keyword">new</span> <span class="hl-type">NativeSession</span>(),
+    <span class="hl-variable">$config</span>,
 );
 
-sesame($sesame);
+<span class="hl-function">sesame</span>(<span class="hl-variable">$sesame</span>);
 
-// When the login has not completed, sends the redirect to the identity
-// provider and stops the script. When a ticket completes it, sends the
-// redirect to the driver's service URL and stops the script, so the ticket
-// never stays in the address bar. When the user is already signed in and
-// the request has no ticket, returns the user.
-$user = sesame_login();
+<span class="hl-comment">// When the login has not completed, sends the redirect to the identity</span>
+<span class="hl-comment">// provider and stops the script. When a ticket completes it, sends the</span>
+<span class="hl-comment">// redirect to the driver's service URL and stops the script, so the ticket</span>
+<span class="hl-comment">// never stays in the address bar. When the user is already signed in and</span>
+<span class="hl-comment">// the request has no ticket, returns the user.</span>
+<span class="hl-variable">$user</span> = <span class="hl-function">sesame_login</span>();
 </code></pre>
 <h2 id="which-key-to-store">Which key to <span class="docs-heading-tail"><span>store</span><a class="docs-heading-link" aria-label="Link to this section" href="#which-key-to-store">#</a></span></h2>
 <p>Your <code>findOrImportUser</code> looks the person up in the app's own store, so key that store on the driver plus the identity provider's own stable identifier, never on an email or a display name, which can change or be shared between providers. For the cas driver that identifier is the <code>username</code> (the Access ID), so the key is <code>$identity-&gt;driver</code> plus <code>$identity-&gt;username</code>. Other drivers name their stable identifier differently: the oidc section keys on <code>iss</code> plus <code>sub</code>, or <code>tid</code> plus <code>oid</code>, never the username alone.</p>
 <h2 id="session-ownership">Session <span class="docs-heading-tail"><span>ownership</span><a class="docs-heading-link" aria-label="Link to this section" href="#session-ownership">#</a></span></h2>
 <p>The app owns the session: start it with <code>session_start()</code>, and let HELMET set the cookie flags. SESAME regenerates the session ID on login and stores the user and identity in it, but it never opens the session and never sets a cookie flag: the only session cookies it causes are the new ID at login and the expired one at logout, both with the app's own cookie params. <code>sesame_login()</code> and <code>sesame_logout()</code> stop the script after they send their redirect, so nothing after them runs in that request. A protected page reads the user with <code>sesame_user()</code>:</p>
-<pre tabindex="0"><code class="language-php">$user = sesame_user();
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$user</span> = <span class="hl-function">sesame_user</span>();
 </code></pre>
 <p><strong>Strict mode, on by default.</strong> Two PHP settings stop a client choosing its own session ID: <code>session.use_strict_mode</code> (without it PHP accepts any ID a client sends, so an attacker can plant one) and <code>session.use_only_cookies</code> (without it PHP takes the ID from the URL, where links and logs leak it). <code>NativeSession</code> turns both on with <code>ini_set()</code> whenever no session is active: when it is built before <code>session_start()</code>, and before every session start of its own. When your app already started the session with either one off, the first use in the request raises one <code>E_USER_WARNING</code> naming the setting and the fix, and the session keeps working. The fix is the <code>ini_set()</code> line in the example above, <code>ini_set('session.use_strict_mode', '1')</code> before <code>session_start()</code>, or HELMET's <code>helmet_boot()</code>; Squire's <code>php.ini</code> already sets both.</p>
 <p><strong>The cookie flags, checked the same way.</strong> SESAME never sets a cookie flag, but from 0.7.0 <code>NativeSession</code> looks at the ones your session started with. When the session cookie lacks <code>HttpOnly</code>, lacks <code>Secure</code> on an https request (<code>HTTPS</code> set, or <code>X-Forwarded-Proto: https</code>), or has a <code>SameSite</code> other than <code>Lax</code>, the first use in the request raises one <code>E_USER_WARNING</code> naming the missing flags and the fix, and the session keeps working. A <code>Strict</code> cookie gets its own sentence, because it looks safer and breaks every sign-in (see below). PHP's own defaults trip it (<code>HttpOnly</code> off and no <code>SameSite</code>), and so did Squire's kit <code>php.ini</code> before Squire 0.10.2 (it now sets <code>session.cookie_samesite = Lax</code>; run <code>squire update</code>). Where the host's <code>php.ini</code> decides, the fix is the <code>session_set_cookie_params()</code> line in the example above, before <code>session_start()</code>, or HELMET's <code>helmet_boot()</code>, which sets all three. The <a href="../upgrading.html#session-cookie-warning">upgrading guide</a> has the fix per case.</p>
@@ -118,13 +118,13 @@ $user = sesame_login();
 <p>On logout, both paths send <code>Cache-Control: no-store</code> and <code>Clear-Site-Data: &quot;cache&quot;, &quot;storage&quot;</code> so a back button or a shared browser cannot show a signed-in page; <code>&quot;cookies&quot;</code> is left out on purpose, because it would clear every cookie on the host and sign the user out of every other app on wayne.edu, not just this one. Single logout is not supported, the identity provider cannot sign the user out of the app's other sessions, so SESAME rejects a truthy <code>slo</code> (or <code>single_logout</code>) config key at boot.</p>
 <h2 id="logout"><span class="docs-heading-tail"><span>Logout</span><a class="docs-heading-link" aria-label="Link to this section" href="#logout">#</a></span></h2>
 <p>Logout is POST-only, with a CSRF token. <code>sesame_logout()</code> runs only for a POST whose body carries the session's <code>sesame_logout_token</code>; a GET answers 405 (<code>Allow: POST</code>) and a POST without the right token answers 403, and both leave the session alone. So another site cannot sign the user out with an image, a link or a forged form. Put the token in the sign-out form:</p>
-<pre tabindex="0"><code class="language-php">&lt;form method=&quot;post&quot; action=&quot;/logout.php&quot;&gt;
-  &lt;input type=&quot;hidden&quot; name=&quot;sesame_logout_token&quot; value=&quot;&lt;?= sesame_logout_token() ?&gt;&quot;&gt;
-  &lt;button&gt;Sign out&lt;/button&gt;
-&lt;/form&gt;
+<pre tabindex="0"><code class="language-php">&lt;<span class="hl-constant">form method</span>=<span class="hl-string">&quot;post&quot;</span> <span class="hl-constant">action</span>=<span class="hl-string">&quot;/logout.php&quot;</span>&gt;
+  &lt;<span class="hl-constant">input type</span>=<span class="hl-string">&quot;hidden&quot;</span> <span class="hl-constant">name</span>=<span class="hl-string">&quot;sesame_logout_token&quot;</span> <span class="hl-constant">value</span>=<span class="hl-string">&quot;&lt;?= sesame_logout_token() ?&gt;&quot;</span>&gt;
+  &lt;<span class="hl-constant">button</span>&gt;<span class="hl-constant">Sign out</span>&lt;/<span class="hl-constant">button</span>&gt;
+&lt;/<span class="hl-constant">form</span>&gt;
 </code></pre>
-<pre tabindex="0"><code class="language-php">// logout.php
-sesame_logout('https://app.example.test/');
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">// logout.php</span>
+<span class="hl-function">sesame_logout</span>(<span class="hl-string">'https://app.example.test/'</span>);
 </code></pre>
 <p>The token lives in the session, is made on first use and dies with the session at logout. Laravel apps use Laravel's own CSRF token instead: the <code>POST /logout</code> route is in the <code>web</code> middleware group, so a form needs <code>@csrf</code>.</p>
 <h2 id="helper-functions">Helper <span class="docs-heading-tail"><span>functions</span><a class="docs-heading-link" aria-label="Link to this section" href="#helper-functions">#</a></span></h2>
@@ -217,20 +217,20 @@ sesame_logout('https://app.example.test/');
 <p>The facade takes an optional seventh constructor argument, a <code>LoginMetrics</code>. <code>PrometheusLoginMetrics</code> counts every finished sign-in as <code>sesame_logins_total{driver, outcome}</code> in a promphp store; on the store HELMET's request metrics use, it shows on HELMET's <code>/metrics</code>. Off by default. The setup, the labels and the queries are in <a href="metrics.html">Counting sign-ins</a>.</p>
 <h2 id="shared-logout-across-two-apps">Shared logout across two <span class="docs-heading-tail"><span>apps</span><a class="docs-heading-link" aria-label="Link to this section" href="#shared-logout-across-two-apps">#</a></span></h2>
 <p>Two apps on one domain each keep their own SESAME session, so no session key can be shared between them; what can be shared is a time. The facade takes an optional eighth constructor argument, a <code>RevocationStore</code>:</p>
-<pre tabindex="0"><code class="language-php">use Waynestate\Sesame\Revocation\Psr16RevocationStore;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Sesame\Revocation\<span class="hl-type">Psr16RevocationStore</span>;
 
-// Any PSR-16 cache both apps can reach (Redis, memcached, ...).
-$store = new Psr16RevocationStore($psr16Cache, 30 * 24 * 60 * 60);
+<span class="hl-comment">// Any PSR-16 cache both apps can reach (Redis, memcached, ...).</span>
+<span class="hl-variable">$store</span> = <span class="hl-keyword">new</span> <span class="hl-type">Psr16RevocationStore</span>(<span class="hl-variable">$psr16Cache</span>, <span class="hl-constant">30</span> * <span class="hl-constant">24</span> * <span class="hl-constant">60</span> * <span class="hl-constant">60</span>);
 
-$sesame = new Sesame(
-    DriverFactory::make($config),
-    $resolver,
-    new NativeSession(),
-    $config,
-    null,   // clock
-    null,   // logger
-    null,   // metrics
-    $store,
+<span class="hl-variable">$sesame</span> = <span class="hl-keyword">new</span> <span class="hl-type">Sesame</span>(
+    <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(<span class="hl-variable">$config</span>),
+    <span class="hl-variable">$resolver</span>,
+    <span class="hl-keyword">new</span> <span class="hl-type">NativeSession</span>(),
+    <span class="hl-variable">$config</span>,
+    <span class="hl-constant">null</span>,   <span class="hl-comment">// clock</span>
+    <span class="hl-constant">null</span>,   <span class="hl-comment">// logger</span>
+    <span class="hl-constant">null</span>,   <span class="hl-comment">// metrics</span>
+    <span class="hl-variable">$store</span>,
 );
 </code></pre>
 <p>When the user logs out of either app, that app records a cutoff for the user's username (every sign-in at or before now counts as signed out), and every app that shares the store signs such a session out on its next request (the sign-out's reason is <code>revoked</code>). A sign-in after the cutoff is untouched, and only a real logout writes a cutoff: a timeout, a deleted user, missing timestamps or a discovered revocation ends only the session that had them. Without a store, nothing changes: each app signs the user out of its own session only.</p>

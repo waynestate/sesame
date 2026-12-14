@@ -8,8 +8,8 @@
 <meta name="description" content="Apps that use wayne-cas can move to SESAME without rewriting their auth, through Booster&#039;s cas-to-sesame hop or by hand.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="moving-from-wayne-cas.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -104,21 +104,21 @@
 </table></div>
 <h3 id="the-model">The <span class="docs-heading-tail"><span>model</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-model">#</a></span></h3>
 <p>The model. wayne-cas found the user through the model's static <code>findOrImportUser</code>, with the verified username as the access ID. The model keeps that method, and <code>config/sesame.php</code> points <code>user_resolver</code> at <code>\Waynestate\Sesame\Laravel\ModelUserResolver::class</code>, which finds the user through it:</p>
-<pre tabindex="0"><code class="language-php">use App\Models\Concerns\ReadOnlyAttributes;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> App\Models\Concerns\<span class="hl-type">ReadOnlyAttributes</span>;
 
-class User extends Model
+<span class="hl-keyword">class</span> <span class="hl-type">User</span> <span class="hl-keyword">extends</span> <span class="hl-type">Model</span>
 {
-    use Notifiable, ReadOnlyAttributes;
+    <span class="hl-keyword">use</span> <span class="hl-type">Notifiable</span>, <span class="hl-type">ReadOnlyAttributes</span>;
 
-    public static function findOrImportUser($accessId)
+    <span class="hl-keyword">public static function</span> <span class="hl-function">findOrImportUser</span>(<span class="hl-variable">$accessId</span>)
     {
-        return static::firstOrCreate(['username' =&gt; $accessId]);
+        <span class="hl-keyword">return static</span>::<span class="hl-function">firstOrCreate</span>([<span class="hl-string">'username'</span> =&gt; <span class="hl-variable">$accessId</span>]);
     }
 
-    public function getReadOnlyAttributes($persistedAttributes = []): array
+    <span class="hl-keyword">public function</span> <span class="hl-function">getReadOnlyAttributes</span>(<span class="hl-variable">$persistedAttributes</span> = []): <span class="hl-keyword">array</span>
     {
-        return [
-            'cn' =&gt; $persistedAttributes['cn'] ?? null,
+        <span class="hl-keyword">return</span> [
+            <span class="hl-string">'cn'</span> =&gt; <span class="hl-variable">$persistedAttributes</span>[<span class="hl-string">'cn'</span>] ?? <span class="hl-constant">null</span>,
         ];
     }
 }
@@ -145,134 +145,134 @@ class User extends Model
 </ol>
 <h2 id="the-readonlyattributes-trait">The ReadOnlyAttributes <span class="docs-heading-tail"><span>trait</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-readonlyattributes-trait">#</a></span></h2>
 <p>SESAME 0.8.0 no longer ships the <code>ReadOnlyAttributes</code> trait, so an app keeps this copy of it.</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-namespace App\Models\Concerns;
+<span class="hl-keyword">namespace</span> <span class="hl-type">App\Models\Concerns</span>;
 
-use Illuminate\Database\Eloquent\Builder;
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
 
-/**
- * Class ReadOnlyAttributes
- * @package App\Models\Concerns
- *
- * This trait manages the &quot;extra&quot; attributes that the User model will have, typically fields retrieved
- * from the Banner database that are immutable.  To use this trait, you must implement the
- * abstract method `getReadOnlyAttributes` which should return a key=&gt;value pair array of attributes and
- * attributeValues that will be set as read-only on the model.  How you determine the readOnly attributes
- * is entirely up to you.
- */
-trait ReadOnlyAttributes
+<span class="hl-comment">/**</span>
+<span class="hl-comment"> * Class ReadOnlyAttributes</span>
+<span class="hl-comment"> * @package App\Models\Concerns</span>
+<span class="hl-comment"> *</span>
+<span class="hl-comment"> * This trait manages the &quot;extra&quot; attributes that the User model will have, typically fields retrieved</span>
+<span class="hl-comment"> * from the Banner database that are immutable.  To use this trait, you must implement the</span>
+<span class="hl-comment"> * abstract method `getReadOnlyAttributes` which should return a key=&gt;value pair array of attributes and</span>
+<span class="hl-comment"> * attributeValues that will be set as read-only on the model.  How you determine the readOnly attributes</span>
+<span class="hl-comment"> * is entirely up to you.</span>
+<span class="hl-comment"> */</span>
+<span class="hl-keyword">trait</span> <span class="hl-type">ReadOnlyAttributes</span>
 {
-    /** @var array&lt;int, string&gt; */
-    private $readOnlyAttributes = [];
+    <span class="hl-comment">/** @var array&lt;int, string&gt; */</span>
+    <span class="hl-keyword">private</span> <span class="hl-variable">$readOnlyAttributes</span> = [];
 
-    /**
-     * Get an array of attribute =&gt; attributeValue pairs that will be read-only for the Eloquent model.
-     * Attributes can be native to the model (i.e. part of the database table).
-     *
-     * The same signature the WayneCasable interface declares, so a model
-     * that implements the interface and uses this trait satisfies both.
-     *
-     * @param array&lt;string, mixed&gt; $persistedAttributes
-     * @return array&lt;string, mixed&gt;
-     */
-    abstract public function getReadOnlyAttributes($persistedAttributes = []): array;
+    <span class="hl-comment">/**</span>
+<span class="hl-comment">     * Get an array of attribute =&gt; attributeValue pairs that will be read-only for the Eloquent model.</span>
+<span class="hl-comment">     * Attributes can be native to the model (i.e. part of the database table).</span>
+<span class="hl-comment">     *</span>
+<span class="hl-comment">     * The same signature the WayneCasable interface declares, so a model</span>
+<span class="hl-comment">     * that implements the interface and uses this trait satisfies both.</span>
+<span class="hl-comment">     *</span>
+<span class="hl-comment">     * @param array&lt;string, mixed&gt; $persistedAttributes</span>
+<span class="hl-comment">     * @return array&lt;string, mixed&gt;</span>
+<span class="hl-comment">     */</span>
+    <span class="hl-keyword">abstract public function</span> <span class="hl-function">getReadOnlyAttributes</span>(<span class="hl-variable">$persistedAttributes</span> = []): <span class="hl-keyword">array</span>;
 
-    /**
-     * Get the attributes that have been changed since last sync.
-     * We exclude the read-only attributes so they won't trigger a database call if changed.
-     *
-     * @return array&lt;string, mixed&gt;
-     */
-    public function getDirty()
+    <span class="hl-comment">/**</span>
+<span class="hl-comment">     * Get the attributes that have been changed since last sync.</span>
+<span class="hl-comment">     * We exclude the read-only attributes so they won't trigger a database call if changed.</span>
+<span class="hl-comment">     *</span>
+<span class="hl-comment">     * @return array&lt;string, mixed&gt;</span>
+<span class="hl-comment">     */</span>
+    <span class="hl-keyword">public function</span> <span class="hl-function">getDirty</span>()
     {
-        $dirty = [];
+        <span class="hl-variable">$dirty</span> = [];
 
-        $attributes = array_filter($this-&gt;attributes, function ($key) {
-            return ! in_array($key, (array) $this-&gt;readOnlyAttributes, true); // @phpstan-ignore cast.useless (defensive cast: the property is written through an untyped setter)
-        }, ARRAY_FILTER_USE_KEY);
+        <span class="hl-variable">$attributes</span> = <span class="hl-function">array_filter</span>(<span class="hl-variable">$this</span>-&gt;<span class="hl-variable">attributes</span>, <span class="hl-keyword">function</span> (<span class="hl-variable">$key</span>) {
+            <span class="hl-keyword">return</span> ! <span class="hl-function">in_array</span>(<span class="hl-variable">$key</span>, (<span class="hl-keyword">array</span>) <span class="hl-variable">$this</span>-&gt;<span class="hl-variable">readOnlyAttributes</span>, <span class="hl-constant">true</span>); <span class="hl-comment">// @phpstan-ignore cast.useless (defensive cast: the property is written through an untyped setter)</span>
+        }, <span class="hl-constant">ARRAY_FILTER_USE_KEY</span>);
 
-        foreach ($attributes as $key =&gt; $value) {
-            if (! array_key_exists($key, $this-&gt;original)) {
-                $dirty[$key] = $value;
-            } elseif ($value !== $this-&gt;original[$key]) {
-                if ((method_exists($this, 'originalIsNumericallyEquivalent') &amp;&amp; ! $this-&gt;originalIsNumericallyEquivalent($key))
-                    || (method_exists($this, 'originalIsEquivalent') &amp;&amp; ! $this-&gt;originalIsEquivalent($key))) { // @phpstan-ignore function.alreadyNarrowedType (guard kept for older Laravel versions without originalIsEquivalent)
-                    $dirty[$key] = $value;
+        <span class="hl-keyword">foreach</span> (<span class="hl-variable">$attributes</span> as <span class="hl-variable">$key</span> =&gt; <span class="hl-variable">$value</span>) {
+            <span class="hl-keyword">if</span> (! <span class="hl-function">array_key_exists</span>(<span class="hl-variable">$key</span>, <span class="hl-variable">$this</span>-&gt;<span class="hl-variable">original</span>)) {
+                <span class="hl-variable">$dirty</span>[<span class="hl-variable">$key</span>] = <span class="hl-variable">$value</span>;
+            } <span class="hl-keyword">elseif</span> (<span class="hl-variable">$value</span> !== <span class="hl-variable">$this</span>-&gt;<span class="hl-variable">original</span>[<span class="hl-variable">$key</span>]) {
+                <span class="hl-keyword">if</span> ((<span class="hl-function">method_exists</span>(<span class="hl-variable">$this</span>, <span class="hl-string">'originalIsNumericallyEquivalent'</span>) &amp;&amp; ! <span class="hl-variable">$this</span>-&gt;<span class="hl-function">originalIsNumericallyEquivalent</span>(<span class="hl-variable">$key</span>))
+                    || (<span class="hl-function">method_exists</span>(<span class="hl-variable">$this</span>, <span class="hl-string">'originalIsEquivalent'</span>) &amp;&amp; ! <span class="hl-variable">$this</span>-&gt;<span class="hl-function">originalIsEquivalent</span>(<span class="hl-variable">$key</span>))) { <span class="hl-comment">// @phpstan-ignore function.alreadyNarrowedType (guard kept for older Laravel versions without originalIsEquivalent)</span>
+                    <span class="hl-variable">$dirty</span>[<span class="hl-variable">$key</span>] = <span class="hl-variable">$value</span>;
                 }
             }
         }
 
-        return $dirty;
+        <span class="hl-keyword">return</span> <span class="hl-variable">$dirty</span>;
     }
 
-    /**
-     * @param Builder&lt;static&gt; $query
-     * @param array&lt;string, mixed&gt; $attributes
-     * @return void
-     */
-    protected function insertAndSetId(Builder $query, $attributes)
+    <span class="hl-comment">/**</span>
+<span class="hl-comment">     * @param Builder&lt;static&gt; $query</span>
+<span class="hl-comment">     * @param array&lt;string, mixed&gt; $attributes</span>
+<span class="hl-comment">     * @return void</span>
+<span class="hl-comment">     */</span>
+    <span class="hl-keyword">protected function</span> <span class="hl-function">insertAndSetId</span>(<span class="hl-type">Builder</span> <span class="hl-variable">$query</span>, <span class="hl-variable">$attributes</span>)
     {
-        // We exclude the read-only attributes so they aren't persisted
-        $attributes = array_diff($attributes, $this-&gt;readOnlyAttributes);
+        <span class="hl-comment">// We exclude the read-only attributes so they aren't persisted</span>
+        <span class="hl-variable">$attributes</span> = <span class="hl-function">array_diff</span>(<span class="hl-variable">$attributes</span>, <span class="hl-variable">$this</span>-&gt;<span class="hl-variable">readOnlyAttributes</span>);
 
-        // Then we let the parent method do all the hard work
-        parent::insertAndSetId($query, $attributes);
+        <span class="hl-comment">// Then we let the parent method do all the hard work</span>
+        <span class="hl-keyword">parent</span>::<span class="hl-function">insertAndSetId</span>(<span class="hl-variable">$query</span>, <span class="hl-variable">$attributes</span>);
 
-        // parent::insertAndSetId() has just set the newly generated key on the
-        // instance. Carry it into $attributes, because setRawAttributes(..., true)
-        // below replaces the whole attribute set and would otherwise discard it,
-        // leaving the model with a null key immediately after save().
-        //
-        // This is latent for the usage the README documents, where the access ID
-        // is the primary key and is assigned before save, so it is already in
-        // $attributes. It bites whenever the key is generated by the database,
-        // which is the ordinary Eloquent case.
-        $attributes[$this-&gt;getKeyName()] = $this-&gt;getKey();
+        <span class="hl-comment">// parent::insertAndSetId() has just set the newly generated key on the</span>
+        <span class="hl-comment">// instance. Carry it into $attributes, because setRawAttributes(..., true)</span>
+        <span class="hl-comment">// below replaces the whole attribute set and would otherwise discard it,</span>
+        <span class="hl-comment">// leaving the model with a null key immediately after save().</span>
+        <span class="hl-comment">//</span>
+        <span class="hl-comment">// This is latent for the usage the README documents, where the access ID</span>
+        <span class="hl-comment">// is the primary key and is assigned before save, so it is already in</span>
+        <span class="hl-comment">// $attributes. It bites whenever the key is generated by the database,</span>
+        <span class="hl-comment">// which is the ordinary Eloquent case.</span>
+        <span class="hl-variable">$attributes</span>[<span class="hl-variable">$this</span>-&gt;<span class="hl-function">getKeyName</span>()] = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getKey</span>();
 
-        // Now we refresh the read-only attributes and values
-        $readOnlyAttributes = $this-&gt;getReadOnlyAttributes($attributes);
+        <span class="hl-comment">// Now we refresh the read-only attributes and values</span>
+        <span class="hl-variable">$readOnlyAttributes</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getReadOnlyAttributes</span>(<span class="hl-variable">$attributes</span>);
 
-        // merge them with the native attributes
-        $attributes = array_merge($attributes, $readOnlyAttributes);
+        <span class="hl-comment">// merge them with the native attributes</span>
+        <span class="hl-variable">$attributes</span> = <span class="hl-function">array_merge</span>(<span class="hl-variable">$attributes</span>, <span class="hl-variable">$readOnlyAttributes</span>);
 
-        // set them on the instance
-        $this-&gt;setRawAttributes($attributes, true);
+        <span class="hl-comment">// set them on the instance</span>
+        <span class="hl-variable">$this</span>-&gt;<span class="hl-function">setRawAttributes</span>(<span class="hl-variable">$attributes</span>, <span class="hl-constant">true</span>);
 
-        // and finally register the read-only attributes to prevent persistence in future database calls
-        $this-&gt;setReadOnlyAttributes(array_keys($readOnlyAttributes));
+        <span class="hl-comment">// and finally register the read-only attributes to prevent persistence in future database calls</span>
+        <span class="hl-variable">$this</span>-&gt;<span class="hl-function">setReadOnlyAttributes</span>(<span class="hl-function">array_keys</span>(<span class="hl-variable">$readOnlyAttributes</span>));
     }
 
-    /**
-     * @param array&lt;string, mixed&gt; $attributes
-     * @param string|\UnitEnum|null $connection
-     * @return static
-     */
-    public function newFromBuilder($attributes = [], $connection = null)
+    <span class="hl-comment">/**</span>
+<span class="hl-comment">     * @param array&lt;string, mixed&gt; $attributes</span>
+<span class="hl-comment">     * @param string|\UnitEnum|null $connection</span>
+<span class="hl-comment">     * @return static</span>
+<span class="hl-comment">     */</span>
+    <span class="hl-keyword">public function</span> <span class="hl-function">newFromBuilder</span>(<span class="hl-variable">$attributes</span> = [], <span class="hl-variable">$connection</span> = <span class="hl-constant">null</span>)
     {
-        // Here we grab the attribute =&gt; attributeValue pairs the developer defines for this model
-        $readOnlyAttributes = $this-&gt;getReadOnlyAttributes((array) $attributes); // @phpstan-ignore cast.useless (defensive cast: the parameter is untyped at runtime)
+        <span class="hl-comment">// Here we grab the attribute =&gt; attributeValue pairs the developer defines for this model</span>
+        <span class="hl-variable">$readOnlyAttributes</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getReadOnlyAttributes</span>((<span class="hl-keyword">array</span>) <span class="hl-variable">$attributes</span>); <span class="hl-comment">// @phpstan-ignore cast.useless (defensive cast: the parameter is untyped at runtime)</span>
 
-        // merge them with the native attributes
-        $attributes = array_merge((array) $attributes, $readOnlyAttributes); // @phpstan-ignore cast.useless (defensive cast: the parameter is untyped at runtime)
+        <span class="hl-comment">// merge them with the native attributes</span>
+        <span class="hl-variable">$attributes</span> = <span class="hl-function">array_merge</span>((<span class="hl-keyword">array</span>) <span class="hl-variable">$attributes</span>, <span class="hl-variable">$readOnlyAttributes</span>); <span class="hl-comment">// @phpstan-ignore cast.useless (defensive cast: the parameter is untyped at runtime)</span>
 
-        // let the parent method do the work of hydrating an instance with them
-        $model = parent::newFromBuilder($attributes, $connection);
+        <span class="hl-comment">// let the parent method do the work of hydrating an instance with them</span>
+        <span class="hl-variable">$model</span> = <span class="hl-keyword">parent</span>::<span class="hl-function">newFromBuilder</span>(<span class="hl-variable">$attributes</span>, <span class="hl-variable">$connection</span>);
 
-        // and finally register the read-only attributes to prevent persistence in future database calls
-        $model-&gt;setReadOnlyAttributes(array_keys($readOnlyAttributes));
+        <span class="hl-comment">// and finally register the read-only attributes to prevent persistence in future database calls</span>
+        <span class="hl-variable">$model</span>-&gt;<span class="hl-function">setReadOnlyAttributes</span>(<span class="hl-function">array_keys</span>(<span class="hl-variable">$readOnlyAttributes</span>));
 
-        // oh yeah, we also have to return the freshly hydrated model. duh!
-        return $model;
+        <span class="hl-comment">// oh yeah, we also have to return the freshly hydrated model. duh!</span>
+        <span class="hl-keyword">return</span> <span class="hl-variable">$model</span>;
     }
 
-    /**
-     * @param array&lt;int, string&gt; $readOnlyAttributes
-     * @return void
-     */
-    public function setReadOnlyAttributes($readOnlyAttributes)
+    <span class="hl-comment">/**</span>
+<span class="hl-comment">     * @param array&lt;int, string&gt; $readOnlyAttributes</span>
+<span class="hl-comment">     * @return void</span>
+<span class="hl-comment">     */</span>
+    <span class="hl-keyword">public function</span> <span class="hl-function">setReadOnlyAttributes</span>(<span class="hl-variable">$readOnlyAttributes</span>)
     {
-        $this-&gt;readOnlyAttributes = $readOnlyAttributes;
+        <span class="hl-variable">$this</span>-&gt;<span class="hl-variable">readOnlyAttributes</span> = <span class="hl-variable">$readOnlyAttributes</span>;
     }
 
 }

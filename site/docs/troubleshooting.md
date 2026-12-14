@@ -18,7 +18,7 @@ Open sesame opens the door; this page is for when it does not. Each symptom belo
 
 **Fix.** Install the library:
 
-```
+```sh
 composer require league/oauth2-client
 ```
 
@@ -30,7 +30,7 @@ composer require league/oauth2-client
 
 **Fix.** Install or update the library:
 
-```
+```sh
 composer require onelogin/php-saml
 composer update onelogin/php-saml robrichards/xmlseclibs
 ```
@@ -228,7 +228,7 @@ Then sit a signed-in session for more than 24 quiet minutes; it stays signed in 
 }
 ```
 
-```
+```sh
 composer require waynestate/playbook
 ```
 
@@ -304,7 +304,7 @@ composer ci
 
 **Fix.** Rebuild the docs site:
 
-```
+```sh
 composer docs
 ```
 
@@ -316,7 +316,7 @@ composer docs
 
 **Fix.** Docker runs the suite:
 
-```
+```sh
 docker run --rm -v "${PWD}:/app" -v stack-composer-cache:/tmp/cache -w /app composer:2 composer install --no-interaction
 docker run --rm -v "${PWD}:/app" -w /app php:8.3-cli vendor/bin/phpunit
 docker run --rm -v "${PWD}:/app" -w /app php:8.4-cli vendor/bin/phpunit

@@ -8,8 +8,8 @@
 <meta name="description" content="Sign a user in from scratch with the fake driver, one step at a time.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="quick-start.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -52,22 +52,22 @@ driver, which needs no server and no registration. Every snippet below is the
 <ol>
 <li>
 <p><strong>Require the package.</strong></p>
-<pre tabindex="0"><code>composer require waynestate/sesame
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/sesame
 </code></pre>
 <p>Expected: <code>waynestate/sesame</code> is in <code>composer.json</code> and installed in <code>vendor/</code>.</p>
 </li>
 <li>
 <p><strong>Start the session.</strong> The app owns the session; SESAME never starts one.</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-declare(strict_types=1);
+<span class="hl-keyword">declare</span>(<span class="hl-constant">strict_types</span>=<span class="hl-constant">1</span>);
 
-require __DIR__.'/vendor/autoload.php';
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/vendor/autoload.php'</span>;
 
-// Or call helmet_boot(), which sets all of this. NativeSession warns without it.
-ini_set('session.use_strict_mode', '1');
-session_set_cookie_params(['httponly' =&gt; true, 'secure' =&gt; true, 'samesite' =&gt; 'Lax']);
-session_start();
+<span class="hl-comment">// Or call helmet_boot(), which sets all of this. NativeSession warns without it.</span>
+<span class="hl-function">ini_set</span>(<span class="hl-string">'session.use_strict_mode'</span>, <span class="hl-string">'1'</span>);
+<span class="hl-function">session_set_cookie_params</span>([<span class="hl-string">'httponly'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'secure'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'samesite'</span> =&gt; <span class="hl-string">'Lax'</span>]);
+<span class="hl-function">session_start</span>();
 </code></pre>
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p>Set <code>session.gc_maxlifetime</code> to at least SESAME's idle timeout. PHP's
 default is 1440 seconds (24 minutes), and PHP's garbage collector deletes
@@ -84,16 +84,16 @@ cookie flags.</p>
 </li>
 <li>
 <p><strong>Configure the <code>fake</code> driver for local development.</strong></p>
-<pre tabindex="0"><code class="language-php">use Waynestate\Sesame\Config;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Config</span>;
 
-$config = Config::fromArray([
-    'driver' =&gt; 'fake',
-    'environment' =&gt; 'local',
-    'fake' =&gt; [
-        'username' =&gt; 'jdoe',
-        // The fake driver boots only in local or testing, and only when opted in.
-        'allowed' =&gt; true,
-        'attributes' =&gt; ['cn' =&gt; ['John Doe']],
+<span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>([
+    <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'fake'</span>,
+    <span class="hl-string">'environment'</span> =&gt; <span class="hl-string">'local'</span>,
+    <span class="hl-string">'fake'</span> =&gt; [
+        <span class="hl-string">'username'</span> =&gt; <span class="hl-string">'jdoe'</span>,
+        <span class="hl-comment">// The fake driver boots only in local or testing, and only when opted in.</span>
+        <span class="hl-string">'allowed'</span> =&gt; <span class="hl-constant">true</span>,
+        <span class="hl-string">'attributes'</span> =&gt; [<span class="hl-string">'cn'</span> =&gt; [<span class="hl-string">'John Doe'</span>]],
     ],
 ]);
 </code></pre>
@@ -102,32 +102,32 @@ opt-in that lets it boot, and the identity the driver will return.</p>
 </li>
 <li>
 <p><strong>Build the facade and hand it to the functions.</strong></p>
-<pre tabindex="0"><code class="language-php">use Waynestate\Sesame\DriverFactory;
-use Waynestate\Sesame\Identity;
-use Waynestate\Sesame\Sesame;
-use Waynestate\Sesame\Session\NativeSession;
-use Waynestate\Sesame\UserResolver;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">DriverFactory</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Identity</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Sesame</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Session\<span class="hl-type">NativeSession</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">UserResolver</span>;
 
-$sesame = new Sesame(
-    DriverFactory::make($config),
-    new class implements UserResolver {
-        public function findOrImportUser(Identity $identity): mixed
+<span class="hl-variable">$sesame</span> = <span class="hl-keyword">new</span> <span class="hl-type">Sesame</span>(
+    <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(<span class="hl-variable">$config</span>),
+    <span class="hl-keyword">new class implements</span> <span class="hl-type">UserResolver</span> {
+        <span class="hl-keyword">public function</span> <span class="hl-function">findOrImportUser</span>(<span class="hl-type">Identity</span> <span class="hl-variable">$identity</span>): <span class="hl-keyword">mixed</span>
         {
-            return $identity-&gt;username;
+            <span class="hl-keyword">return</span> <span class="hl-variable">$identity</span>-&gt;<span class="hl-variable">username</span>;
         }
     },
-    new NativeSession(),
-    $config,
+    <span class="hl-keyword">new</span> <span class="hl-type">NativeSession</span>(),
+    <span class="hl-variable">$config</span>,
 );
 
-sesame($sesame);
+<span class="hl-function">sesame</span>(<span class="hl-variable">$sesame</span>);
 </code></pre>
 <p>Expected: no output. The next call has a driver, a resolver, a session and
 a config to work with.</p>
 </li>
 <li>
 <p><strong>Sign the user in.</strong></p>
-<pre tabindex="0"><code class="language-php">$user = sesame_login();
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$user</span> = <span class="hl-function">sesame_login</span>();
 </code></pre>
 <p>Expected: when the login has not completed, SESAME sends the redirect to
 the identity provider and stops the script; when a ticket completes it, it
@@ -138,7 +138,7 @@ that user is the one your resolver made from <code>jdoe</code>.</p>
 </li>
 <li>
 <p><strong>Read the user on a protected page.</strong></p>
-<pre tabindex="0"><code class="language-php">$user = sesame_user();
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$user</span> = <span class="hl-function">sesame_user</span>();
 </code></pre>
 <p>Expected: the user the login stored in the session.</p>
 </li>

@@ -18,7 +18,7 @@ The saml driver is opt-in. Nothing in it runs unless `SESAME_DRIVER=saml`, and S
 
 Open sesame, in a language with a schema. The saml driver stands on `onelogin/php-saml`, which SESAME suggests but does not require:
 
-```
+```sh
 composer require onelogin/php-saml
 ```
 
@@ -154,7 +154,7 @@ A protected page sends a guest to `login.php?return_to=<its own https URL>`, and
 
 ## Laravel [#](https://sesame.apps.wayne.edu/docs/guides/driver-saml.html#laravel)
 
-```
+```dotenv
 SESAME_DRIVER=saml
 SESAME_SAML_IDP_METADATA_URL=<the IdP's metadata URL>
 # or SESAME_SAML_IDP_METADATA_FILE=/path/to/idp-metadata.xml

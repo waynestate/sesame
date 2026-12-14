@@ -8,8 +8,8 @@
 <meta name="description" content="The recommended path on Citadel: verify the signed JWT assertion the Drawbridge gateway sends in one header, never a bare identity header.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="driver-gateway.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -53,32 +53,32 @@
 <p>The algorithm is pinned from config, so a token that claims a different algorithm (or <code>none</code>) is refused before its signature is even looked at.</p>
 <p>Every assertion is single-use. The driver requires a <code>jti</code> claim, refuses an assertion that lives longer than <code>gateway.max_lifetime</code> seconds, and remembers each <code>jti</code> it has seen in a replay guard, so a captured assertion cannot be played back a second time. The guard is a PSR-16 cache: the Laravel adapter wires one up for you, and a raw PHP app passes its own (below).</p>
 <h2 id="configure-the-driver">Configure the <span class="docs-heading-tail"><span>driver</span><a class="docs-heading-link" aria-label="Link to this section" href="#configure-the-driver">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-declare(strict_types=1);
+<span class="hl-keyword">declare</span>(<span class="hl-constant">strict_types</span>=<span class="hl-constant">1</span>);
 
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
-use Waynestate\Sesame\Config;
-use Waynestate\Sesame\DriverFactory;
-use Waynestate\Sesame\Drivers\Psr16ReplayGuard;
+<span class="hl-keyword">use</span> Symfony\Component\Cache\Adapter\<span class="hl-type">FilesystemAdapter</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Config</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">DriverFactory</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Drivers\<span class="hl-type">Psr16ReplayGuard</span>;
 
-$config = Config::fromArray([
-    'driver' =&gt; 'gateway',
-    'environment' =&gt; 'production',
-    'gateway' =&gt; [
-        'public_key' =&gt; file_get_contents('/etc/sesame/gateway.pub'),
-        'issuer' =&gt; 'https://drawbridge.wayne.edu',
-        'audience' =&gt; 'sesame',
-        'trusted_proxies' =&gt; ['192.0.2.10'], // only the proxy in front of this app, never a whole network
+<span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>([
+    <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'gateway'</span>,
+    <span class="hl-string">'environment'</span> =&gt; <span class="hl-string">'production'</span>,
+    <span class="hl-string">'gateway'</span> =&gt; [
+        <span class="hl-string">'public_key'</span> =&gt; <span class="hl-function">file_get_contents</span>(<span class="hl-string">'/etc/sesame/gateway.pub'</span>),
+        <span class="hl-string">'issuer'</span> =&gt; <span class="hl-string">'https://drawbridge.wayne.edu'</span>,
+        <span class="hl-string">'audience'</span> =&gt; <span class="hl-string">'sesame'</span>,
+        <span class="hl-string">'trusted_proxies'</span> =&gt; [<span class="hl-string">'192.0.2.10'</span>], <span class="hl-comment">// only the proxy in front of this app, never a whole network</span>
     ],
 ]);
 
-// The gateway driver needs no HTTP client: it only reads the assertion from
-// the request. It does need a replay guard, so a captured assertion cannot be
-// played back a second time. Any PSR-16 cache works (symfony/cache is shown);
-// the Laravel adapter wires one up for you, so you only see this in raw PHP.
-$guard = new Psr16ReplayGuard(new FilesystemAdapter());
-$driver = DriverFactory::make($config, null, null, null, $guard);
+<span class="hl-comment">// The gateway driver needs no HTTP client: it only reads the assertion from</span>
+<span class="hl-comment">// the request. It does need a replay guard, so a captured assertion cannot be</span>
+<span class="hl-comment">// played back a second time. Any PSR-16 cache works (symfony/cache is shown);</span>
+<span class="hl-comment">// the Laravel adapter wires one up for you, so you only see this in raw PHP.</span>
+<span class="hl-variable">$guard</span> = <span class="hl-keyword">new</span> <span class="hl-type">Psr16ReplayGuard</span>(<span class="hl-keyword">new</span> <span class="hl-type">FilesystemAdapter</span>());
+<span class="hl-variable">$driver</span> = <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(<span class="hl-variable">$config</span>, <span class="hl-constant">null</span>, <span class="hl-constant">null</span>, <span class="hl-constant">null</span>, <span class="hl-variable">$guard</span>);
 </code></pre>
 <p>Then build the Sesame facade with the driver, as in the Raw PHP section of the README.</p>
 <h2 id="config-keys">Config <span class="docs-heading-tail"><span>keys</span><a class="docs-heading-link" aria-label="Link to this section" href="#config-keys">#</a></span></h2>
@@ -173,7 +173,7 @@ $driver = DriverFactory::make($config, null, null, null, $guard);
 <p>The gateway signs with one key at a time and names it in the <code>kid</code> header of every assertion. An app may list several public keys at once, so a key rotation needs no coordinated window. The driver verifies each assertion with the key listed under its <code>kid</code>; an unknown <code>kid</code> is refused, and so is one signed by another listed key under the wrong <code>kid</code>. With two or more keys listed, an assertion with no <code>kid</code> is refused; with exactly one, it is verified with that key, so a single-key setup keeps working. The algorithm stays pinned from config for every key.</p>
 <h3 id="the-key-set-file">The key set <span class="docs-heading-tail"><span>file</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-key-set-file">#</a></span></h3>
 <p>The easy way to list the keys is the key set file Drawbridge publishes (<code>bin/drawbridge keys:jwks</code>): a standard JWKS file that always holds the gateway's current key and its next one. Point <code>gateway.jwks_file</code> (or <code>SESAME_GATEWAY_JWKS_FILE</code>) at it. Public keys are not secrets, so the file may live in your repository or on a read-only mount.</p>
-<pre tabindex="0"><code class="language-dotenv">SESAME_GATEWAY_JWKS_FILE=/var/www/app/config/drawbridge-keys.json
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">SESAME_GATEWAY_JWKS_FILE</span>=/var/www/app/config/drawbridge-keys.json
 </code></pre>
 <p>SESAME reads the file at boot and stops with an <code>InvalidConfig</code> error, before any request is served, when the file:</p>
 <ul>
@@ -191,12 +191,12 @@ $driver = DriverFactory::make($config, null, null, null, $guard);
 <p>Drawbridge's <a rel="noopener" href="https://drawbridge.apps.wayne.edu/docs/guides/rotating-the-signing-key.html">rotation guide</a> has the gateway's side and the emergency steps.</p>
 <h3 id="the-same-keys-in-php-config">The same keys in PHP <span class="docs-heading-tail"><span>config</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-same-keys-in-php-config">#</a></span></h3>
 <p><code>gateway.public_keys</code> takes the same keys as a map. Set one of <code>public_key</code>, <code>public_keys</code> and <code>jwks_file</code>, never two.</p>
-<pre tabindex="0"><code class="language-php">'gateway' =&gt; [
-    'public_keys' =&gt; [
-        'drawbridge-2026-11' =&gt; file_get_contents('/etc/sesame/gateway-2026-11.pub'),
-        'drawbridge-2027-11' =&gt; file_get_contents('/etc/sesame/gateway-2027-11.pub'),
+<pre tabindex="0"><code class="language-php"><span class="hl-string">'gateway'</span> =&gt; [
+    <span class="hl-string">'public_keys'</span> =&gt; [
+        <span class="hl-string">'drawbridge-2026-11'</span> =&gt; <span class="hl-function">file_get_contents</span>(<span class="hl-string">'/etc/sesame/gateway-2026-11.pub'</span>),
+        <span class="hl-string">'drawbridge-2027-11'</span> =&gt; <span class="hl-function">file_get_contents</span>(<span class="hl-string">'/etc/sesame/gateway-2027-11.pub'</span>),
     ],
-    // issuer, audience, trusted_proxies and the rest, as before.
+    <span class="hl-comment">// issuer, audience, trusted_proxies and the rest, as before.</span>
 ],
 </code></pre>
 <p>Two keys on the pegboard, one door: while the old one still hangs there, nobody gets locked out.</p>

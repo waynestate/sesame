@@ -8,8 +8,8 @@
 <meta name="description" content="SESAME can count every finished sign-in as sesame_logins_total, by driver and outcome, in HELMET&#039;s metrics store, so it shows on HELMET&#039;s /metrics. Off by default.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="metrics.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -116,38 +116,38 @@ needs HELMET's request metrics on (<code>HELMET_METRICS_STORAGE</code> set), not
 <h2 id="turn-it-on">Turn it <span class="docs-heading-tail"><span>on</span><a class="docs-heading-link" aria-label="Link to this section" href="#turn-it-on">#</a></span></h2>
 <h3 id="laravel"><span class="docs-heading-tail"><span>Laravel</span><a class="docs-heading-link" aria-label="Link to this section" href="#laravel">#</a></span></h3>
 <p>Turn on HELMET's metrics with a store, then SESAME's counter:</p>
-<pre tabindex="0"><code class="language-dotenv">HELMET_METRICS_ENABLED=true
-HELMET_METRICS_TOKEN=&lt;a long random string, from your secret store&gt;
-HELMET_METRICS_STORAGE=apcu
-SESAME_METRICS_ENABLED=true
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">HELMET_METRICS_ENABLED</span>=true
+<span class="hl-property">HELMET_METRICS_TOKEN</span>=&lt;a long random string, from your secret store&gt;
+<span class="hl-property">HELMET_METRICS_STORAGE</span>=apcu
+<span class="hl-property">SESAME_METRICS_ENABLED</span>=true
 </code></pre>
 <p>The adapter counts into the app's <code>Prometheus\Storage\Adapter</code> binding when there is one (bind it to share another
 promphp store), else into the store HELMET's <code>helmet.metrics</code> config names. The store is opened on the first
 sign-in of a request, never on a request that signs nobody in.</p>
 <h3 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h3>
 <p>Give the facade a <code>PrometheusLoginMetrics</code> as its seventh argument, on HELMET's store:</p>
-<pre tabindex="0"><code class="language-php">use Waynestate\Helmet\Metrics\MetricsStorage;
-use Waynestate\Sesame\Metrics\PrometheusLoginMetrics;
-use Waynestate\Sesame\Sesame;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Helmet\Metrics\<span class="hl-type">MetricsStorage</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Metrics\<span class="hl-type">PrometheusLoginMetrics</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Sesame</span>;
 
-use function Waynestate\Helmet\helmet_metrics_env;
-use function Waynestate\Sesame\sesame;
+<span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_metrics_env</span>;
+<span class="hl-keyword">use function</span> Waynestate\Sesame\<span class="hl-type">sesame</span>;
 
-$helmet = helmet_metrics_env(); // HELMET_METRICS_* and HELMET_POLICY_PATH
+<span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_metrics_env</span>(); <span class="hl-comment">// HELMET_METRICS_* and HELMET_POLICY_PATH</span>
 
-$metrics = new PrometheusLoginMetrics(static fn () =&gt; MetricsStorage::create(
-    $helmet['storage'] ?? null,
-    $helmet['redis_url'] ?? null,
-    $helmet['sqlite_path'] ?? null,
+<span class="hl-variable">$metrics</span> = <span class="hl-keyword">new</span> <span class="hl-type">PrometheusLoginMetrics</span>(<span class="hl-keyword">static fn</span> () =&gt; <span class="hl-type">MetricsStorage</span>::<span class="hl-function">create</span>(
+    <span class="hl-variable">$helmet</span>[<span class="hl-string">'storage'</span>] ?? <span class="hl-constant">null</span>,
+    <span class="hl-variable">$helmet</span>[<span class="hl-string">'redis_url'</span>] ?? <span class="hl-constant">null</span>,
+    <span class="hl-variable">$helmet</span>[<span class="hl-string">'sqlite_path'</span>] ?? <span class="hl-constant">null</span>,
 ));
 
-sesame(new Sesame($driver, $resolver, $session, $config, null, $logger, $metrics));
+<span class="hl-function">sesame</span>(<span class="hl-keyword">new</span> <span class="hl-type">Sesame</span>(<span class="hl-variable">$driver</span>, <span class="hl-variable">$resolver</span>, <span class="hl-variable">$session</span>, <span class="hl-variable">$config</span>, <span class="hl-constant">null</span>, <span class="hl-variable">$logger</span>, <span class="hl-variable">$metrics</span>));
 </code></pre>
 <p>The factory runs on the first sign-in only. Any <code>Prometheus\Storage\Adapter</code> works in its place, if the app keeps
 its own promphp store. A Wayne Auth app passes the same object as the last argument of <code>WayneAuth::boot()</code>.</p>
 <h2 id="check-it">Check <span class="docs-heading-tail"><span>it</span><a class="docs-heading-link" aria-label="Link to this section" href="#check-it">#</a></span></h2>
 <p>Sign in once, then scrape:</p>
-<pre tabindex="0"><code class="language-bash">curl -s -H &quot;Authorization: Bearer $HELMET_METRICS_TOKEN&quot; https://your-app.example.test/metrics | grep sesame_
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">curl</span> <span class="hl-attribute">-s -H</span> <span class="hl-string">&quot;Authorization: Bearer </span><span class="hl-variable">$HELMET_METRICS_TOKEN</span><span class="hl-string">&quot;</span> https://your-app.example.test/metrics | <span class="hl-function">grep</span> sesame_
 </code></pre>
 <p>Expect <code>sesame_logins_total{driver=&quot;cas&quot;,outcome=&quot;success&quot;} 1</code>. Nothing there? Look in the log for
 <code>sesame.metrics_failed</code> (see <a href="../troubleshooting.html">Troubleshooting</a>).</p>

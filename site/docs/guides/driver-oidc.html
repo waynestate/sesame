@@ -8,8 +8,8 @@
 <meta name="description" content="Browser sign-in with OpenID Connect (code flow with PKCE), Microsoft Entra ID first, for apps off Citadel and APIs.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="driver-oidc.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -54,7 +54,7 @@ through the browser with OpenID Connect: the authorization code flow with
 PKCE (S256), the ID token checked against the issuer's key set. It is the
 Entra-direct path beside <code>cas</code> and <code>gateway</code> (Drawbridge), and it
 needs <code>league/oauth2-client</code>, which SESAME suggests but does not require:</p>
-<pre tabindex="0"><code>composer require league/oauth2-client
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require league/oauth2-client
 </code></pre>
 <p>Without it, building the driver fails with <code>The oidc driver needs league/oauth2-client. Install it with: composer require league/oauth2-client</code>.
 Why that library, and what else was weighed:
@@ -132,66 +132,66 @@ the callback, <code>sesame_login()</code> and the Laravel route send the user th
 be registered on the app registration. Without it, logout stays local and
 the Entra session lives on (the next sign-in is silent).</p>
 <h2 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-declare(strict_types=1);
+<span class="hl-keyword">declare</span>(<span class="hl-constant">strict_types</span>=<span class="hl-constant">1</span>);
 
-require __DIR__.'/vendor/autoload.php';
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/vendor/autoload.php'</span>;
 
-use Nyholm\Psr7\Factory\Psr17Factory;
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
-use Symfony\Component\Cache\Psr16Cache;
-use Waynestate\Sesame\Config;
-use Waynestate\Sesame\DriverFactory;
-use Waynestate\Sesame\Sesame;
-use Waynestate\Sesame\Session\NativeSession;
-use Waynestate\Sesame\Support\Setting;
+<span class="hl-keyword">use</span> Nyholm\Psr7\Factory\<span class="hl-type">Psr17Factory</span>;
+<span class="hl-keyword">use</span> Symfony\Component\Cache\Adapter\<span class="hl-type">FilesystemAdapter</span>;
+<span class="hl-keyword">use</span> Symfony\Component\Cache\<span class="hl-type">Psr16Cache</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Config</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">DriverFactory</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Sesame</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Session\<span class="hl-type">NativeSession</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Support\<span class="hl-type">Setting</span>;
 
-ini_set('session.gc_maxlifetime', '7200'); // at least SESAME's idle timeout; see Raw PHP
-// Or call helmet_boot(), which sets all of this. NativeSession warns without it.
-ini_set('session.use_strict_mode', '1');
-session_set_cookie_params(['httponly' =&gt; true, 'secure' =&gt; true, 'samesite' =&gt; 'Lax']);
-session_start();
+<span class="hl-function">ini_set</span>(<span class="hl-string">'session.gc_maxlifetime'</span>, <span class="hl-string">'7200'</span>); <span class="hl-comment">// at least SESAME's idle timeout; see Raw PHP</span>
+<span class="hl-comment">// Or call helmet_boot(), which sets all of this. NativeSession warns without it.</span>
+<span class="hl-function">ini_set</span>(<span class="hl-string">'session.use_strict_mode'</span>, <span class="hl-string">'1'</span>);
+<span class="hl-function">session_set_cookie_params</span>([<span class="hl-string">'httponly'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'secure'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'samesite'</span> =&gt; <span class="hl-string">'Lax'</span>]);
+<span class="hl-function">session_start</span>();
 
-$config = Config::fromArray([
-    'driver' =&gt; 'oidc',
-    'environment' =&gt; 'production',
-    'oidc' =&gt; [
-        'issuer' =&gt; Setting::get('SESAME_OIDC_ISSUER') ?? Setting::get('SESAME_OAUTH2_ISSUER'),
-        'client_id' =&gt; Setting::get('SESAME_OIDC_CLIENT_ID'),
-        // client_secret is left out: it is read from SESAME_OIDC_CLIENT_SECRET
-        // in the environment, never from the playbook.
-        'redirect_uri' =&gt; 'https://app.example.test/login.php',
-        'post_logout_redirect_uri' =&gt; 'https://app.example.test/',
+<span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>([
+    <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'oidc'</span>,
+    <span class="hl-string">'environment'</span> =&gt; <span class="hl-string">'production'</span>,
+    <span class="hl-string">'oidc'</span> =&gt; [
+        <span class="hl-string">'issuer'</span> =&gt; <span class="hl-type">Setting</span>::<span class="hl-function">get</span>(<span class="hl-string">'SESAME_OIDC_ISSUER'</span>) ?? <span class="hl-type">Setting</span>::<span class="hl-function">get</span>(<span class="hl-string">'SESAME_OAUTH2_ISSUER'</span>),
+        <span class="hl-string">'client_id'</span> =&gt; <span class="hl-type">Setting</span>::<span class="hl-function">get</span>(<span class="hl-string">'SESAME_OIDC_CLIENT_ID'</span>),
+        <span class="hl-comment">// client_secret is left out: it is read from SESAME_OIDC_CLIENT_SECRET</span>
+        <span class="hl-comment">// in the environment, never from the playbook.</span>
+        <span class="hl-string">'redirect_uri'</span> =&gt; <span class="hl-string">'https://app.example.test/login.php'</span>,
+        <span class="hl-string">'post_logout_redirect_uri'</span> =&gt; <span class="hl-string">'https://app.example.test/'</span>,
     ],
 ]);
 
-$session = new NativeSession();
-$driver = DriverFactory::make(
-    $config,
-    new \GuzzleHttp\Client(['allow_redirects' =&gt; false, 'timeout' =&gt; 10]),
-    new Psr17Factory(),
-    null,
-    null,
-    new Psr16Cache(new FilesystemAdapter('sesame')), // optional; without it, discovery and keys are fetched per request
-    $session,
+<span class="hl-variable">$session</span> = <span class="hl-keyword">new</span> <span class="hl-type">NativeSession</span>();
+<span class="hl-variable">$driver</span> = <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(
+    <span class="hl-variable">$config</span>,
+    <span class="hl-keyword">new</span> \GuzzleHttp\<span class="hl-type">Client</span>([<span class="hl-string">'allow_redirects'</span> =&gt; <span class="hl-constant">false</span>, <span class="hl-string">'timeout'</span> =&gt; <span class="hl-constant">10</span>]),
+    <span class="hl-keyword">new</span> <span class="hl-type">Psr17Factory</span>(),
+    <span class="hl-constant">null</span>,
+    <span class="hl-constant">null</span>,
+    <span class="hl-keyword">new</span> <span class="hl-type">Psr16Cache</span>(<span class="hl-keyword">new</span> <span class="hl-type">FilesystemAdapter</span>(<span class="hl-string">'sesame'</span>)), <span class="hl-comment">// optional; without it, discovery and keys are fetched per request</span>
+    <span class="hl-variable">$session</span>,
 );
 
-sesame(new Sesame($driver, new MyUserResolver(), $session, $config));
+<span class="hl-function">sesame</span>(<span class="hl-keyword">new</span> <span class="hl-type">Sesame</span>(<span class="hl-variable">$driver</span>, <span class="hl-keyword">new</span> <span class="hl-type">MyUserResolver</span>(), <span class="hl-variable">$session</span>, <span class="hl-variable">$config</span>));
 
-// login.php: starts the sign-in, finishes it on the callback, then sends the
-// user to the checked return_to or back here.
-$user = sesame_login();
+<span class="hl-comment">// login.php: starts the sign-in, finishes it on the callback, then sends the</span>
+<span class="hl-comment">// user to the checked return_to or back here.</span>
+<span class="hl-variable">$user</span> = <span class="hl-function">sesame_login</span>();
 </code></pre>
 <p>A protected page sends a guest to <code>login.php?return_to=&lt;its own https URL&gt;</code>,
 and a page that needs fresh credentials to <code>login.php?step_up=1</code>.</p>
 <h2 id="laravel"><span class="docs-heading-tail"><span>Laravel</span><a class="docs-heading-link" aria-label="Link to this section" href="#laravel">#</a></span></h2>
-<pre tabindex="0"><code>SESAME_DRIVER=oidc
-SESAME_OIDC_CLIENT_ID=&lt;application (client) id&gt;
-SESAME_OIDC_CLIENT_SECRET=&lt;client secret value&gt;
-# SESAME_OIDC_ISSUER falls back to SESAME_OAUTH2_ISSUER (and the playbook).
-# SESAME_OIDC_REDIRECT_URI defaults to the app's /login/callback route.
-SESAME_OIDC_POST_LOGOUT_REDIRECT_URI=https://app.example.test/
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">SESAME_DRIVER</span>=oidc
+<span class="hl-property">SESAME_OIDC_CLIENT_ID</span>=&lt;application (client) id&gt;
+<span class="hl-property">SESAME_OIDC_CLIENT_SECRET</span>=&lt;client secret value&gt;
+<span class="hl-comment"># SESAME_OIDC_ISSUER falls back to SESAME_OAUTH2_ISSUER (and the playbook).</span>
+<span class="hl-comment"># SESAME_OIDC_REDIRECT_URI defaults to the app's /login/callback route.</span>
+<span class="hl-property">SESAME_OIDC_POST_LOGOUT_REDIRECT_URI</span>=https://app.example.test/
 </code></pre>
 <p>The adapter registers <code>GET /login/callback</code> (<code>sesame.callback</code>) beside
 <code>GET /login</code>, passes the Laravel session and cache to the driver, and after

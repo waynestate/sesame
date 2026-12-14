@@ -8,8 +8,8 @@
 <meta name="description" content="The full list of drivers and their status: fake, cas, gateway, saml, oauth2 and oidc.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="drivers.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -84,15 +84,15 @@
 </table></div>
 <h2 id="the-factory">The <span class="docs-heading-tail"><span>factory</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-factory">#</a></span></h2>
 <p><code>DriverFactory::make()</code> builds the driver named by the <code>driver</code> config value. Anything else throws <code>InvalidConfig</code> with <code>Unknown driver &quot;&lt;name&gt;&quot;.</code></p>
-<pre tabindex="0"><code class="language-php">public static function make(
-    Config $config,
-    ?ClientInterface $http = null,
-    ?RequestFactoryInterface $requests = null,
-    ?ClockInterface $clock = null,
-    ?ReplayGuard $replayGuard = null,
-    ?CacheInterface $jwksCache = null,
-    ?SessionPort $session = null,
-): Driver
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public static function</span> <span class="hl-function">make</span>(
+    <span class="hl-type">Config</span> <span class="hl-variable">$config</span>,
+    ?<span class="hl-type">ClientInterface</span> <span class="hl-variable">$http</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">RequestFactoryInterface</span> <span class="hl-variable">$requests</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">ClockInterface</span> <span class="hl-variable">$clock</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">ReplayGuard</span> <span class="hl-variable">$replayGuard</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">CacheInterface</span> <span class="hl-variable">$jwksCache</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">SessionPort</span> <span class="hl-variable">$session</span> = <span class="hl-constant">null</span>,
+): <span class="hl-type">Driver</span>
 </code></pre>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
 <thead>

@@ -8,8 +8,8 @@
 <meta name="description" content="Sign in from a JWT bearer token verified against the issuer&#039;s key set, or from an opaque token through RFC 7662 introspection, Microsoft Entra ID first, APIs only.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="driver-oauth2-entra.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -68,34 +68,34 @@ at the tenant's v2.0 endpoints (the <code>issuer</code> and <code>jwks_uri</code
 tenant's discovery document) and <code>audience</code> at the app's client id. Any other
 RS256 issuer works with the same settings.</p>
 <h2 id="setting-up-the-driver">Setting up the <span class="docs-heading-tail"><span>driver</span><a class="docs-heading-link" aria-label="Link to this section" href="#setting-up-the-driver">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-declare(strict_types=1);
+<span class="hl-keyword">declare</span>(<span class="hl-constant">strict_types</span>=<span class="hl-constant">1</span>);
 
-use Nyholm\Psr7\Factory\Psr17Factory;
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
-use Waynestate\Sesame\Config;
-use Waynestate\Sesame\DriverFactory;
+<span class="hl-keyword">use</span> Nyholm\Psr7\Factory\<span class="hl-type">Psr17Factory</span>;
+<span class="hl-keyword">use</span> Symfony\Component\Cache\Adapter\<span class="hl-type">FilesystemAdapter</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Config</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">DriverFactory</span>;
 
-$config = Config::fromArray([
-    'driver' =&gt; 'oauth2',
-    'environment' =&gt; 'production',
-    'oauth2' =&gt; [
-        'issuer' =&gt; 'https://login.microsoftonline.com/&lt;tenant&gt;/v2.0',
-        'jwks_url' =&gt; 'https://login.microsoftonline.com/&lt;tenant&gt;/discovery/v2.0/keys',
-        'audience' =&gt; '&lt;client id&gt;',
-        'required_scopes' =&gt; ['openid'],
+<span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>([
+    <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'oauth2'</span>,
+    <span class="hl-string">'environment'</span> =&gt; <span class="hl-string">'production'</span>,
+    <span class="hl-string">'oauth2'</span> =&gt; [
+        <span class="hl-string">'issuer'</span> =&gt; <span class="hl-string">'https://login.microsoftonline.com/&lt;tenant&gt;/v2.0'</span>,
+        <span class="hl-string">'jwks_url'</span> =&gt; <span class="hl-string">'https://login.microsoftonline.com/&lt;tenant&gt;/discovery/v2.0/keys'</span>,
+        <span class="hl-string">'audience'</span> =&gt; <span class="hl-string">'&lt;client id&gt;'</span>,
+        <span class="hl-string">'required_scopes'</span> =&gt; [<span class="hl-string">'openid'</span>],
     ],
 ]);
 
-// Any PSR-18 client works, for example Guzzle. Set a timeout: Guzzle has no
-// total timeout by default, so a hung issuer would hold the request open
-// forever.
-$http = new \GuzzleHttp\Client(['timeout' =&gt; 10, 'connect_timeout' =&gt; 5]);
+<span class="hl-comment">// Any PSR-18 client works, for example Guzzle. Set a timeout: Guzzle has no</span>
+<span class="hl-comment">// total timeout by default, so a hung issuer would hold the request open</span>
+<span class="hl-comment">// forever.</span>
+<span class="hl-variable">$http</span> = <span class="hl-keyword">new</span> \GuzzleHttp\<span class="hl-type">Client</span>([<span class="hl-string">'timeout'</span> =&gt; <span class="hl-constant">10</span>, <span class="hl-string">'connect_timeout'</span> =&gt; <span class="hl-constant">5</span>]);
 
-// Any PSR-16 cache works (symfony/cache is shown); the Laravel adapter wires
-// one up for you, so you only see this in raw PHP.
-$driver = DriverFactory::make($config, $http, new Psr17Factory(), null, null, new FilesystemAdapter());
+<span class="hl-comment">// Any PSR-16 cache works (symfony/cache is shown); the Laravel adapter wires</span>
+<span class="hl-comment">// one up for you, so you only see this in raw PHP.</span>
+<span class="hl-variable">$driver</span> = <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(<span class="hl-variable">$config</span>, <span class="hl-variable">$http</span>, <span class="hl-keyword">new</span> <span class="hl-type">Psr17Factory</span>(), <span class="hl-constant">null</span>, <span class="hl-constant">null</span>, <span class="hl-keyword">new</span> <span class="hl-type">FilesystemAdapter</span>());
 </code></pre>
 <p>Then build the Sesame facade with the driver, as in the <a href="raw-php.html">Raw PHP</a> page above.</p>
 <h2 id="config-keys">Config <span class="docs-heading-tail"><span>keys</span><a class="docs-heading-link" aria-label="Link to this section" href="#config-keys">#</a></span></h2>

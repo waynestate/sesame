@@ -8,8 +8,8 @@
 <meta name="description" content="What to try when a sign-in fails, and what the errors mean.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="troubleshooting.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -57,7 +57,7 @@ driver.</p>
 suggests but does not require. Without it, building the driver fails with
 <code>The oidc driver needs league/oauth2-client. Install it with: composer require league/oauth2-client</code>.</p>
 <p><strong>Fix.</strong> Install the library:</p>
-<pre tabindex="0"><code>composer require league/oauth2-client
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require league/oauth2-client
 </code></pre>
 <p><strong>Check.</strong> Build the driver again; the error is gone and the sign-in starts.
 The driver's behavior is covered by <code>tests/OidcDriverTest.php</code>.</p>
@@ -66,8 +66,8 @@ The driver's behavior is covered by <code>tests/OidcDriverTest.php</code>.</p>
 suggests but does not require, and it refuses php-saml older than 4.3.2 or
 xmlseclibs older than 3.1.5 (both had signature or encryption advisories).</p>
 <p><strong>Fix.</strong> Install or update the library:</p>
-<pre tabindex="0"><code>composer require onelogin/php-saml
-composer update onelogin/php-saml robrichards/xmlseclibs
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require onelogin/php-saml
+<span class="hl-function">composer</span> update onelogin/php-saml robrichards/xmlseclibs
 </code></pre>
 <p><strong>Check.</strong> Build the driver again; the error is gone. The floor is covered
 by <code>tests/SamlConfigTest.php</code>.</p>
@@ -114,18 +114,18 @@ blank 500 while CAS is down; catch <code>ProviderUnavailable</code> and answer 5
 <a href="guides/driver-cas.html#when-cas-is-down">The cas driver</a>).</p>
 <p><strong>Fix.</strong> Hand SESAME a client with a timeout, redirects off for the
 validation call, and TLS verification on:</p>
-<pre tabindex="0"><code class="language-php">$http = new \GuzzleHttp\Client([
-    'timeout' =&gt; 10,
-    'connect_timeout' =&gt; 5,
-    'allow_redirects' =&gt; false,
-    'verify' =&gt; true,
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$http</span> = <span class="hl-keyword">new</span> \GuzzleHttp\<span class="hl-type">Client</span>([
+    <span class="hl-string">'timeout'</span> =&gt; <span class="hl-constant">10</span>,
+    <span class="hl-string">'connect_timeout'</span> =&gt; <span class="hl-constant">5</span>,
+    <span class="hl-string">'allow_redirects'</span> =&gt; <span class="hl-constant">false</span>,
+    <span class="hl-string">'verify'</span> =&gt; <span class="hl-constant">true</span>,
 ]);
 </code></pre>
 <p><strong>Check.</strong> Run the suite; the fail-closed behavior on a redirect and on a
 client exception is proven by tests (S42):</p>
-<div class="docs-tabs" data-tabs="docker|local"><div class="docs-tabs__panel" data-tab-label="docker"><p class="docs-tabs__label">docker</p><pre tabindex="0"><code class="language-bash">docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.3-cli vendor/bin/phpunit
+<div class="docs-tabs" data-tabs="docker|local"><div class="docs-tabs__panel" data-tab-label="docker"><p class="docs-tabs__label">docker</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.3-cli vendor/bin/phpunit
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="local"><p class="docs-tabs__label">local</p><pre tabindex="0"><code class="language-bash">vendor/bin/phpunit
+<div class="docs-tabs__panel" data-tab-label="local"><p class="docs-tabs__label">local</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">vendor/bin/phpunit</span>
 </code></pre></div></div>
 <h3 id="a-failed-login-shows-the-cas-failure-code-to-the-user">A failed login shows the CAS failure code to the <span class="docs-heading-tail"><span>user</span><a class="docs-heading-link" aria-label="Link to this section" href="#a-failed-login-shows-the-cas-failure-code-to-the-user">#</a></span></h3>
 <p><strong>Cause.</strong> An <code>AuthenticationFailed</code> message can carry the CAS failure code
@@ -245,7 +245,7 @@ times 60) in <code>php.ini</code> or the FPM pool, or call
 <code>ini_set('session.gc_maxlifetime', '7200')</code> before <code>session_start()</code>. Laravel
 apps set <code>SESSION_LIFETIME</code> (minutes) instead.</p>
 <p><strong>Check.</strong> The exact call the sources use, in the oidc raw-PHP example:</p>
-<pre tabindex="0"><code class="language-php">ini_set('session.gc_maxlifetime', '7200'); // at least SESAME's idle timeout; see Raw PHP
+<pre tabindex="0"><code class="language-php"><span class="hl-function">ini_set</span>(<span class="hl-string">'session.gc_maxlifetime'</span>, <span class="hl-string">'7200'</span>); <span class="hl-comment">// at least SESAME's idle timeout; see Raw PHP</span>
 </code></pre>
 <p>Then sit a signed-in session for more than 24 quiet minutes; it stays signed
 in until the idle timeout (120 minutes by default) drops it.</p>
@@ -343,12 +343,12 @@ environment is empty, is not installed. A missing routed setting fails with
 <p><strong>Fix.</strong> Set the variable in the environment, as with every other setting, or
 install the playbook:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;repositories&quot;: [
-        { &quot;type&quot;: &quot;vcs&quot;, &quot;url&quot;: &quot;https://git.wayne.edu/enterprise-apps/playbook.git&quot; }
+    <span class="hl-property">&quot;repositories&quot;</span>: [
+        { <span class="hl-property">&quot;type&quot;</span>: <span class="hl-string">&quot;vcs&quot;</span>, <span class="hl-property">&quot;url&quot;</span>: <span class="hl-string">&quot;https://git.wayne.edu/enterprise-apps/playbook.git&quot;</span> }
     ]
 }
 </code></pre>
-<pre tabindex="0"><code>composer require waynestate/playbook
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/playbook
 </code></pre>
 <p>The environment always wins: a set variable beats the playbook, and an empty
 one counts as unset.</p>
@@ -362,9 +362,9 @@ your own: <code>read_api</code> for curl, <code>read_repository</code> for clone
 <p><strong>Check.</strong> Refetch; the file arrives as plain <code>KEY=value</code> lines. Copy the ones
 you need into your app's <code>.env</code> (or your Citadel environment); SESAME does not
 read <code>.env.playbook</code> itself.</p>
-<div class="docs-tabs" data-tabs="linux|windows"><div class="docs-tabs__panel" data-tab-label="linux"><p class="docs-tabs__label">linux</p><pre tabindex="0"><code class="language-bash">curl --fail -H &quot;PRIVATE-TOKEN: $GITLAB_TOKEN&quot; &quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot; -o .env.playbook
+<div class="docs-tabs" data-tabs="linux|windows"><div class="docs-tabs__panel" data-tab-label="linux"><p class="docs-tabs__label">linux</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">curl</span> <span class="hl-attribute">--fail -H</span> <span class="hl-string">&quot;PRIVATE-TOKEN: </span><span class="hl-variable">$GITLAB_TOKEN</span><span class="hl-string">&quot; &quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot;</span> <span class="hl-attribute">-o</span> .env.playbook
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="windows"><p class="docs-tabs__label">windows</p><pre tabindex="0"><code class="language-powershell">Invoke-WebRequest -Headers @{ 'PRIVATE-TOKEN' = $env:GITLAB_TOKEN } -Uri &quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot; -OutFile .env.playbook
+<div class="docs-tabs__panel" data-tab-label="windows"><p class="docs-tabs__label">windows</p><pre tabindex="0"><code class="language-powershell"><span class="hl-function">Invoke-WebRequest</span> -Headers <span class="hl-keyword">@</span>{ <span class="hl-string">'PRIVATE-TOKEN'</span> = <span class="hl-variable">$env:GITLAB_TOKEN</span> } -Uri <span class="hl-string">&quot;https://git.wayne.edu/api/v4/projects/enterprise-apps%2Fplaybook/repository/files/playbook.env/raw?ref=main&quot;</span> -OutFile .env.playbook
 </code></pre></div></div>
 <aside class="docs-callout docs-callout--warning" role="note"><p class="docs-callout__label">Warning</p><p>The token in those commands is a secret. Keep it in the environment, never
 in the repository, and remember Composer keeps the git.wayne.edu
@@ -399,15 +399,15 @@ Pint, PHPStan, the agent-ready pages, the docs build, audit).</p>
 Pinstripe's strict preset, where a call to a deprecated method fails the
 build.</p>
 <p><strong>Check.</strong> Rerun the gate locally:</p>
-<div class="docs-tabs" data-tabs="docker|local"><div class="docs-tabs__panel" data-tab-label="docker"><p class="docs-tabs__label">docker</p><pre tabindex="0"><code class="language-bash">docker run --rm -v &quot;${PWD}:/app&quot; -v stack-composer-cache:/tmp/cache -w /app composer:2 composer ci
+<div class="docs-tabs" data-tabs="docker|local"><div class="docs-tabs__panel" data-tab-label="docker"><p class="docs-tabs__label">docker</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-v</span> stack-composer-cache:/tmp/cache <span class="hl-attribute">-w</span> /app composer:2 composer ci
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="local"><p class="docs-tabs__label">local</p><pre tabindex="0"><code class="language-bash">composer ci
+<div class="docs-tabs__panel" data-tab-label="local"><p class="docs-tabs__label">local</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> ci
 </code></pre></div></div>
 <h3 id="composer-docs-check-fails-in-ci"><code>composer docs:check</code> fails in <span class="docs-heading-tail"><span>CI</span><a class="docs-heading-link" aria-label="Link to this section" href="#composer-docs-check-fails-in-ci">#</a></span></h3>
 <p><strong>Cause.</strong> The built docs site is stale, or the generated environment
 reference has drifted from the source.</p>
 <p><strong>Fix.</strong> Rebuild the docs site:</p>
-<pre tabindex="0"><code>composer docs
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> docs
 </code></pre>
 <p><strong>Check.</strong> <code>composer docs:check</code> passes again, and the rebuilt pages under
 <code>site/docs/</code> match what you committed.</p>
@@ -415,10 +415,10 @@ reference has drifted from the source.</p>
 <p><strong>Cause.</strong> The developer machine has no PHP, so <code>vendor/bin/phpunit</code> cannot
 start.</p>
 <p><strong>Fix.</strong> Docker runs the suite:</p>
-<pre tabindex="0"><code>docker run --rm -v &quot;${PWD}:/app&quot; -v stack-composer-cache:/tmp/cache -w /app composer:2 composer install --no-interaction
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.3-cli vendor/bin/phpunit
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.4-cli vendor/bin/phpunit
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.5-cli vendor/bin/phpunit
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-v</span> stack-composer-cache:/tmp/cache <span class="hl-attribute">-w</span> /app composer:2 composer install <span class="hl-attribute">--no-interaction</span>
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.3-cli vendor/bin/phpunit
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.4-cli vendor/bin/phpunit
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.5-cli vendor/bin/phpunit
 </code></pre>
 <p><strong>Check.</strong> All three PHP versions pass. How to build, test and release this
 project is in MAINTAINING.md.</p>

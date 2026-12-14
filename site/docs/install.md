@@ -16,7 +16,7 @@ generator: Squire agent-ready
 
 ## Install [#](https://sesame.apps.wayne.edu/docs/install.html#install-1)
 
-```
+```sh
 composer require waynestate/sesame
 ```
 

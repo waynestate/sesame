@@ -8,8 +8,8 @@
 <meta name="description" content="Browser sign-in as a SAML 2.0 service provider against a Shibboleth-style IdP, opt-in, with signed assertions required.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="driver-saml.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -51,7 +51,7 @@
 <h2 id="what-you-need">What you <span class="docs-heading-tail"><span>need</span><a class="docs-heading-link" aria-label="Link to this section" href="#what-you-need">#</a></span></h2>
 <p>Open sesame, in a language with a schema. The saml driver stands on
 <code>onelogin/php-saml</code>, which SESAME suggests but does not require:</p>
-<pre tabindex="0"><code>composer require onelogin/php-saml
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require onelogin/php-saml
 </code></pre>
 <p>Without it, building the driver fails with <code>The saml driver needs onelogin/php-saml. Install it with: composer require onelogin/php-saml</code>.
 With a release older than the floor (php-saml 4.3.2, xmlseclibs 3.1.5, both
@@ -171,86 +171,86 @@ app session is cleared and the IdP's session lives on (the next sign-in is
 usually silent).</p>
 <h2 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h2>
 <p>The ACS is its own page, and it must NOT call <code>session_start()</code>.</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
-// boot-saml.php: shared by the three pages below. No session_start() here.
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
+<span class="hl-comment">// boot-saml.php: shared by the three pages below. No session_start() here.</span>
 
-declare(strict_types=1);
+<span class="hl-keyword">declare</span>(<span class="hl-constant">strict_types</span>=<span class="hl-constant">1</span>);
 
-require __DIR__.'/vendor/autoload.php';
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/vendor/autoload.php'</span>;
 
-use Nyholm\Psr7\Factory\Psr17Factory;
-use Symfony\Component\Cache\Adapter\FilesystemAdapter;
-use Symfony\Component\Cache\Psr16Cache;
-use Waynestate\Sesame\Config;
-use Waynestate\Sesame\DriverFactory;
-use Waynestate\Sesame\Session\NativeSession;
+<span class="hl-keyword">use</span> Nyholm\Psr7\Factory\<span class="hl-type">Psr17Factory</span>;
+<span class="hl-keyword">use</span> Symfony\Component\Cache\Adapter\<span class="hl-type">FilesystemAdapter</span>;
+<span class="hl-keyword">use</span> Symfony\Component\Cache\<span class="hl-type">Psr16Cache</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Config</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">DriverFactory</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Session\<span class="hl-type">NativeSession</span>;
 
-$config = Config::fromArray([
-    'driver' =&gt; 'saml',
-    'environment' =&gt; 'production',
-    'saml' =&gt; [
-        'sp' =&gt; [
-            'entity_id' =&gt; 'https://app.example.test/metadata.php',
-            'acs_url' =&gt; 'https://app.example.test/acs.php',
-            'cert_file' =&gt; getenv('SESAME_SAML_SP_CERT_FILE') ?: null,
-            'key_file' =&gt; getenv('SESAME_SAML_SP_KEY_FILE') ?: null,
+<span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>([
+    <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'saml'</span>,
+    <span class="hl-string">'environment'</span> =&gt; <span class="hl-string">'production'</span>,
+    <span class="hl-string">'saml'</span> =&gt; [
+        <span class="hl-string">'sp'</span> =&gt; [
+            <span class="hl-string">'entity_id'</span> =&gt; <span class="hl-string">'https://app.example.test/metadata.php'</span>,
+            <span class="hl-string">'acs_url'</span> =&gt; <span class="hl-string">'https://app.example.test/acs.php'</span>,
+            <span class="hl-string">'cert_file'</span> =&gt; <span class="hl-function">getenv</span>(<span class="hl-string">'SESAME_SAML_SP_CERT_FILE'</span>) ?: <span class="hl-constant">null</span>,
+            <span class="hl-string">'key_file'</span> =&gt; <span class="hl-function">getenv</span>(<span class="hl-string">'SESAME_SAML_SP_KEY_FILE'</span>) ?: <span class="hl-constant">null</span>,
         ],
-        'idp' =&gt; [
-            'metadata_file' =&gt; __DIR__.'/config/idp-metadata.xml',
+        <span class="hl-string">'idp'</span> =&gt; [
+            <span class="hl-string">'metadata_file'</span> =&gt; <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/config/idp-metadata.xml'</span>,
         ],
-        'service_url' =&gt; 'https://app.example.test/login.php',
+        <span class="hl-string">'service_url'</span> =&gt; <span class="hl-string">'https://app.example.test/login.php'</span>,
     ],
 ]);
 
-$session = new NativeSession(); // does not start the session
-$driver = DriverFactory::make(
-    $config,
-    new \GuzzleHttp\Client(['allow_redirects' =&gt; false, 'timeout' =&gt; 10]), // only for a metadata URL
-    new Psr17Factory(),
-    null,
-    null,
-    new Psr16Cache(new FilesystemAdapter('sesame')), // shared by every web server
-    $session,
+<span class="hl-variable">$session</span> = <span class="hl-keyword">new</span> <span class="hl-type">NativeSession</span>(); <span class="hl-comment">// does not start the session</span>
+<span class="hl-variable">$driver</span> = <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(
+    <span class="hl-variable">$config</span>,
+    <span class="hl-keyword">new</span> \GuzzleHttp\<span class="hl-type">Client</span>([<span class="hl-string">'allow_redirects'</span> =&gt; <span class="hl-constant">false</span>, <span class="hl-string">'timeout'</span> =&gt; <span class="hl-constant">10</span>]), <span class="hl-comment">// only for a metadata URL</span>
+    <span class="hl-keyword">new</span> <span class="hl-type">Psr17Factory</span>(),
+    <span class="hl-constant">null</span>,
+    <span class="hl-constant">null</span>,
+    <span class="hl-keyword">new</span> <span class="hl-type">Psr16Cache</span>(<span class="hl-keyword">new</span> <span class="hl-type">FilesystemAdapter</span>(<span class="hl-string">'sesame'</span>)), <span class="hl-comment">// shared by every web server</span>
+    <span class="hl-variable">$session</span>,
 );
 </code></pre>
-<pre tabindex="0"><code class="language-php">&lt;?php
-// acs.php: the IdP posts here. No session_start(): the 303 goes to login.php.
-require __DIR__.'/boot-saml.php';
-sesame_saml_acs($driver);
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
+<span class="hl-comment">// acs.php: the IdP posts here. No session_start(): the 303 goes to login.php.</span>
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/boot-saml.php'</span>;
+<span class="hl-function">sesame_saml_acs</span>(<span class="hl-variable">$driver</span>);
 </code></pre>
-<pre tabindex="0"><code class="language-php">&lt;?php
-// metadata.php: the SP metadata for the IdP's administrators.
-require __DIR__.'/boot-saml.php';
-sesame_saml_metadata($driver);
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
+<span class="hl-comment">// metadata.php: the SP metadata for the IdP's administrators.</span>
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/boot-saml.php'</span>;
+<span class="hl-function">sesame_saml_metadata</span>(<span class="hl-variable">$driver</span>);
 </code></pre>
-<pre tabindex="0"><code class="language-php">&lt;?php
-// login.php: starts the sign-in, finishes it with the saml_handle, then
-// sends the user to the checked return_to or back here.
-require __DIR__.'/boot-saml.php';
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
+<span class="hl-comment">// login.php: starts the sign-in, finishes it with the saml_handle, then</span>
+<span class="hl-comment">// sends the user to the checked return_to or back here.</span>
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/boot-saml.php'</span>;
 
-use Waynestate\Sesame\Sesame;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Sesame</span>;
 
-ini_set('session.gc_maxlifetime', '7200'); // at least SESAME's idle timeout; see Raw PHP
-// Or call helmet_boot(), which sets all of this. NativeSession warns without it.
-ini_set('session.use_strict_mode', '1');
-session_set_cookie_params(['httponly' =&gt; true, 'secure' =&gt; true, 'samesite' =&gt; 'Lax']);
-session_start();
+<span class="hl-function">ini_set</span>(<span class="hl-string">'session.gc_maxlifetime'</span>, <span class="hl-string">'7200'</span>); <span class="hl-comment">// at least SESAME's idle timeout; see Raw PHP</span>
+<span class="hl-comment">// Or call helmet_boot(), which sets all of this. NativeSession warns without it.</span>
+<span class="hl-function">ini_set</span>(<span class="hl-string">'session.use_strict_mode'</span>, <span class="hl-string">'1'</span>);
+<span class="hl-function">session_set_cookie_params</span>([<span class="hl-string">'httponly'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'secure'</span> =&gt; <span class="hl-constant">true</span>, <span class="hl-string">'samesite'</span> =&gt; <span class="hl-string">'Lax'</span>]);
+<span class="hl-function">session_start</span>();
 
-sesame(new Sesame($driver, new MyUserResolver(), $session, $config));
+<span class="hl-function">sesame</span>(<span class="hl-keyword">new</span> <span class="hl-type">Sesame</span>(<span class="hl-variable">$driver</span>, <span class="hl-keyword">new</span> <span class="hl-type">MyUserResolver</span>(), <span class="hl-variable">$session</span>, <span class="hl-variable">$config</span>));
 
-$user = sesame_login();
+<span class="hl-variable">$user</span> = <span class="hl-function">sesame_login</span>();
 </code></pre>
 <p>A protected page sends a guest to <code>login.php?return_to=&lt;its own https URL&gt;</code>,
 and a page that needs fresh credentials to <code>login.php?step_up=1</code>.</p>
 <h2 id="laravel"><span class="docs-heading-tail"><span>Laravel</span><a class="docs-heading-link" aria-label="Link to this section" href="#laravel">#</a></span></h2>
-<pre tabindex="0"><code>SESAME_DRIVER=saml
-SESAME_SAML_IDP_METADATA_URL=&lt;the IdP's metadata URL&gt;
-# or SESAME_SAML_IDP_METADATA_FILE=/path/to/idp-metadata.xml
-# The SP entity ID, the ACS URL and the login URL default to the app's
-# /login/saml/metadata, /login/saml/acs and /login routes.
-SESAME_SAML_SP_CERT_FILE=/path/to/sp.crt
-SESAME_SAML_SP_KEY_FILE=/path/to/sp.key
-SESAME_SAML_CACHE_STORE=redis
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">SESAME_DRIVER</span>=saml
+<span class="hl-property">SESAME_SAML_IDP_METADATA_URL</span>=&lt;the IdP's metadata URL&gt;
+<span class="hl-comment"># or SESAME_SAML_IDP_METADATA_FILE=/path/to/idp-metadata.xml</span>
+<span class="hl-comment"># The SP entity ID, the ACS URL and the login URL default to the app's</span>
+<span class="hl-comment"># /login/saml/metadata, /login/saml/acs and /login routes.</span>
+<span class="hl-property">SESAME_SAML_SP_CERT_FILE</span>=/path/to/sp.crt
+<span class="hl-property">SESAME_SAML_SP_KEY_FILE</span>=/path/to/sp.key
+<span class="hl-property">SESAME_SAML_CACHE_STORE</span>=redis
 </code></pre>
 <p>The adapter registers two more routes beside <code>GET /login</code>, both outside the
 <code>web</code> middleware group, because neither may start a session:</p>

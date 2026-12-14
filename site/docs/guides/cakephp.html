@@ -8,8 +8,8 @@
 <meta name="description" content="The CakePHP 5 adapter plugs SESAME into cakephp/authentication 3.x: one session port, one authenticator, and the app&#039;s own login and logout actions.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="cakephp.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -48,69 +48,69 @@
       <article class="docs-article"><h1 id="cakephp"><span class="docs-heading-tail"><span>CakePHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#cakephp">#</a></span></h1>
 <p>The CakePHP adapter is two thin classes over the core. <code>Waynestate\Sesame\Cake\CakeSession</code> is the session port: it forwards the five calls the core makes onto the app's <code>Cake\Http\Session</code>, so the core never sees a Cake type (dotted keys such as <code>sesame.user</code> nest under the top-level <code>sesame</code> key, which is where the core already keeps them). <code>Waynestate\Sesame\Cake\SesameAuthenticator</code> is an authenticator for cakephp/authentication 3.x: it asks the app's own Sesame whether someone is signed in, and sends a guest to the login route. Every rule lives in the core; this page is how to wire it into an app.</p>
 <h2 id="install"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install">#</a></span></h2>
-<pre tabindex="0"><code>composer require waynestate/sesame cakephp/authentication guzzlehttp/guzzle
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/sesame cakephp/authentication guzzlehttp/guzzle
 </code></pre>
 <p>Guzzle is the PSR-18 client the cas driver uses to check tickets; any PSR-18 client works if you pass it yourself.</p>
 <h2 id="config"><span class="docs-heading-tail"><span>Config</span><a class="docs-heading-link" aria-label="Link to this section" href="#config">#</a></span></h2>
 <p>Add the app's SESAME config file, for example <code>config/sesame.php</code>:</p>
-<pre tabindex="0"><code class="language-php">&lt;?php
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span>
 
-declare(strict_types=1);
+<span class="hl-keyword">declare</span>(<span class="hl-constant">strict_types</span>=<span class="hl-constant">1</span>);
 
-use Waynestate\Sesame\Support\Setting;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Support\<span class="hl-type">Setting</span>;
 
-return [
-    'driver' =&gt; 'cas',
-    'environment' =&gt; $_ENV['APP_ENV'] ?? 'production',
-    'cas' =&gt; [
-        'base_url' =&gt; Setting::get('SESAME_CAS_BASE_URL'),
-        'service_url' =&gt; 'https://app.apps.wayne.edu/login',
+<span class="hl-keyword">return</span> [
+    <span class="hl-string">'driver'</span> =&gt; <span class="hl-string">'cas'</span>,
+    <span class="hl-string">'environment'</span> =&gt; <span class="hl-variable">$_ENV</span>[<span class="hl-string">'APP_ENV'</span>] ?? <span class="hl-string">'production'</span>,
+    <span class="hl-string">'cas'</span> =&gt; [
+        <span class="hl-string">'base_url'</span> =&gt; <span class="hl-type">Setting</span>::<span class="hl-function">get</span>(<span class="hl-string">'SESAME_CAS_BASE_URL'</span>),
+        <span class="hl-string">'service_url'</span> =&gt; <span class="hl-string">'https://app.apps.wayne.edu/login'</span>,
     ],
 ];
 </code></pre>
 <p>The keys are the core's, as in <a href="raw-php.html">Raw PHP</a>: <code>fake.username</code> for the fake driver, the gateway and oidc keys in their driver guides. <code>environment</code> is the app's environment; the fake driver refuses to boot outside the local ones.</p>
 <h2 id="wiring"><span class="docs-heading-tail"><span>Wiring</span><a class="docs-heading-link" aria-label="Link to this section" href="#wiring">#</a></span></h2>
 <p>Build SESAME per request from the request's session, and hand the authenticator a closure that does:</p>
-<pre tabindex="0"><code class="language-php">namespace App;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">namespace</span> <span class="hl-type">App</span>;
 
-use Authentication\AuthenticationService;
-use Authentication\Middleware\AuthenticationMiddleware;
-use Cake\Http\BaseApplication;
-use Cake\Http\MiddlewareQueue;
-use Psr\Http\Message\ServerRequestInterface;
-use Waynestate\Sesame\Cake\CakeSession;
-use Waynestate\Sesame\Cake\SesameAuthenticator;
-use Waynestate\Sesame\Config;
-use Waynestate\Sesame\DriverFactory;
-use Waynestate\Sesame\Sesame;
+<span class="hl-keyword">use</span> Authentication\<span class="hl-type">AuthenticationService</span>;
+<span class="hl-keyword">use</span> Authentication\Middleware\<span class="hl-type">AuthenticationMiddleware</span>;
+<span class="hl-keyword">use</span> Cake\Http\<span class="hl-type">BaseApplication</span>;
+<span class="hl-keyword">use</span> Cake\Http\<span class="hl-type">MiddlewareQueue</span>;
+<span class="hl-keyword">use</span> Psr\Http\Message\<span class="hl-type">ServerRequestInterface</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Cake\<span class="hl-type">CakeSession</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\Cake\<span class="hl-type">SesameAuthenticator</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Config</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">DriverFactory</span>;
+<span class="hl-keyword">use</span> Waynestate\Sesame\<span class="hl-type">Sesame</span>;
 
-class Application extends BaseApplication
+<span class="hl-keyword">class</span> <span class="hl-type">Application</span> <span class="hl-keyword">extends</span> <span class="hl-type">BaseApplication</span>
 {
-    public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+    <span class="hl-keyword">public function</span> <span class="hl-function">middleware</span>(<span class="hl-type">MiddlewareQueue</span> <span class="hl-variable">$middlewareQueue</span>): <span class="hl-type">MiddlewareQueue</span>
     {
-        return $middlewareQueue-&gt;add(new AuthenticationMiddleware($this-&gt;authenticationService()));
+        <span class="hl-keyword">return</span> <span class="hl-variable">$middlewareQueue</span>-&gt;<span class="hl-function">add</span>(<span class="hl-keyword">new</span> <span class="hl-type">AuthenticationMiddleware</span>(<span class="hl-variable">$this</span>-&gt;<span class="hl-function">authenticationService</span>()));
     }
 
-    private function authenticationService(): AuthenticationService
+    <span class="hl-keyword">private function</span> <span class="hl-function">authenticationService</span>(): <span class="hl-type">AuthenticationService</span>
     {
-        $service = new AuthenticationService();
-        $service-&gt;loadAuthenticator(SesameAuthenticator::class, [
-            'sesame' =&gt; fn (ServerRequestInterface $request): Sesame =&gt; $this-&gt;sesameFor($request),
-            'loginUrl' =&gt; '/login',
+        <span class="hl-variable">$service</span> = <span class="hl-keyword">new</span> <span class="hl-type">AuthenticationService</span>();
+        <span class="hl-variable">$service</span>-&gt;<span class="hl-function">loadAuthenticator</span>(<span class="hl-type">SesameAuthenticator</span>::<span class="hl-keyword">class</span>, [
+            <span class="hl-string">'sesame'</span> =&gt; <span class="hl-keyword">fn</span> (<span class="hl-type">ServerRequestInterface</span> <span class="hl-variable">$request</span>): <span class="hl-type">Sesame</span> =&gt; <span class="hl-variable">$this</span>-&gt;<span class="hl-function">sesameFor</span>(<span class="hl-variable">$request</span>),
+            <span class="hl-string">'loginUrl'</span> =&gt; <span class="hl-string">'/login'</span>,
         ]);
 
-        return $service;
+        <span class="hl-keyword">return</span> <span class="hl-variable">$service</span>;
     }
 
-    public function sesameFor(ServerRequestInterface $request): Sesame
+    <span class="hl-keyword">public function</span> <span class="hl-function">sesameFor</span>(<span class="hl-type">ServerRequestInterface</span> <span class="hl-variable">$request</span>): <span class="hl-type">Sesame</span>
     {
-        $config = Config::fromArray(require CONFIG . 'sesame.php');
+        <span class="hl-variable">$config</span> = <span class="hl-type">Config</span>::<span class="hl-function">fromArray</span>(<span class="hl-keyword">require</span> <span class="hl-constant">CONFIG</span> . <span class="hl-string">'sesame.php'</span>);
 
-        return new Sesame(
-            DriverFactory::make($config),
-            new AppUserResolver(),
-            new CakeSession($request-&gt;getAttribute('session')),
-            $config,
+        <span class="hl-keyword">return new</span> <span class="hl-type">Sesame</span>(
+            <span class="hl-type">DriverFactory</span>::<span class="hl-function">make</span>(<span class="hl-variable">$config</span>),
+            <span class="hl-keyword">new</span> <span class="hl-type">AppUserResolver</span>(),
+            <span class="hl-keyword">new</span> <span class="hl-type">CakeSession</span>(<span class="hl-variable">$request</span>-&gt;<span class="hl-function">getAttribute</span>(<span class="hl-string">'session'</span>)),
+            <span class="hl-variable">$config</span>,
         );
     }
 }
@@ -118,49 +118,49 @@ class Application extends BaseApplication
 <p>Load the authenticator first: if an old hand-written <code>SsoAuthenticator</code> is still registered, drop it, because two authenticators that both send guests to a login page fight over the redirect. <code>loginUrl</code> is the path of the login route below; leave it out (the default <code>null</code>) when the app prefers the plain cakephp/authentication shape, where the middleware's <code>unauthenticatedRedirect</code> sends guests to the login route instead.</p>
 <h2 id="login-and-logout-actions">Login and logout <span class="docs-heading-tail"><span>actions</span><a class="docs-heading-link" aria-label="Link to this section" href="#login-and-logout-actions">#</a></span></h2>
 <p>The login route's action starts the sign-in through SESAME. <code>Sesame::login()</code> answers with a <code>Redirect</code> while the browser still has to go to the identity provider, and with the user (or <code>null</code> when the resolver refused) once the ticket has checked out:</p>
-<pre tabindex="0"><code class="language-php">public function login(): never
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">login</span>(): <span class="hl-keyword">never</span>
 {
-    $request = $this-&gt;getRequest();
-    $step = $this-&gt;getApplication()-&gt;sesameFor($request)-&gt;login($request);
+    <span class="hl-variable">$request</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getRequest</span>();
+    <span class="hl-variable">$step</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getApplication</span>()-&gt;<span class="hl-function">sesameFor</span>(<span class="hl-variable">$request</span>)-&gt;<span class="hl-function">login</span>(<span class="hl-variable">$request</span>);
 
-    if ($step instanceof \Waynestate\Sesame\Redirect) {
-        throw new RedirectException($step-&gt;url, 302);
+    <span class="hl-keyword">if</span> (<span class="hl-variable">$step</span> instanceof \Waynestate\Sesame\<span class="hl-type">Redirect</span>) {
+        <span class="hl-keyword">throw new</span> <span class="hl-type">RedirectException</span>(<span class="hl-variable">$step</span>-&gt;<span class="hl-variable">url</span>, <span class="hl-constant">302</span>);
     }
 
-    $target = $request-&gt;getQuery('redirect');
-    if (! is_string($target) || ! str_starts_with($target, '/') || str_starts_with($target, '//')) {
-        $target = '/';
+    <span class="hl-variable">$target</span> = <span class="hl-variable">$request</span>-&gt;<span class="hl-function">getQuery</span>(<span class="hl-string">'redirect'</span>);
+    <span class="hl-keyword">if</span> (! <span class="hl-function">is_string</span>(<span class="hl-variable">$target</span>) || ! <span class="hl-function">str_starts_with</span>(<span class="hl-variable">$target</span>, <span class="hl-string">'/'</span>) || <span class="hl-function">str_starts_with</span>(<span class="hl-variable">$target</span>, <span class="hl-string">'//'</span>)) {
+        <span class="hl-variable">$target</span> = <span class="hl-string">'/'</span>;
     }
 
-    throw new RedirectException($target, 302);
+    <span class="hl-keyword">throw new</span> <span class="hl-type">RedirectException</span>(<span class="hl-variable">$target</span>, <span class="hl-constant">302</span>);
 }
 </code></pre>
 <p>When <code>loginUrl</code> is set, the authenticator sends every guest to this route with <code>?redirect=&lt;path&gt;</code> for the page they asked for, and a guest already on the route gets the failure result instead of another redirect, so this action is the one place the sign-in starts. Catch <code>\Waynestate\Sesame\Exception\AuthenticationFailed</code> (and its subclass <code>ProviderUnavailable</code>) around the call the way <a href="raw-php.html">Raw PHP</a> does, when the app wants a page instead of a stack trace.</p>
 <p>The logout action ends the local sign-in and hands the browser to the identity provider's logout when the driver has one:</p>
-<pre tabindex="0"><code class="language-php">public function logout(): never
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">logout</span>(): <span class="hl-keyword">never</span>
 {
-    $request = $this-&gt;getRequest();
-    $url = $this-&gt;getApplication()-&gt;sesameFor($request)-&gt;logout('/');
+    <span class="hl-variable">$request</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getRequest</span>();
+    <span class="hl-variable">$url</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getApplication</span>()-&gt;<span class="hl-function">sesameFor</span>(<span class="hl-variable">$request</span>)-&gt;<span class="hl-function">logout</span>(<span class="hl-string">'/'</span>);
 
-    throw new RedirectException($url ?? '/', 302);
+    <span class="hl-keyword">throw new</span> <span class="hl-type">RedirectException</span>(<span class="hl-variable">$url</span> ?? <span class="hl-string">'/'</span>, <span class="hl-constant">302</span>);
 }
 </code></pre>
 <p>The framework's own <code>logout()</code> works too: the authenticator implements the persistence interface, and its <code>clearIdentity()</code> calls <code>Sesame::signOutLocal()</code>, so the framework's sign-out clears what SESAME stored.</p>
 <h2 id="the-user-resolver">The user <span class="docs-heading-tail"><span>resolver</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-user-resolver">#</a></span></h2>
 <p>Your <code>UserResolver</code> looks the verified identity up in the app's own store and returns the app's user, which is what the session holds and the authenticator hands back. Key the store on the driver plus the identity provider's stable identifier, never on an email or a display name; for the cas driver that is the username (the Access ID). Return an array when you can: the framework's identity carries arrays as they are, while any other user arrives wrapped as <code>['user' =&gt; &lt;user&gt;]</code>. When the app has no user table yet, an identity array is a fine user:</p>
-<pre tabindex="0"><code class="language-php">final class AppUserResolver implements UserResolver
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">final class</span> <span class="hl-type">AppUserResolver</span> <span class="hl-keyword">implements</span> <span class="hl-type">UserResolver</span>
 {
-    public function findOrImportUser(Identity $identity): mixed
+    <span class="hl-keyword">public function</span> <span class="hl-function">findOrImportUser</span>(<span class="hl-type">Identity</span> <span class="hl-variable">$identity</span>): <span class="hl-keyword">mixed</span>
     {
-        return [
-            'username' =&gt; $identity-&gt;username,
-            'name' =&gt; $identity-&gt;attributes['cn'][0] ?? null,
+        <span class="hl-keyword">return</span> [
+            <span class="hl-string">'username'</span> =&gt; <span class="hl-variable">$identity</span>-&gt;<span class="hl-variable">username</span>,
+            <span class="hl-string">'name'</span> =&gt; <span class="hl-variable">$identity</span>-&gt;<span class="hl-variable">attributes</span>[<span class="hl-string">'cn'</span>][<span class="hl-constant">0</span>] ?? <span class="hl-constant">null</span>,
         ];
     }
 }
 </code></pre>
 <p>Read the signed-in user back from the request attribute the middleware sets:</p>
-<pre tabindex="0"><code class="language-php">$user = $this-&gt;getRequest()-&gt;getAttribute('identity');
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$user</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-function">getRequest</span>()-&gt;<span class="hl-function">getAttribute</span>(<span class="hl-string">'identity'</span>);
 </code></pre>
 <h2 id="old-validuser-cookie-apps">Old validUser cookie <span class="docs-heading-tail"><span>apps</span><a class="docs-heading-link" aria-label="Link to this section" href="#old-validuser-cookie-apps">#</a></span></h2>
 <p>An app that signs people in by reading the <code>validUser</code> SSO cookie itself moves off Wayne Auth as described in <a href="moving-off-wayne-auth.html">Moving off Wayne Auth</a>; the bridge keeps the old <code>WayneAuth</code> class working while the move happens, and this adapter is where a CakePHP app lands once it is on the native calls.</p>

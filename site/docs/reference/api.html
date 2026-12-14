@@ -8,8 +8,8 @@
 <meta name="description" content="The classes and global functions an app uses: Config, DriverFactory, Sesame, the session, the resolver, and the sesame_* functions.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="api.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -51,20 +51,20 @@
 <p>Unless noted, everything below is in the <code>Waynestate\Sesame</code> namespace.</p>
 <h3 id="config"><span class="docs-heading-tail"><span>Config</span><a class="docs-heading-link" aria-label="Link to this section" href="#config">#</a></span></h3>
 <p>The library's config, read from a plain array. <code>final readonly class Config</code>.</p>
-<pre tabindex="0"><code class="language-php">public static function fromArray(#[\SensitiveParameter] array $config): self
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public static function</span> <span class="hl-function">fromArray</span>(<span class="hl-attribute">#[\SensitiveParameter]</span> <span class="hl-keyword">array</span> <span class="hl-variable">$config</span>): <span class="hl-keyword">self</span>
 </code></pre>
 <p>Every constructor parameter is a public readonly property, in this order: <code>driver</code>, <code>environment</code>, <code>fakeUsername</code>, <code>fakeAttributes</code>, <code>casBaseUrl</code>, <code>casServiceUrl</code>, <code>casProtocol</code>, <code>casRenew</code>, <code>casAssumeMfa</code>, <code>sessionIdleMinutes</code>, <code>sessionAbsoluteMinutes</code>, <code>gatewayHeader</code>, <code>gatewayAlgorithm</code>, <code>gatewayPublicKey</code>, <code>gatewayIssuer</code>, <code>gatewayAudience</code>, <code>gatewayLeewaySeconds</code>, <code>gatewayTrustedProxies</code>, <code>gatewayMaxLifetimeSeconds</code>, <code>gatewayAllowWithoutReplayGuard</code>, <code>oauth2Issuer</code>, <code>oauth2JwksUrl</code>, <code>oauth2Audience</code>, <code>oauth2LeewaySeconds</code>, <code>oauth2RequiredScopes</code>, <code>oauth2RequiredRoles</code>, <code>oauth2IdentityClaim</code>, <code>oauth2JwksCacheTtlSeconds</code>, <code>oauth2RequireAtJwt</code>, <code>oidc</code> (an <code>?OidcOptions</code>), <code>gatewayPublicKeys</code>, <code>gatewayJwksFile</code> and <code>saml</code> (a <code>?SamlOptions</code>). Keys, defaults and bounds: see <a href="configuration.html">Configuration</a>.</p>
 <h3 id="driverfactory"><span class="docs-heading-tail"><span>DriverFactory</span><a class="docs-heading-link" aria-label="Link to this section" href="#driverfactory">#</a></span></h3>
 <p>Build a driver from config. <code>final class DriverFactory</code>.</p>
-<pre tabindex="0"><code class="language-php">public static function make(
-    Config $config,
-    ?ClientInterface $http = null,
-    ?RequestFactoryInterface $requests = null,
-    ?ClockInterface $clock = null,
-    ?ReplayGuard $replayGuard = null,
-    ?CacheInterface $jwksCache = null,
-    ?SessionPort $session = null,
-): Driver
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public static function</span> <span class="hl-function">make</span>(
+    <span class="hl-type">Config</span> <span class="hl-variable">$config</span>,
+    ?<span class="hl-type">ClientInterface</span> <span class="hl-variable">$http</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">RequestFactoryInterface</span> <span class="hl-variable">$requests</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">ClockInterface</span> <span class="hl-variable">$clock</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">ReplayGuard</span> <span class="hl-variable">$replayGuard</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">CacheInterface</span> <span class="hl-variable">$jwksCache</span> = <span class="hl-constant">null</span>,
+    ?<span class="hl-type">SessionPort</span> <span class="hl-variable">$session</span> = <span class="hl-constant">null</span>,
+): <span class="hl-type">Driver</span>
 </code></pre>
 <p>What each argument is for:</p>
 <ul>
@@ -77,29 +77,29 @@
 <p>A missing dependency is an <code>InvalidConfig</code> error that names what to pass, and an unknown <code>driver</code> value is one too. The oidc driver also needs league/oauth2-client, and the saml driver onelogin/php-saml (4.3.2 or later), which SESAME suggests but does not require. The driver classes themselves live in <code>Waynestate\Sesame\Drivers</code>; see <a href="drivers.html">Drivers</a>.</p>
 <h3 id="sesame"><span class="docs-heading-tail"><span>Sesame</span><a class="docs-heading-link" aria-label="Link to this section" href="#sesame">#</a></span></h3>
 <p>The facade an app talks to. <code>final class Sesame</code>. It holds a driver (or a factory for one, built on first use, so checking a session never pays for the driver's construction), the app's user resolver, the app's session and the config, and it runs the one rule the code holds: every driver ends in <code>findOrImportUser(Identity)</code>, and the app owns the session. Time is read through a PSR-20 clock, so the session timeouts are testable.</p>
-<pre tabindex="0"><code class="language-php">public function __construct(
-    Driver|Closure $driver,
-    private readonly UserResolver $resolver,
-    private readonly SessionPort $session,
-    private readonly Config $config,
-    ?ClockInterface $clock = null,
-    private readonly ?LoggerInterface $logger = null,
-    private readonly ?LoginMetrics $metrics = null,
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">__construct</span>(
+    <span class="hl-type">Driver</span>|<span class="hl-type">Closure</span> <span class="hl-variable">$driver</span>,
+    <span class="hl-keyword">private readonly</span> <span class="hl-type">UserResolver</span> <span class="hl-variable">$resolver</span>,
+    <span class="hl-keyword">private readonly</span> <span class="hl-type">SessionPort</span> <span class="hl-variable">$session</span>,
+    <span class="hl-keyword">private readonly</span> <span class="hl-type">Config</span> <span class="hl-variable">$config</span>,
+    ?<span class="hl-type">ClockInterface</span> <span class="hl-variable">$clock</span> = <span class="hl-constant">null</span>,
+    <span class="hl-keyword">private readonly</span> ?<span class="hl-type">LoggerInterface</span> <span class="hl-variable">$logger</span> = <span class="hl-constant">null</span>,
+    <span class="hl-keyword">private readonly</span> ?<span class="hl-type">LoginMetrics</span> <span class="hl-variable">$metrics</span> = <span class="hl-constant">null</span>,
 )
 </code></pre>
-<pre tabindex="0"><code class="language-php">public function login(ServerRequestInterface $request): mixed
-public function returnTo(): ?string
-public function serviceUrl(): ?string
-public function user(): mixed
-public function requireMfa(int $maxAgeSeconds = 28800): MfaResult
-public function hasAuthContext(string $id): bool
-public function logout(string $returnTo): ?string
-public function signOutLocal(): void
-public const LOGOUT_TOKEN_FIELD = 'sesame_logout_token'
-public const LOGOUT_TOKEN_KEY = 'sesame.logout_token'
-public function logoutToken(): string
-public function isLogoutToken(#[\SensitiveParameter] mixed $token): bool
-public function safeReturnTo(string $returnTo): string
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">login</span>(<span class="hl-type">ServerRequestInterface</span> <span class="hl-variable">$request</span>): <span class="hl-keyword">mixed</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">returnTo</span>(): ?<span class="hl-keyword">string</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">serviceUrl</span>(): ?<span class="hl-keyword">string</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">user</span>(): <span class="hl-keyword">mixed</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">requireMfa</span>(<span class="hl-keyword">int</span> <span class="hl-variable">$maxAgeSeconds</span> = <span class="hl-constant">28800</span>): <span class="hl-type">MfaResult</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">hasAuthContext</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$id</span>): <span class="hl-keyword">bool</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">logout</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$returnTo</span>): ?<span class="hl-keyword">string</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">signOutLocal</span>(): <span class="hl-keyword">void</span>
+<span class="hl-keyword">public const</span> <span class="hl-constant">LOGOUT_TOKEN_FIELD</span> = <span class="hl-string">'sesame_logout_token'</span>
+<span class="hl-keyword">public const</span> <span class="hl-constant">LOGOUT_TOKEN_KEY</span> = <span class="hl-string">'sesame.logout_token'</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">logoutToken</span>(): <span class="hl-keyword">string</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">isLogoutToken</span>(<span class="hl-attribute">#[\SensitiveParameter]</span> <span class="hl-keyword">mixed</span> <span class="hl-variable">$token</span>): <span class="hl-keyword">bool</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">safeReturnTo</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$returnTo</span>): <span class="hl-keyword">string</span>
 </code></pre>
 <ul>
 <li><code>login()</code>: returns the <code>Redirect</code> unchanged when the user must go to the identity provider. Otherwise it resolves the user: when the resolver returns a user it regenerates the session ID before it stores anything, and returns the user. What it stores is the user, a trimmed identity as plain data (<code>Identity::toArray()</code>: username, driver, time, the MFA facts and the authentication contexts, but not the raw IdP attributes, so the session stays small and plain and survives a JSON session), and the timestamps that start the session's clocks. When the resolver returns null the app has refused the identity: the session is left untouched, nothing is stored, and null is returned, so a refused identity never ends up signed in. An <code>AuthenticationFailed</code> from the driver is rethrown unchanged.</li>
@@ -119,24 +119,24 @@ public function safeReturnTo(string $returnTo): string
 <p>When a <code>LoginMetrics</code> is set, <code>login()</code> counts every sign-in that finishes (not a <code>Redirect</code>): <code>success</code>, <code>refused</code> (the resolver returned null), <code>failed</code> (an <code>AuthenticationFailed</code>) or <code>unavailable</code> (a <code>ProviderUnavailable</code>), labelled with the configured driver. A counter that throws never changes what <code>login()</code> returns or throws; the failure is logged as <code>sesame.metrics_failed</code>.</p>
 <h3 id="loginmetrics-and-prometheusloginmetrics">LoginMetrics and <span class="docs-heading-tail"><span>PrometheusLoginMetrics</span><a class="docs-heading-link" aria-label="Link to this section" href="#loginmetrics-and-prometheusloginmetrics">#</a></span></h3>
 <p><code>Waynestate\Sesame\Metrics\LoginMetrics</code> is the interface the facade counts sign-ins on, with the outcome constants <code>SUCCESS</code>, <code>FAILED</code>, <code>REFUSED</code>, <code>UNAVAILABLE</code> and the list <code>OUTCOMES</code>:</p>
-<pre tabindex="0"><code class="language-php">public function login(string $driver, string $outcome): void
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">login</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$driver</span>, <span class="hl-keyword">string</span> <span class="hl-variable">$outcome</span>): <span class="hl-keyword">void</span>
 </code></pre>
 <p><code>final class PrometheusLoginMetrics</code> implements it on a promphp store (<code>promphp/prometheus_client_php</code>, which HELMET requires). It writes the counter <code>sesame_logins_total{driver, outcome}</code>; a driver outside <code>PrometheusLoginMetrics::DRIVERS</code> and an outcome outside <code>OUTCOMES</code> are counted as <code>other</code>.</p>
-<pre tabindex="0"><code class="language-php">public function __construct(Prometheus\Storage\Adapter|Closure $storage)
-public static function driverLabel(string $driver): string
-public static function outcomeLabel(string $outcome): string
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">__construct</span>(Prometheus\Storage\<span class="hl-type">Adapter</span>|<span class="hl-type">Closure</span> <span class="hl-variable">$storage</span>)
+<span class="hl-keyword">public static function</span> <span class="hl-function">driverLabel</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$driver</span>): <span class="hl-keyword">string</span>
+<span class="hl-keyword">public static function</span> <span class="hl-function">outcomeLabel</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$outcome</span>): <span class="hl-keyword">string</span>
 </code></pre>
 <p>A <code>Closure</code> is a factory for the store, called on the first count and kept; a factory that returns null (HELMET's <code>MetricsStorage::create()</code> does when its store is off) throws <code>InvalidConfig</code> on that count. See <a href="../guides/metrics.html">Counting sign-ins</a>.</p>
 <h3 id="identity"><span class="docs-heading-tail"><span>Identity</span><a class="docs-heading-link" aria-label="Link to this section" href="#identity">#</a></span></h3>
 <p>The verified identity a driver hands to the resolver. <code>final readonly class Identity</code>; the constructor refuses an empty username with <code>InvalidArgumentException</code>.</p>
-<pre tabindex="0"><code class="language-php">public function __construct(
-    public string $username,
-    public array $attributes,
-    public string $driver,
-    public DateTimeImmutable $authenticatedAt,
-    public ?DateTimeImmutable $authTime = null,
-    public array $amr = [],
-    private array $authContexts = [],
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public function</span> <span class="hl-function">__construct</span>(
+    <span class="hl-keyword">public string</span> <span class="hl-variable">$username</span>,
+    <span class="hl-keyword">public array</span> <span class="hl-variable">$attributes</span>,
+    <span class="hl-keyword">public string</span> <span class="hl-variable">$driver</span>,
+    <span class="hl-keyword">public</span> <span class="hl-type">DateTimeImmutable</span> <span class="hl-variable">$authenticatedAt</span>,
+    <span class="hl-keyword">public</span> ?<span class="hl-type">DateTimeImmutable</span> <span class="hl-variable">$authTime</span> = <span class="hl-constant">null</span>,
+    <span class="hl-keyword">public array</span> <span class="hl-variable">$amr</span> = [],
+    <span class="hl-keyword">private array</span> <span class="hl-variable">$authContexts</span> = [],
 )
 </code></pre>
 <ul>
@@ -150,67 +150,67 @@ public static function outcomeLabel(string $outcome): string
 </ul>
 <h3 id="loginstep-authenticated-redirect">LoginStep, Authenticated, <span class="docs-heading-tail"><span>Redirect</span><a class="docs-heading-link" aria-label="Link to this section" href="#loginstep-authenticated-redirect">#</a></span></h3>
 <p>A login ends in one of two shapes, both <code>final</code> and both extending the <code>abstract class LoginStep</code>, which is empty on purpose:</p>
-<pre tabindex="0"><code class="language-php">final class Authenticated extends LoginStep
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">final class</span> <span class="hl-type">Authenticated</span> <span class="hl-keyword">extends</span> <span class="hl-type">LoginStep</span>
 {
-    public function __construct(
-        public readonly Identity $identity,
+    <span class="hl-keyword">public function</span> <span class="hl-function">__construct</span>(
+        <span class="hl-keyword">public readonly</span> <span class="hl-type">Identity</span> <span class="hl-variable">$identity</span>,
     ) {}
 }
 
-final class Redirect extends LoginStep
+<span class="hl-keyword">final class</span> <span class="hl-type">Redirect</span> <span class="hl-keyword">extends</span> <span class="hl-type">LoginStep</span>
 {
-    public function __construct(
-        public readonly string $url,
+    <span class="hl-keyword">public function</span> <span class="hl-function">__construct</span>(
+        <span class="hl-keyword">public readonly string</span> <span class="hl-variable">$url</span>,
     ) {}
 }
 </code></pre>
 <p><code>Authenticated</code>: the identity is verified; this is who the user is. <code>Redirect</code>: send the user to this URL to continue the login.</p>
 <h3 id="driver"><span class="docs-heading-tail"><span>Driver</span><a class="docs-heading-link" aria-label="Link to this section" href="#driver">#</a></span></h3>
 <p>One way to verify an identity. A driver knows one protocol and nothing about the app: it turns a request into a <code>LoginStep</code>, and the core does the rest. Switching driver is a config change with no code change.</p>
-<pre tabindex="0"><code class="language-php">interface Driver
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">interface</span> <span class="hl-type">Driver</span>
 {
-    public function name(): string;
-    public function login(ServerRequestInterface $request): LoginStep;
-    public function logoutUrl(string $returnTo): ?string;
-    public function serviceUrl(): ?string;
+    <span class="hl-keyword">public function</span> <span class="hl-function">name</span>(): <span class="hl-keyword">string</span>;
+    <span class="hl-keyword">public function</span> <span class="hl-function">login</span>(<span class="hl-type">ServerRequestInterface</span> <span class="hl-variable">$request</span>): <span class="hl-type">LoginStep</span>;
+    <span class="hl-keyword">public function</span> <span class="hl-function">logoutUrl</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$returnTo</span>): ?<span class="hl-keyword">string</span>;
+    <span class="hl-keyword">public function</span> <span class="hl-function">serviceUrl</span>(): ?<span class="hl-keyword">string</span>;
 }
 </code></pre>
 <p><code>logoutUrl()</code> is the identity provider's logout URL, or null when the driver has none; <code>serviceUrl()</code> is the configured service URL, or null, and it is the host a logout return-to must stay on.</p>
 <h3 id="userresolver-refreshesuser-remembersreturnto">UserResolver, RefreshesUser, <span class="docs-heading-tail"><span>RemembersReturnTo</span><a class="docs-heading-link" aria-label="Link to this section" href="#userresolver-refreshesuser-remembersreturnto">#</a></span></h3>
 <p>The port the app implements, and the optional extras a resolver or driver can use:</p>
-<pre tabindex="0"><code class="language-php">interface UserResolver
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">interface</span> <span class="hl-type">UserResolver</span>
 {
-    public function findOrImportUser(Identity $identity): mixed;
+    <span class="hl-keyword">public function</span> <span class="hl-function">findOrImportUser</span>(<span class="hl-type">Identity</span> <span class="hl-variable">$identity</span>): <span class="hl-keyword">mixed</span>;
 }
 
-interface RefreshesUser
+<span class="hl-keyword">interface</span> <span class="hl-type">RefreshesUser</span>
 {
-    public function refreshUser(mixed $user): mixed;
+    <span class="hl-keyword">public function</span> <span class="hl-function">refreshUser</span>(<span class="hl-keyword">mixed</span> <span class="hl-variable">$user</span>): <span class="hl-keyword">mixed</span>;
 }
 
-interface RemembersReturnTo
+<span class="hl-keyword">interface</span> <span class="hl-type">RemembersReturnTo</span>
 {
-    public function returnTo(): ?string;
+    <span class="hl-keyword">public function</span> <span class="hl-function">returnTo</span>(): ?<span class="hl-keyword">string</span>;
 }
 </code></pre>
 <p><code>UserResolver</code> is the one place every driver ends: turn a verified identity into the app's user, or return null to refuse it. <code>RefreshesUser</code> lets the app look the stored user up again on every <code>user()</code> call. <code>RemembersReturnTo</code> lets a driver remember where to send the user after the sign-in that just completed.</p>
 <h3 id="session"><span class="docs-heading-tail"><span>Session</span><a class="docs-heading-link" aria-label="Link to this section" href="#session">#</a></span></h3>
 <p>The app's session, seen through a port:</p>
-<pre tabindex="0"><code class="language-php">interface SessionPort
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">interface</span> <span class="hl-type">SessionPort</span>
 {
-    public function regenerate(): void;
-    public function get(string $key): mixed;
-    public function put(string $key, mixed $value): void;
-    public function forget(string $key): void;
-    public function invalidate(): void;
+    <span class="hl-keyword">public function</span> <span class="hl-function">regenerate</span>(): <span class="hl-keyword">void</span>;
+    <span class="hl-keyword">public function</span> <span class="hl-function">get</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$key</span>): <span class="hl-keyword">mixed</span>;
+    <span class="hl-keyword">public function</span> <span class="hl-function">put</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$key</span>, <span class="hl-keyword">mixed</span> <span class="hl-variable">$value</span>): <span class="hl-keyword">void</span>;
+    <span class="hl-keyword">public function</span> <span class="hl-function">forget</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$key</span>): <span class="hl-keyword">void</span>;
+    <span class="hl-keyword">public function</span> <span class="hl-function">invalidate</span>(): <span class="hl-keyword">void</span>;
 }
 </code></pre>
 <p><code>Waynestate\Sesame\Session\NativeSession</code> is the port over the native PHP session. It never starts the request's first session and never sets cookie flags: starting the session is the app's job (<code>session_start()</code>), and hardening the session cookie is HELMET's job. It reads and writes <code>$_SESSION</code> on a session that is already active, and throws <code>LogicException</code> when it is not. Its constructor takes <code>graceSeconds</code> (60, the regenerate grace), <code>logger</code>, <code>clock</code>, <code>logoutReuseTtlSeconds</code> (60, the logged-out reuse window) and <code>checkSessionSettings</code> (<code>null</code>). With <code>checkSessionSettings</code> left at <code>null</code> it turns <code>session.use_strict_mode</code> and <code>session.use_only_cookies</code> on while no session is active, and on the first use in a request it raises one <code>E_USER_WARNING</code> when the active session runs with either one off, or when its cookie lacks <code>HttpOnly</code>, <code>Secure</code> (on https) or a <code>Lax</code> <code>SameSite</code> (a <code>Strict</code> one gets its own warning, because it makes every sign-in fail); <code>true</code> throws <code>LogicException</code> on every call instead, and <code>false</code> does neither. <code>invalidate()</code> is the one operation that ends the session: it clears the data, expires the cookie on the client, and retires the session, so a stolen ID is dead after logout. From 0.7.1 it then starts a fresh, empty session under a new ID it made itself (strict mode kept), so the rest of the request can still use the port: a session signed out for a timeout can store the pending sign-in on its way to CAS. When headers are already sent it leaves the session closed.</p>
 <h3 id="mfa"><span class="docs-heading-tail"><span>MFA</span><a class="docs-heading-link" aria-label="Link to this section" href="#mfa">#</a></span></h3>
 <p>The one rule that decides whether an identity's MFA is still good. <code>final class Mfa</code>:</p>
-<pre tabindex="0"><code class="language-php">public const MFA_METHODS = ['mfa', 'otp', 'hwk', 'swk', 'fido', 'sms', 'pop'];
-public const FUTURE_SKEW_SECONDS = 60;
-public static function satisfied(Identity $identity, int $maxAgeSeconds, DateTimeImmutable $now): MfaResult
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public const</span> <span class="hl-constant">MFA_METHODS</span> = [<span class="hl-string">'mfa'</span>, <span class="hl-string">'otp'</span>, <span class="hl-string">'hwk'</span>, <span class="hl-string">'swk'</span>, <span class="hl-string">'fido'</span>, <span class="hl-string">'sms'</span>, <span class="hl-string">'pop'</span>];
+<span class="hl-keyword">public const</span> <span class="hl-constant">FUTURE_SKEW_SECONDS</span> = <span class="hl-constant">60</span>;
+<span class="hl-keyword">public static function</span> <span class="hl-function">satisfied</span>(<span class="hl-type">Identity</span> <span class="hl-variable">$identity</span>, <span class="hl-keyword">int</span> <span class="hl-variable">$maxAgeSeconds</span>, <span class="hl-type">DateTimeImmutable</span> <span class="hl-variable">$now</span>): <span class="hl-type">MfaResult</span>
 </code></pre>
 <p>An identity satisfies MFA only when the identity provider reported a sign-in time (<code>auth_time</code>), that time is recent enough, and the sign-in used an MFA method (<code>amr</code>). Anything the provider did not report is treated as missing, so the check fails closed: a driver that carries no MFA facts is always denied. The checks run in a fixed order, so the reason is stable:</p>
 <ol>
@@ -222,68 +222,68 @@ public static function satisfied(Identity $identity, int $maxAgeSeconds, DateTim
 </ol>
 <p>A sign-in exactly <code>$maxAgeSeconds</code> old is still satisfied.</p>
 <p><code>final readonly class MfaResult</code> carries the answer:</p>
-<pre tabindex="0"><code class="language-php">public const SATISFIED = 'SATISFIED';
-public const NO_AUTH_TIME = 'NO_AUTH_TIME';
-public const NO_MFA_METHOD = 'NO_MFA_METHOD';
-public const TOO_OLD = 'TOO_OLD';
-public const FUTURE_AUTH_TIME = 'FUTURE_AUTH_TIME';
-public function __construct(
-    public bool $satisfied,
-    public string $reason,
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public const</span> <span class="hl-constant">SATISFIED</span> = <span class="hl-string">'SATISFIED'</span>;
+<span class="hl-keyword">public const</span> <span class="hl-constant">NO_AUTH_TIME</span> = <span class="hl-string">'NO_AUTH_TIME'</span>;
+<span class="hl-keyword">public const</span> <span class="hl-constant">NO_MFA_METHOD</span> = <span class="hl-string">'NO_MFA_METHOD'</span>;
+<span class="hl-keyword">public const</span> <span class="hl-constant">TOO_OLD</span> = <span class="hl-string">'TOO_OLD'</span>;
+<span class="hl-keyword">public const</span> <span class="hl-constant">FUTURE_AUTH_TIME</span> = <span class="hl-string">'FUTURE_AUTH_TIME'</span>;
+<span class="hl-keyword">public function</span> <span class="hl-function">__construct</span>(
+    <span class="hl-keyword">public bool</span> <span class="hl-variable">$satisfied</span>,
+    <span class="hl-keyword">public string</span> <span class="hl-variable">$reason</span>,
 )
-public function message(): string
+<span class="hl-keyword">public function</span> <span class="hl-function">message</span>(): <span class="hl-keyword">string</span>
 </code></pre>
 <p><code>message()</code> is the human form of the result, for a message or a log line.</p>
 <h3 id="returnto"><span class="docs-heading-tail"><span>ReturnTo</span><a class="docs-heading-link" aria-label="Link to this section" href="#returnto">#</a></span></h3>
 <p>The one rule for a return-to URL (after login or logout). <code>final class ReturnTo</code>:</p>
-<pre tabindex="0"><code class="language-php">public static function safe(string $returnTo, ?string $serviceUrl): string
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public static function</span> <span class="hl-function">safe</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$returnTo</span>, ?<span class="hl-keyword">string</span> <span class="hl-variable">$serviceUrl</span>): <span class="hl-keyword">string</span>
 </code></pre>
 <p>A return-to must be an absolute URL on the same origin as the service URL: the same scheme, the same host and the same effective port (443 for https, 80 for http, when none is written), with no user name or password in it. The scheme must be https; plain http is allowed only for a localhost or 127.0.0.1 service URL, for local development. Anything else sends the user to the service URL instead, so a login or logout can never be turned into an open redirect, not even to another port on the same host. When the driver has no service URL there is nothing to check against, so the return-to is used as-is.</p>
 <h3 id="oidcoptions"><span class="docs-heading-tail"><span>OidcOptions</span><a class="docs-heading-link" aria-label="Link to this section" href="#oidcoptions">#</a></span></h3>
 <p><code>Waynestate\Sesame\Drivers\Oidc\OidcOptions</code>: the <code>oidc</code> config block, validated. <code>final readonly class OidcOptions</code>.</p>
-<pre tabindex="0"><code class="language-php">public const ALLOWED_ALGORITHMS = ['RS256', 'RS384', 'RS512'];
-public const CLIENT_AUTH_METHODS = ['client_secret_post', 'client_secret_basic'];
-public const MAX_CACHE_TTL_SECONDS = 3600;
-public static function fromArray(#[\SensitiveParameter] array $oidc): self
-public function clientSecret(): string
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public const</span> <span class="hl-constant">ALLOWED_ALGORITHMS</span> = [<span class="hl-string">'RS256'</span>, <span class="hl-string">'RS384'</span>, <span class="hl-string">'RS512'</span>];
+<span class="hl-keyword">public const</span> <span class="hl-constant">CLIENT_AUTH_METHODS</span> = [<span class="hl-string">'client_secret_post'</span>, <span class="hl-string">'client_secret_basic'</span>];
+<span class="hl-keyword">public const</span> <span class="hl-constant">MAX_CACHE_TTL_SECONDS</span> = <span class="hl-constant">3600</span>;
+<span class="hl-keyword">public static function</span> <span class="hl-function">fromArray</span>(<span class="hl-attribute">#[\SensitiveParameter]</span> <span class="hl-keyword">array</span> <span class="hl-variable">$oidc</span>): <span class="hl-keyword">self</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">clientSecret</span>(): <span class="hl-keyword">string</span>
 </code></pre>
 <p>The keys, their environment variables and their defaults are in the oidc table on the <a href="configuration.html">Configuration page</a>.</p>
 <h3 id="samloptions-and-samldriver">SamlOptions and <span class="docs-heading-tail"><span>SamlDriver</span><a class="docs-heading-link" aria-label="Link to this section" href="#samloptions-and-samldriver">#</a></span></h3>
 <p><code>Waynestate\Sesame\Drivers\Saml\SamlOptions</code>: the <code>saml</code> config block, validated at boot (certificates, the key and a metadata file are read from their paths then). <code>final readonly class SamlOptions</code>.</p>
-<pre tabindex="0"><code class="language-php">public const DEFAULT_ATTRIBUTES = [/* accessid, email, name, affiliations, eppn */];
-public const DEFAULT_MFA_CONTEXTS = ['https://refeds.org/profile/mfa'];
-public static function fromArray(#[\SensitiveParameter] array $saml): self
-public function spKey(): ?string
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public const</span> <span class="hl-constant">DEFAULT_ATTRIBUTES</span> = [<span class="hl-comment">/* accessid, email, name, affiliations, eppn */</span>];
+<span class="hl-keyword">public const</span> <span class="hl-constant">DEFAULT_MFA_CONTEXTS</span> = [<span class="hl-string">'https://refeds.org/profile/mfa'</span>];
+<span class="hl-keyword">public static function</span> <span class="hl-function">fromArray</span>(<span class="hl-attribute">#[\SensitiveParameter]</span> <span class="hl-keyword">array</span> <span class="hl-variable">$saml</span>): <span class="hl-keyword">self</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">spKey</span>(): ?<span class="hl-keyword">string</span>
 </code></pre>
 <p><code>Waynestate\Sesame\Drivers\SamlDriver</code> implements <code>Driver</code> and <code>RemembersReturnTo</code>, and adds the two endpoints the other drivers do not have:</p>
-<pre tabindex="0"><code class="language-php">public const LIBRARY_FLOOR = '4.3.2';
-public const XMLSECLIBS_FLOOR = '3.1.5';
-public const HANDLE_PARAM = 'saml_handle';
-public function receive(ServerRequestInterface $request): Redirect // the ACS; send as 303
-public function metadata(): string                                  // the SP metadata XML
-public function acsUrl(): string
-public static function assertLibraryInstalled(string $class = self::LIBRARY_CLASS): void
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public const</span> <span class="hl-constant">LIBRARY_FLOOR</span> = <span class="hl-string">'4.3.2'</span>;
+<span class="hl-keyword">public const</span> <span class="hl-constant">XMLSECLIBS_FLOOR</span> = <span class="hl-string">'3.1.5'</span>;
+<span class="hl-keyword">public const</span> <span class="hl-constant">HANDLE_PARAM</span> = <span class="hl-string">'saml_handle'</span>;
+<span class="hl-keyword">public function</span> <span class="hl-function">receive</span>(<span class="hl-type">ServerRequestInterface</span> <span class="hl-variable">$request</span>): <span class="hl-type">Redirect</span> <span class="hl-comment">// the ACS; send as 303</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">metadata</span>(): <span class="hl-keyword">string</span>                                  <span class="hl-comment">// the SP metadata XML</span>
+<span class="hl-keyword">public function</span> <span class="hl-function">acsUrl</span>(): <span class="hl-keyword">string</span>
+<span class="hl-keyword">public static function</span> <span class="hl-function">assertLibraryInstalled</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$class</span> = <span class="hl-type">self</span>::<span class="hl-constant">LIBRARY_CLASS</span>): <span class="hl-keyword">void</span>
 </code></pre>
 <p>The keys are in <a href="../guides/driver-saml.html#config-keys">the saml driver guide</a>.</p>
 <h3 id="setting"><span class="docs-heading-tail"><span>Setting</span><a class="docs-heading-link" aria-label="Link to this section" href="#setting">#</a></span></h3>
 <p><code>Waynestate\Sesame\Support\Setting</code>: the one lookup for the library's shared settings. The real environment wins (getenv, then $_ENV, then $_SERVER); when it has nothing, the private waynestate/playbook package supplies Wayne State's shared values when it is installed. An empty value counts as missing, so a blank variable never shadows the playbook.</p>
-<pre tabindex="0"><code class="language-php">public const ENVIRONMENT_ONLY = ['SESAME_OIDC_CLIENT_SECRET'];
-public static function get(string $key): ?string
-public static function env(string $key): ?string
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">public const</span> <span class="hl-constant">ENVIRONMENT_ONLY</span> = [<span class="hl-string">'SESAME_OIDC_CLIENT_SECRET'</span>];
+<span class="hl-keyword">public static function</span> <span class="hl-function">get</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$key</span>): ?<span class="hl-keyword">string</span>
+<span class="hl-keyword">public static function</span> <span class="hl-function">env</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$key</span>): ?<span class="hl-keyword">string</span>
 </code></pre>
 <p><code>get()</code> answers from the environment, then the playbook, else null. <code>env()</code> answers from the environment only, and the playbook is never consulted. A key in <code>ENVIRONMENT_ONLY</code> never falls back to the playbook, so a shared package can never supply an app's secret.</p>
 <h2 id="functions"><span class="docs-heading-tail"><span>Functions</span><a class="docs-heading-link" aria-label="Link to this section" href="#functions">#</a></span></h2>
 <p>Plain functions in the global namespace behind a <code>sesame_</code> prefix, the same shape as WayneUI's standalone path, because that is what a framework-free application can consume. Each one is guarded with <code>function_exists</code>, so two copies of this file can never collide. The app owns the session: start it with <code>session_start()</code> before calling anything here, and let HELMET set the cookie flags.</p>
-<pre tabindex="0"><code class="language-php">function sesame(?Sesame $instance = null): Sesame
-function sesame_request(): ServerRequestInterface
-function sesame_login(): mixed
-function sesame_user(): mixed
-function sesame_require_mfa(int $maxAgeSeconds = 28800): mixed
-function sesame_require_context(string $id): mixed
-function sesame_logout_token(): string
-function sesame_logout(string $returnTo): void
-function sesame_saml_acs(SamlDriver $driver): never
-function sesame_saml_metadata(SamlDriver $driver): never
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">function</span> <span class="hl-function">sesame</span>(?<span class="hl-type">Sesame</span> <span class="hl-variable">$instance</span> = <span class="hl-constant">null</span>): <span class="hl-type">Sesame</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_request</span>(): <span class="hl-type">ServerRequestInterface</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_login</span>(): <span class="hl-keyword">mixed</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_user</span>(): <span class="hl-keyword">mixed</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_require_mfa</span>(<span class="hl-keyword">int</span> <span class="hl-variable">$maxAgeSeconds</span> = <span class="hl-constant">28800</span>): <span class="hl-keyword">mixed</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_require_context</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$id</span>): <span class="hl-keyword">mixed</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_logout_token</span>(): <span class="hl-keyword">string</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_logout</span>(<span class="hl-keyword">string</span> <span class="hl-variable">$returnTo</span>): <span class="hl-keyword">void</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_saml_acs</span>(<span class="hl-type">SamlDriver</span> <span class="hl-variable">$driver</span>): <span class="hl-keyword">never</span>
+<span class="hl-keyword">function</span> <span class="hl-function">sesame_saml_metadata</span>(<span class="hl-type">SamlDriver</span> <span class="hl-variable">$driver</span>): <span class="hl-keyword">never</span>
 </code></pre>
 <ul>
 <li><code>sesame()</code>: hold the one <code>Sesame</code> instance for this process. Set it once at boot, read it after: <code>sesame($sesame);</code> then <code>sesame();</code>. Reading it with none set throws <code>LogicException</code>.</li>
@@ -294,10 +294,10 @@ function sesame_saml_metadata(SamlDriver $driver): never
 <li><code>sesame_require_context()</code>: require that the signed-in identity has the given authentication context. When it does, the app's user is returned; when it does not, <code>AuthContextNotSatisfied</code> is thrown, carrying the context id.</li>
 <li><code>sesame_logout_token()</code>: the logout CSRF token for this session, for the logout form. The token is hex, so it needs no escaping in HTML:</li>
 </ul>
-<pre tabindex="0"><code class="language-php">&lt;form method=&quot;post&quot; action=&quot;/logout.php&quot;&gt;
-  &lt;input type=&quot;hidden&quot; name=&quot;sesame_logout_token&quot; value=&quot;&lt;?= sesame_logout_token() ?&gt;&quot;&gt;
-  &lt;button&gt;Sign out&lt;/button&gt;
-&lt;/form&gt;
+<pre tabindex="0"><code class="language-php">&lt;<span class="hl-constant">form method</span>=<span class="hl-string">&quot;post&quot;</span> <span class="hl-constant">action</span>=<span class="hl-string">&quot;/logout.php&quot;</span>&gt;
+  &lt;<span class="hl-constant">input type</span>=<span class="hl-string">&quot;hidden&quot;</span> <span class="hl-constant">name</span>=<span class="hl-string">&quot;sesame_logout_token&quot;</span> <span class="hl-constant">value</span>=<span class="hl-string">&quot;&lt;?= sesame_logout_token() ?&gt;&quot;</span>&gt;
+  &lt;<span class="hl-constant">button</span>&gt;<span class="hl-constant">Sign out</span>&lt;/<span class="hl-constant">button</span>&gt;
+&lt;/<span class="hl-constant">form</span>&gt;
 </code></pre>
 <ul>
 <li>

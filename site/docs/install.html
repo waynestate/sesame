@@ -8,8 +8,8 @@
 <meta name="description" content="What SESAME needs, the one composer line, and how to prove it took.">
 <meta name="docs-version" content="0.11.2">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/sesame.css?v=2eda1f862a">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/sesame.css?v=16ea4bf448">
 <link rel="alternate" type="text/markdown" href="install.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -54,7 +54,7 @@
 symfony/http-client. SESAME suggests one, it does not require one.</li>
 </ul>
 <h2 id="install-1"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-1">#</a></span></h2>
-<pre tabindex="0"><code>composer require waynestate/sesame
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/sesame
 </code></pre>
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p>The <code>oidc</code> driver also needs <code>league/oauth2-client</code>, which SESAME suggests
 but does not require: <code>composer require league/oauth2-client</code>. Without it,
@@ -66,7 +66,7 @@ Older releases are refused, by <code>composer.json</code> and when the driver is
 <p>The quickest proof that SESAME is active is a sign-in. In local development,
 configure the <code>fake</code> driver (the <a href="guides/quick-start.html">Quick start</a> walks
 through it), then call:</p>
-<pre tabindex="0"><code class="language-php">$user = sesame_login();
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$user</span> = <span class="hl-function">sesame_login</span>();
 </code></pre>
 <p>Expected: when the login has not completed, SESAME sends the redirect to the
 identity provider and stops the script; when the user is already signed in

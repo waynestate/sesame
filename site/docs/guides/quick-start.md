@@ -11,7 +11,7 @@ generator: Squire agent-ready
 The shortest walk through the door: a framework-free PHP page and the `fake` driver, which needs no server and no registration. Every snippet below is the [Raw PHP](https://sesame.apps.wayne.edu/docs/guides/raw-php.html) example, one move at a time.
 
 1. **Require the package.**
-   ```
+   ```sh
    composer require waynestate/sesame
    ```
    Expected: `waynestate/sesame` is in `composer.json` and installed in `vendor/`.

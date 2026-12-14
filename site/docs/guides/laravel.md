@@ -14,7 +14,7 @@ The Laravel adapter is a service provider that binds the core into the container
 
 The provider is discovered automatically. Publish the config with:
 
-```
+```sh
 php artisan vendor:publish --tag=sesame-config
 ```
 
