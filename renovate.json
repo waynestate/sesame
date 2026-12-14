@@ -5,5 +5,14 @@
   ],
   "postUpdateOptions": [
     "composerWithAll"
+  ],
+  "packageRules": [
+    {
+      "description": "lcobucci/jwt 5.7 needs PHP 8.4, and SESAME supports PHP 8.3: hold it below 5.7 until SESAME's floor moves to 8.4.",
+      "matchPackageNames": [
+        "lcobucci/jwt"
+      ],
+      "allowedVersions": "<5.7"
+    }
   ]
 }
