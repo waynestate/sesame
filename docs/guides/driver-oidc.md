@@ -18,7 +18,7 @@ PKCE (S256), the ID token checked against the issuer's key set. It is the
 Entra-direct path beside `cas` and `gateway` (Drawbridge), and it
 needs `league/oauth2-client`, which SESAME suggests but does not require:
 
-```
+```sh
 composer require league/oauth2-client
 ```
 
@@ -172,7 +172,7 @@ and a page that needs fresh credentials to `login.php?step_up=1`.
 
 ## Laravel
 
-```
+```dotenv
 SESAME_DRIVER=oidc
 SESAME_OIDC_CLIENT_ID=<application (client) id>
 SESAME_OIDC_CLIENT_SECRET=<client secret value>

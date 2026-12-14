@@ -298,7 +298,7 @@ with `onelogin/php-saml` below 4.3.2 and `robrichards/xmlseclibs` below 3.1.5
 1. Update the package (and, if Composer reports the conflict above, the SAML
    libraries with it):
 
-   ```
+   ```sh
    composer require waynestate/sesame:^0.6
    ```
 
@@ -326,7 +326,7 @@ as before.
 
 1. Move the constraint and update:
 
-   ```
+   ```sh
    composer require waynestate/sesame:^0.5
    ```
 
@@ -354,7 +354,7 @@ constraint to `^0.4`.
 
 1. Move the constraint and update:
 
-   ```
+   ```sh
    composer require waynestate/sesame:^0.4
    ```
 
@@ -372,7 +372,7 @@ constraint to `^0.4`.
 
 **How to verify.** Run the gate:
 
-```
+```sh
 composer ci
 ```
 
@@ -397,7 +397,7 @@ artisan commands, queue workers and tests.
 
 1. Update the package:
 
-   ```
+   ```sh
    composer require waynestate/sesame:^0.3
    ```
 
@@ -428,7 +428,7 @@ Entra sends. Apps that relied on the old default must set `roles_claim` (and
 
 1. Update the package:
 
-   ```
+   ```sh
    composer require waynestate/sesame:^0.2
    ```
 
@@ -447,7 +447,7 @@ fixes the oauth2 peg on the site, writes project names as words except
 acronyms, fixes stale capability claims, and shows the oidc driver on the
 site. Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.2
 ```
 
@@ -473,7 +473,7 @@ Plain http is accepted only for a localhost or 127.0.0.1 service URL. And
 
 1. Update the package:
 
-   ```
+   ```sh
    composer require waynestate/sesame:^0.2
    ```
 
@@ -508,7 +508,7 @@ suggested, never required), and a missing routed setting now fails with
 waynestate/playbook (see the README).` instead of naming the config key.
 Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.1
 ```
 
@@ -520,7 +520,7 @@ different namespace can no longer be read as a success, while a body that
 binds another prefix (or none) to the real CAS namespace keeps working.
 Upgrade with:
 
-```
+```sh
 composer require waynestate/sesame:^0.1
 ```
 
@@ -537,7 +537,7 @@ logout. An app that sets it must remove the key or it will not boot.
 
 1. Update the package:
 
-   ```
+   ```sh
    composer require waynestate/sesame:^0.1
    ```
 
@@ -557,7 +557,7 @@ context check fails closed when there is no user or no identity.
 
 First tagged release. There is nothing to upgrade from. Install with:
 
-```
+```sh
 composer require waynestate/sesame
 ```
 

@@ -168,7 +168,7 @@ $baseUrl = Setting::get('SESAME_CAS_BASE_URL'); // env, then playbook, else null
 
 The Laravel oidc block, straight from the README:
 
-```
+```dotenv
 SESAME_DRIVER=oidc
 SESAME_OIDC_CLIENT_ID=<application (client) id>
 SESAME_OIDC_CLIENT_SECRET=<client secret value>

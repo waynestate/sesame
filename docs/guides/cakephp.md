@@ -9,7 +9,7 @@ The CakePHP adapter is two thin classes over the core. `Waynestate\Sesame\Cake\C
 
 ## Install
 
-```
+```sh
 composer require waynestate/sesame cakephp/authentication guzzlehttp/guzzle
 ```
 

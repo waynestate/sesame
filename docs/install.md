@@ -14,7 +14,7 @@ description: What SESAME needs, the one composer line, and how to prove it took.
 
 ## Install
 
-```
+```sh
 composer require waynestate/sesame
 ```
 

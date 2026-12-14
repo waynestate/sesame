@@ -11,7 +11,7 @@ driver, which needs no server and no registration. Every snippet below is the
 
 1. **Require the package.**
 
-   ```
+   ```sh
    composer require waynestate/sesame
    ```
 

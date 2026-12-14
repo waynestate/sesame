@@ -15,7 +15,7 @@ The goal: sign a person into your app through the browser with SAML 2.0, with yo
 Open sesame, in a language with a schema. The saml driver stands on
 `onelogin/php-saml`, which SESAME suggests but does not require:
 
-```
+```sh
 composer require onelogin/php-saml
 ```
 
@@ -213,7 +213,7 @@ and a page that needs fresh credentials to `login.php?step_up=1`.
 
 ## Laravel
 
-```
+```dotenv
 SESAME_DRIVER=saml
 SESAME_SAML_IDP_METADATA_URL=<the IdP's metadata URL>
 # or SESAME_SAML_IDP_METADATA_FILE=/path/to/idp-metadata.xml

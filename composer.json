@@ -36,6 +36,7 @@
         "league/oauth2-client": "^2.9.1",
         "onelogin/php-saml": "^4.3.2",
         "orchestra/testbench": "^10.0 || ^11.0",
+        "phiki/phiki": "^2.2",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpunit/phpunit": "^11.5",
