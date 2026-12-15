@@ -1825,16 +1825,16 @@
         },
         {
             "name": "waynestate/creed",
-            "version": "0.1.14",
+            "version": "0.1.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/waynestate/creed.git",
-                "reference": "c405284b0a91560e00000d41cf94cf6056255bbf"
+                "reference": "1300c334dd3cfb9785f2222649bf817a1430dc88"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/waynestate/creed/zipball/c405284b0a91560e00000d41cf94cf6056255bbf",
-                "reference": "c405284b0a91560e00000d41cf94cf6056255bbf",
+                "url": "https://api.github.com/repos/waynestate/creed/zipball/1300c334dd3cfb9785f2222649bf817a1430dc88",
+                "reference": "1300c334dd3cfb9785f2222649bf817a1430dc88",
                 "shasum": ""
             },
             "require": {
@@ -1874,8 +1874,8 @@
                 "issues": "https://git.wayne.edu/enterprise-apps/creed/-/issues",
                 "source": "https://github.com/waynestate/creed"
             },
-            "time": "2026-11-20T04:10:37+00:00",
-            "published-time": "2026-11-20T04:11:46+00:00"
+            "time": "2026-12-09T08:09:12+00:00",
+            "published-time": "2026-12-09T08:12:10+00:00"
         },
         {
             "name": "waynestate/helmet",
