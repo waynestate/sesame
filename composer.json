@@ -124,6 +124,14 @@
         },
         "allow-plugins": {
             "phpstan/extension-installer": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "3 days",
+                "ignore": [
+                    "waynestate/*"
+                ]
+            }
         }
     },
     "minimum-stability": "stable",
