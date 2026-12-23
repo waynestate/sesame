@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 29 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 - Security: laminas/laminas-diactoros 3.10.1 in the lock (was 3.10.0; GHSA-j3w3-jvjp-wgcf). Dev dependency only, reached through cakephp/http and cakephp/authentication for the CakePHP adapter tests; nothing ships to apps.
+- Changed: The Composer package no longer carries `site/` and `deploy/`, the project's website and its server files. Nothing in the library reads them.
 
 ## [0.11.2] - 2026-12-12
 
